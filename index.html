@@ -2,1469 +2,1518 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0085f7">
-<title>INVEST RDC - Plateforme Officielle d'Investissement</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Liberty Funds — Plateforme d'investissement</title>
 <style>
-:root{
- --blue:#0085f7;--blue-light:rgba(0,133,247,.08);--red:#ce1126;--yellow:#f7d618;
- --dark:#0d1b2a;--muted:#5c6b73;--white:rgba(255,255,255,.98);
- --line:rgba(220,232,240,.8);--shadow:0 8px 30px rgba(13,27,42,.08);
- --gradient-primary:linear-gradient(135deg, #0085f7 0%, #005bb5 100%);
+*{box-sizing:border-box;margin:0;padding:0}
+:root {
+  --bg-gradient: linear-gradient(135deg, #e8be38 0%, #f2d264 50%, #f9ecad 100%);
+  --app-bg: #fdfdfd;
+  --card-bg: #ffffff;
+  --text-color: #1a1a1a;
+  --text-muted: #666666;
+  --border-color: rgba(0,0,0,0.08);
+  --header-bg: #e8be38;
+  --accent-gold: #d4a326;
+  --btn-dark-bg: #1a1a1a;
+  --btn-dark-color: #f4d068;
+  --input-bg: #fcfcfc;
+  --box-shadow: 0 10px 30px rgba(0,0,0,0.06);
 }
-*{box-sizing:border-box}
+
+body.dark-mode {
+  --bg-gradient: linear-gradient(135deg, #1f1f1f 0%, #141414 50%, #0a0a0a 100%);
+  --app-bg: #121212;
+  --card-bg: #1e1e1e;
+  --text-color: #f1f1f1;
+  --text-muted: #aaaaaa;
+  --border-color: rgba(255,255,255,0.1);
+  --header-bg: #1a1a1a;
+  --accent-gold: #e8be38;
+  --btn-dark-bg: #e8be38;
+  --btn-dark-color: #1a1a1a;
+  --input-bg: #2a2a2a;
+  --box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
 body{
- margin:0;
- min-height:100vh;
- background: 
-  linear-gradient(135deg, 
-   rgba(0, 133, 247, 0.90) 0%, 
-   rgba(0, 133, 247, 0.82) 42%, 
-   rgba(247, 214, 24, 0.20) 46%, 
-   rgba(206, 17, 38, 0.18) 49%, 
-   rgba(206, 17, 38, 0.18) 52%, 
-   rgba(247, 214, 24, 0.20) 55%, 
-   rgba(0, 133, 247, 0.82) 59%, 
-   rgba(0, 133, 247, 0.92) 100%
-  ),
-  radial-gradient(circle at 15% 15%, rgba(247, 214, 24, 0.3) 0%, transparent 45%),
-  radial-gradient(circle at 85% 85%, rgba(206, 17, 38, 0.22) 0%, transparent 45%);
- background-attachment: fixed;
- font-family: 'Segoe UI', Arial, sans-serif;
- color: var(--dark);
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+  color:var(--text-color);
+  background:var(--bg-gradient);
+  transition: background 0.3s, color 0.3s;
 }
-button,input,select,textarea{font:inherit}
-button{cursor:pointer; transition: transform 0.15s ease, opacity 0.15s ease;}
-button:active{transform:scale(0.98)}
-button:disabled{opacity: 0.6; cursor: not-allowed; transform: none !important;}
-.hidden{display:none!important}
-.screen{min-height:100vh; display:flex; justify-content:center; align-items:center; padding:20px;}
-.auth-card{width:100%;max-width:460px;background:var(--white);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);border-radius:24px;padding:30px;box-shadow:var(--shadow)}
-.logo{height:90px;border-radius:18px;background:linear-gradient(135deg, rgba(0,133,247,.08), rgba(247,214,24,.12));display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:var(--blue);border:1px solid rgba(0,133,247,.12)}
-.logo b{color:var(--red)}.star{color:var(--yellow);margin-right:6px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.1))}
-.brand{text-align:center}.brand h1{font-size:24px;margin:16px 0 6px;color:var(--blue)}
-.brand p{margin:0 0 22px;color:var(--muted);letter-spacing:1px;font-weight:800;font-size:11.5px}
+.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:92px;background:var(--app-bg);transition: background 0.3s}
+.header{height:160px;padding:30px 20px 20px;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--border-color);background:var(--header-bg);border-radius:0 0 24px 24px;box-shadow:0 4px 15px rgba(0,0,0,0.05)}
+.logo{font-size:22px;font-weight:800;letter-spacing:5px;color:var(--text-color)}
+.logo span{color:var(--accent-gold)}
+.header-actions{display:flex;gap:10px;align-items:center;font-size:20px}
+.header-actions a{color:var(--text-color);text-decoration:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,0.06);transition:background .2s}
+.header-actions a:hover{background:rgba(0,0,0,0.12)}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--btn-dark-bg);color:var(--btn-dark-color);display:grid;place-items:center;font-size:18px;font-weight:bold}
+.main{padding:24px 20px}
+.balance{
+  border-radius:24px;
+  padding:22px 20px 18px;
+  color:var(--text-color);
+  background:var(--card-bg);
+  box-shadow:var(--box-shadow);
+  border:1px solid var(--border-color);
+  overflow:hidden;
+  transition: background 0.3s, border 0.3s;
+}
+.balance-row{display:flex;gap:12px;align-items:center}
+.icon{font-size:26px;width:32px;text-align:center;color:var(--accent-gold)}
+.amount{font-size:30px;font-weight:800;line-height:1;color:var(--text-color)}
+.currency{font-size:18px;font-weight:700;margin-left:2px;color:var(--accent-gold)}
+.label{font-size:15px;font-weight:700;margin-top:5px;letter-spacing:.3px;color:var(--text-muted)}
+.divider{height:1px;background:var(--border-color);margin:16px 0}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.action{
+  min-height:110px;border:1px solid var(--border-color);
+  border-radius:20px;background:var(--card-bg);
+  color:var(--text-color);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:16px;font-weight:700;gap:8px;cursor:pointer;transition:all .2s;
+  box-shadow:0 4px 12px rgba(0,0,0,0.04);
+}
+.action:hover{border-color:var(--accent-gold);background:rgba(232,190,56,0.05)}
+.action .aicon{font-size:30px;color:var(--accent-gold)}
+.section-title{font-size:17px;font-weight:800;letter-spacing:1px;margin:28px 0 14px;color:var(--text-color)}
+.nav-list{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;cursor:pointer}
+.nav-item{text-align:center;font-size:11px;font-weight:700;color:var(--text-color);background:var(--card-bg);padding:12px 4px;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,0.04);border:1px solid var(--border-color)}
+.nav-item .nicon{font-size:22px;margin-bottom:5px;color:var(--accent-gold)}
 
-label{display:block;margin:14px 0 6px;font-weight:800;font-size:12.5px;color:var(--dark)}
-input,select,textarea{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;outline:0;background:rgba(255,255,255,.95);transition:all .2s}
-input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,133,247,.12);background:#fff}
-.primary{width:100%;padding:15px;border:0;border-radius:12px;background:var(--gradient-primary);color:#fff;font-weight:900;margin-top:20px;box-shadow:0 6px 20px rgba(0,133,247,.3);letter-spacing:.5px}
-.link-btn{background:none;border:0;color:var(--blue);font-weight:bold;margin-top:14px;width:100%;text-align:center;display:block;cursor:pointer;font-size:13.5px}
+.floating-socials{position:fixed;right:20px;bottom:24px;display:flex;flex-direction:column-reverse;gap:12px;z-index:100}
+.chat-float{width:55px;height:55px;border-radius:50%;display:grid;place-items:center;font-size:26px;box-shadow:0 8px 20px rgba(0,0,0,0.2);cursor:pointer;color:#fff;text-decoration:none;position:relative}
+.whatsapp-float{background:#25D366}
+.telegram-float{background:#0088cc}
+.online{position:absolute;width:14px;height:14px;background:#44d36a;border:2px solid #fff;border-radius:50%;left:2px;bottom:2px}
 
-.welcome{position:fixed;inset:0;background:rgba(13,27,42,.78);backdrop-filter:blur(8px);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
-.welcome-box{background:rgba(255,255,255,.99);backdrop-filter:blur(16px);max-width:440px;width:100%;border-radius:24px;padding:30px;text-align:center;box-shadow:0 25px 70px rgba(0,0,0,.3)}
-.welcome-box .emoji{font-size:50px;margin-bottom:10px}.welcome-box h2{color:var(--blue);font-size:24px;margin-bottom:10px}
-.welcome-box p{font-size:13.5px;line-height:1.6;color:var(--muted);text-align:left;margin:10px 0}
+.card{
+ margin-top:20px;padding:20px;border-radius:20px;background:var(--card-bg);
+ border:1px solid var(--border-color);
+ box-shadow:0 4px 15px rgba(0,0,0,0.04);
+ color:var(--text-color);
+ transition: background 0.3s, border 0.3s;
+}
+.card h3{margin-bottom:8px;color:var(--text-color)}
+.card p{color:var(--text-muted);line-height:1.5;font-size:14px}
+button{font:inherit}
 
-.dashboard{display:none;min-height:100vh;padding-bottom:90px}.dashboard.active{display:block}
-.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);box-shadow:0 4px 20px rgba(0,0,0,.04)}
-.top-logo{font-size:20px;font-weight:900;color:var(--blue)}.top-logo b{color:var(--red)}
-.container{max-width:900px;margin:auto;padding:18px}
+.history-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:15px 0}
+.history-tabs button{background:var(--input-bg);color:var(--text-color);font-size:12px;border:1px solid var(--border-color);border-radius:12px;padding:11px 14px;font-weight:800;cursor:pointer}
+.history-tabs button.active{background:var(--accent-gold);color:#1a1a1a}
+.history-row{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;
+  border-bottom:1px solid var(--border-color);font-size:14px;color:var(--text-color)
+}
+.status{font-size:12px;padding:5px 8px;border-radius:9px;background:rgba(40,167,69,0.15);color:#28a745;font-weight:700}
+.status.pending{background:rgba(255,193,7,0.2);color:#b38600;font-weight:700}
+.empty{color:var(--text-muted);text-align:center;padding:18px 0;font-size:14px}
 
-.hero{background:var(--gradient-primary);color:#fff;border-radius:20px;padding:22px;position:relative;overflow:hidden;box-shadow:0 10px 25px rgba(0,133,247,.25)}
-.hero:after{content:"★";position:absolute;right:15px;top:-40px;font-size:150px;color:rgba(247,214,24,.1);pointer-events:none}
-.hero h1,.hero p{position:relative;z-index:1}.hero h1{margin:0 0 6px;font-size:22px}.hero p{line-height:1.5;margin:0;font-size:13.5px;opacity:.92}
+.page{display:none;min-height:100vh;padding-bottom:30px;background:var(--bg-gradient);transition: background 0.3s;}
+.page.active{display:block}
+.page-header{display:flex;align-items:center;gap:16px;padding:24px 20px 16px;border-bottom:1px solid var(--border-color);background:var(--header-bg);border-radius:0 0 20px 20px}
+.back{border:0;background:rgba(0,0,0,0.08);color:var(--text-color);width:40px;height:40px;border-radius:12px;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.page-title{font-size:20px;font-weight:800;color:var(--text-color)}
+.page-body{padding:20px}
+.form-card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:24px;padding:22px;margin-bottom:18px;box-shadow:0 6px 20px rgba(0,0,0,0.05);transition: background 0.3s, border 0.3s;}
+.form-card label{display:block;color:var(--text-color);font-size:13px;font-weight:700;margin:0 0 8px}
+.form-card input,.form-card select{width:100%;padding:14px;border:1px solid var(--border-color);border-radius:14px;background:var(--input-bg);color:var(--text-color);outline:none;margin-bottom:15px;font-size:15px}
+.form-card input:focus,.form-card select:focus{border-color:var(--accent-gold);background:var(--card-bg)}
+.primary{width:100%;padding:15px;border:0;border-radius:15px;background:var(--btn-dark-bg);color:var(--btn-dark-color);font-weight:800;font-size:16px;cursor:pointer;transition:opacity .2s;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+.primary:hover{opacity:0.9}
 
-.balance{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0}
-.card{background:var(--white);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
-.card small{color:var(--muted);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}
-.card strong{display:block;font-size:21px;margin-top:6px;color:var(--dark)}
+.vip-grid{display:grid;gap:12px;margin-top:16px}
+.vip-card{padding:18px;border-radius:20px;background:var(--card-bg);border:1px solid var(--border-color);box-shadow:0 4px 12px rgba(0,0,0,0.04);transition: background 0.3s;}
+.vip-card .vip-top{display:flex;justify-content:space-between;align-items:center}
+.vip-name{font-size:18px;font-weight:800;color:var(--text-color)}
+.vip-amount{font-size:18px;font-weight:800;color:var(--accent-gold)}
+.vip-card p{color:var(--text-muted);font-size:13px;margin:9px 0 13px}
+.company-number{font-size:22px;font-weight:900;letter-spacing:2px;text-align:center;padding:16px;border-radius:15px;background:var(--input-bg);color:var(--text-color);margin:12px 0;border:1px dashed var(--accent-gold)}
+.info-box{padding:16px;border-radius:15px;background:var(--input-bg);color:var(--text-color);font-size:14px;line-height:1.5;margin-bottom:16px;border:1px solid var(--border-color)}
+.copy-btn{width:100%;padding:12px;border:1px solid var(--accent-gold);border-radius:12px;background:rgba(232,190,56,0.15);color:var(--text-color);font-weight:700;margin-bottom:16px;cursor:pointer}
+.auth-tabs{display:flex;gap:10px;margin-bottom:20px}
+.auth-tab{flex:1;padding:14px;text-align:center;background:var(--card-bg);border-radius:14px;cursor:pointer;font-weight:700;border:1px solid var(--border-color);color:var(--text-muted);box-shadow:0 2px 8px rgba(0,0,0,0.03)}
+.auth-tab.active{background:var(--btn-dark-bg);color:var(--btn-dark-color);border-color:var(--btn-dark-bg)}
+.forgot-link{display:block;text-align:right;color:var(--text-muted);font-size:13px;margin:-10px 0 15px;cursor:pointer;text-decoration:none}
+.forgot-link:hover{text-decoration:underline;color:var(--text-color)}
 
-.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0}
-.action{border:0;border-radius:14px;padding:16px 12px;background:var(--white);border:1px solid rgba(255,255,255,.9);box-shadow:var(--shadow);text-align:center;font-weight:bold;color:var(--dark);font-size:13.5px;transition:all .2s}
-.action:hover{border-color:var(--blue);transform:translateY(-2px)}
-.action span{display:block;font-size:26px;margin-bottom:6px}
-.action.red{border-top:4px solid var(--red)}
-.action.yellow{border-top:4px solid var(--yellow)}
+.choice-group{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.choice-btn{padding:12px;border-radius:12px;background:var(--input-bg);border:2px solid var(--border-color);font-weight:bold;font-size:15px;cursor:pointer;color:var(--text-color);text-align:center;transition:all 0.2s}
+.choice-btn.selected{background:var(--accent-gold);border-color:var(--text-color);color:#1a1a1a}
 
-.section{background:var(--white);border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:20px;margin-top:16px;box-shadow:var(--shadow)}
-.section h2{margin-top:0;color:var(--blue);font-size:19px;display:flex;align-items:center;gap:8px}
+.settings-option{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border-color)}
+.switch {position: relative; display: inline-block; width: 50px; height: 26px;}
+.switch input {opacity: 0; width: 0; height: 0;}
+.slider {position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px;}
+.slider:before {position: absolute; content: ""; height: 18px; width: 18px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%;}
+input:checked + .slider {background-color: var(--accent-gold);}
+input:checked + .slider:before {transform: translateX(24px);}
 
-.plan{border:1.5px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;background:rgba(255,255,255,.98);transition:all .2s ease;box-shadow:0 4px 15px rgba(0,0,0,.02)}
-.plan:hover{border-color:var(--blue);box-shadow:0 8px 22px rgba(0,133,247,.12);transform:translateY(-2px)}
-.plan-top-row{display:flex;gap:12px;align-items:center;margin-bottom:12px}
-.plan-thumb{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg, rgba(0,133,247,.1), rgba(0,133,247,.2));display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid rgba(0,133,247,.15);overflow:hidden;}
-.plan-thumb img{width:100%;height:100%;object-fit:cover;border-radius:13px;display:block;}
-.plan-content{flex-grow:1}
-.plan-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:4px}
-.badge{background:var(--blue-light);color:var(--blue);padding:4px 10px;border-radius:12px;font-size:11.5px;font-weight:900}
-.plan-obj{margin:0;font-size:13px;color:var(--muted)}
+.modal-overlay {position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);display:none;place-items:center;z-index:999;padding:20px;}
+.modal-content {background:var(--card-bg);padding:30px 20px;border-radius:24px;text-align:center;max-width:400px;width:100%;border:1px solid var(--border-color);box-shadow:0 15px 35px rgba(0,0,0,0.2);}
+.modal-content h3 {font-size:22px;margin-bottom:15px;color:var(--text-color);}
+.modal-content p {font-size:15px;color:var(--text-muted);line-height:1.6;margin-bottom:25px;}
 
-.plan-metrics{background:rgba(240,246,252,.7);border:1px solid rgba(0,133,247,.08);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:12px 0;font-size:12px;}
-.metric-item small{display:block;color:var(--muted);font-weight:700;text-transform:uppercase;font-size:10px}
-.metric-item strong{color:var(--dark);font-size:12.5px;font-weight:800}
-.metric-item strong.highlight{color:#108850}
-
-.invest-btn{width:100%;padding:12px;border:0;border-radius:12px;background:var(--gradient-primary);color:#fff;font-weight:900;font-size:13px;box-shadow:0 4px 15px rgba(0,133,247,.25);cursor:pointer;}
-
-.team-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);}
-.team-table th,.team-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);}
-.team-table th{background:var(--blue-light);color:var(--blue);font-weight:800;font-size:12px;text-transform:uppercase;}
-.team-table tr:last-child td{border-bottom:none;}
-
-.profile-accordion{background:var(--white);border:1.5px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden;box-shadow:var(--shadow);transition:all .2s ease;}
-.profile-accordion-header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:800;font-size:14px;color:var(--dark);background:rgba(255,255,255,.98);user-select:none;}
-.profile-accordion-header:hover{background:var(--blue-light);color:var(--blue);}
-.profile-accordion-header .arrow{font-size:13px;transition:transform 0.3s ease;color:var(--muted);font-weight:900;}
-.profile-accordion.active .profile-accordion-header .arrow{transform:rotate(180deg);color:var(--blue);}
-.profile-accordion-content{max-height:0;overflow:hidden;transition:max-height 0.3s ease, padding 0.3s ease;padding:0 18px;background:rgba(245,248,252,.6);}
-.profile-accordion.active .profile-accordion-content{max-height:600px;padding:14px 18px;border-top:1px solid var(--line);overflow-y:auto;}
-
-.clean-tx-list{display:flex;flex-direction:column;gap:10px;}
-.clean-tx-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.02);}
-.clean-tx-info h4{margin:0 0 2px;font-size:13.5px;color:var(--dark);font-weight:800;}
-.clean-tx-info small{color:var(--muted);font-size:11.5px;font-weight:600;}
-.clean-tx-right{text-align:right;}
-.clean-tx-amount{font-weight:900;font-size:14px;display:block;margin-bottom:2px;}
-.clean-tx-amount.positive{color:#108850;}
-.clean-tx-amount.negative{color:var(--red);}
-.clean-tx-amount.neutral{color:var(--blue);}
-
-.floating-socials{position:fixed;bottom:75px;right:20px;z-index:30;display:flex;flex-direction:column;gap:10px;}
-.social-float-btn{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,0.2);color:#fff;text-decoration:none;border:none;cursor:pointer;transition:transform 0.2s;}
-.social-float-btn:hover{transform:scale(1.08);}
-.whatsapp-float{background:#25d366;}
-.telegram-float{background:#0088cc;}
-
-.info{background:rgba(240,246,252,.9);border-radius:14px;padding:14px;line-height:1.5;margin-top:12px;font-size:13px;border:1px solid rgba(0,133,247,.08)}
-.success{color:#108850;font-weight:900}
-.danger{color:var(--red);font-weight:900}
-.pending{color:#d97706;font-weight:900}
-
-.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);z-index:15;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);box-shadow:0 -6px 25px rgba(0,0,0,.05)}
-.bottom button{border:0;background:transparent;padding:10px 4px;color:var(--muted);font-size:11.5px;font-weight:800;transition:all .2s}
-.bottom button span{display:block;font-size:22px;margin-bottom:3px}
-.bottom button.active{color:var(--blue)}
-
-.profile-line{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:13.5px}
-.logout{width:100%;padding:15px;border:0;border-radius:14px;background:rgba(255,240,241,.9);color:var(--red);font-weight:900;margin-top:20px;box-shadow:0 4px 15px rgba(206,17,38,.12)}
-.copy-box{display:flex;gap:8px;margin-top:8px}
-.copy-box input{background:rgba(240,246,252,.9);font-weight:700}
-.copy-btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:0 16px;font-weight:bold;box-shadow:0 4px 12px rgba(0,133,247,0.2)}
+.ref-level-card {background:var(--input-bg);border:1px solid var(--border-color);border-radius:16px;padding:16px;margin-bottom:14px;}
+.ref-level-header {display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800;}
+.ref-item {display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border-color);font-size:13px;}
+.ref-item:last-child {border-bottom:none;}
 </style>
 </head>
 <body>
 
-<!-- PAGE DE CONNEXION -->
-<section id="loginScreen" class="screen">
- <div class="auth-card">
-  <div class="logo"><span class="star">★</span>INVEST <b>RDC</b></div>
-  <div class="brand">
-   <h1>Connexion Sécurisée</h1>
-   <p>VOTRE PARTENAIRE FINANCIER DE CONFIANCE</p>
+<div class="modal-overlay" id="welcomeModal">
+  <div class="modal-content">
+    <h3 id="modalTitle">Bienvenue sur Liberty Funds ! 🎉</h3>
+    <p id="modalText">Votre compte a été créé avec succès. Un bonus de bienvenue de 0,50 $ a été crédité sur votre historique de dépôt en attente d'approbation. Explorez nos plans VIP et faites fructifier vos actifs dès aujourd'hui.</p>
+    <div style="display:flex;gap:10px;">
+      <button class="primary" onclick="closeWelcomeModal()" style="flex:1;" data-i18n="startAdventure">Commencer l'aventure</button>
+    </div>
   </div>
-  <label>Numéro de téléphone</label>
-  <input id="loginPhone" type="tel" placeholder="09XXXXXXXX">
-  <label>Mot de passe</label>
-  <input id="loginPass" type="password" placeholder="••••••">
-  <button class="primary" onclick="loginWithFirebase(this)">Se connecter à mon compte</button>
-  <button class="link-btn" onclick="showScreen('forgotScreen')" style="color:var(--muted); font-size:12.5px; margin-top:10px;">Mot de passe oublié ?</button>
-  <button class="link-btn" onclick="showScreen('registerScreen')">Nouveau sur INVEST RDC ? Créer un compte</button>
- </div>
-</section>
-
-<!-- PAGE D'INSCRIPTION -->
-<section id="registerScreen" class="screen hidden">
- <div class="auth-card">
-  <div class="logo"><span class="star">★</span>INVEST <b>RDC</b></div>
-  <div class="brand">
-   <h1>Inscription Officielle</h1>
-   <p>REJOIGNEZ NOTRE COMMUNAUTÉ (+500 FC DE BONUS)</p>
-  </div>
-  <label>Numéro de téléphone</label>
-  <input id="regPhone" type="tel" placeholder="09XXXXXXXX">
-  <label>Mot de passe</label>
-  <input id="regPass" type="password" placeholder="Minimum 6 caractères">
-  <label>Confirmer le mot de passe</label>
-  <input id="regPassConfirm" type="password" placeholder="Répétez le mot de passe">
-  
-  <label>Question secrète *</label>
-  <select id="regSecretQuestion">
-   <option>Quel est le nom de votre première école ?</option>
-   <option>Nom de votre animal préféré ?</option>
-   <option>Ville de naissance ?</option>
-   <option>Nom de votre mère ?</option>
-  </select>
-
-  <label>Réponse secrète *</label>
-  <input id="regSecretAnswer" type="text" placeholder="Votre réponse">
-
-  <label>Code de parrainage (Sécurisé & Verrouillé)</label>
-  <input id="regRef" type="text" placeholder="Code de parrain valide (optionnel)">
-  <button class="primary" onclick="registerWithFirebase(this)">Valider mon inscription</button>
-  <button class="link-btn" onclick="showScreen('loginScreen')">Déjà inscrit ? Se connecter</button>
- </div>
-</section>
-
-<!-- PAGE MOT DE PASSE OUBLIÉ -->
-<section id="forgotScreen" class="screen hidden">
- <div class="auth-card">
-  <div class="logo"><span class="star">★</span>INVEST <b>RDC</b></div>
-  <div class="brand">
-   <h1>Récupération</h1>
-   <p>MOT DE PASSE OUBLIÉ</p>
-  </div>
-  
-  <div id="forgotStep1">
-   <label>Numéro de téléphone</label>
-   <input id="forgotPhone" type="tel" placeholder="09XXXXXXXX">
-   <button class="primary" onclick="findSecretQuestion()">Suivant</button>
-  </div>
-
-  <div id="forgotStep2" class="hidden">
-   <label>Question secrète enregistrée</label>
-   <input id="forgotDisplayQuestion" type="text" readonly style="background:rgba(240,246,252,.9); font-weight:700;">
-   
-   <label>Votre réponse secrète</label>
-   <input id="forgotAnswer" type="text" placeholder="Entrez votre réponse">
-   
-   <label>Nouveau mot de passe</label>
-   <input id="forgotNewPass" type="password" placeholder="Min. 6 caractères">
-   
-   <button class="primary" onclick="resetPasswordWithSecret()">Réinitialiser le mot de passe</button>
-  </div>
-
-  <button class="link-btn" onclick="showScreen('loginScreen')">Retour à la connexion</button>
- </div>
-</section>
-
-<!-- PAGE DE BIENVENUE -->
-<div id="welcome" class="welcome hidden">
- <div class="welcome-box">
-  <div class="emoji">🚀</div>
-  <h2>Félicitations et Bienvenue !</h2>
-  <p>Votre compte officiel <b>INVEST RDC</b> a été créé avec succès. Un <b>bonus de bienvenue de 500 FC</b> a été crédité sur votre solde !</p>
-  <button class="primary" onclick="enterDashboard()">Accéder à mon tableau de bord</button>
- </div>
 </div>
 
-<!-- TABLEAU DE BORD PRINCIPAL -->
-<section id="dashboard" class="dashboard">
- <header class="top">
-  <div class="top-logo">INVEST <b>RDC</b></div>
-  <div style="display:flex; align-items:center; gap:8px;">
-   <a id="adminLinkBtn" href="admin.html" class="hidden" style="background:#8b5cf6; color:#fff; padding:6px 12px; border-radius:12px; font-weight:900; font-size:12px; text-decoration:none;">👑 Panel Admin</a>
-   <div style="font-weight:900; color:var(--blue); font-size:13px; background:var(--blue-light); padding:5px 10px; border-radius:15px;" id="topPhoneDisplay">--</div>
-  </div>
- </header>
+<div class="app" id="authApp" style="display:none;">
+  <header class="header" style="height:130px;justify-content:center;">
+    <div class="logo"><span>▰</span>LIBERTY FUNDS</div>
+  </header>
+  <main class="main" style="padding-top:20px;">
+    <div class="auth-tabs">
+      <div id="tabRegister" class="auth-tab active" onclick="switchAuthMode('register')" data-i18n="tabRegister">Créer un compte</div>
+      <div id="tabLogin" class="auth-tab" onclick="switchAuthMode('login')" data-i18n="tabLogin">Se connecter</div>
+    </div>
 
- <!-- BOUTONS FLOTTANTS RÉSEAUX SOCIAUX -->
- <div class="floating-socials">
-  <a href="https://chat.whatsapp.com/JIpjlYXJL8v3Yy4MUHmTCq?s=cl&p=a&ilr=4" target="_blank" class="social-float-btn whatsapp-float" title="WhatsApp">
-   <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></path></svg>
+    <div id="registerFormCard" class="form-card">
+      <h3 style="margin-bottom:10px;color:var(--text-color);" data-i18n="joinTitle">Rejoignez Liberty Funds</h3>
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:16px;" data-i18n="joinSub">Remplissez les informations ci-dessous pour ouvrir votre portefeuille sécurisé.</p>
+      <label data-i18n="fullName">Nom complet</label>
+      <input id="regName" type="text" placeholder="Ex : Jean Mukendi">
+      <label data-i18n="phoneNum">Numéro de téléphone</label>
+      <input id="regPhone" type="tel" placeholder="Ex : 0900000000">
+      <label data-i18n="password">Mot de passe</label>
+      <input id="regPassword" type="password" placeholder="Minimum 6 caractères sécurisés">
+      <label data-i18n="refCode">Code de parrainage (Auto-parrainage / Parrain actif)</label>
+      <input id="regRefCode" type="text" placeholder="Code ou ID du parrain" readonly style="background:var(--border-color);cursor:not-allowed;">
+      <button class="primary" onclick="handleRegister()" data-i18n="validateReg">Valider l'inscription</button>
+    </div>
+
+    <div id="loginFormCard" class="form-card" style="display:none;">
+      <h3 style="margin-bottom:10px;color:var(--text-color);" data-i18n="loginTitle">Accès sécurisé au compte</h3>
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:16px;" data-i18n="loginSub">Veuillez saisir vos identifiants pour accéder à votre tableau de bord.</p>
+      <label data-i18n="phoneNum">Numéro de téléphone</label>
+      <input id="loginPhone" type="tel" placeholder="Ex : 0900000000">
+      <label data-i18n="password">Mot de passe</label>
+      <input id="loginPassword" type="password" placeholder="••••••••">
+      <a class="forgot-link" onclick="handleForgotPassword()" data-i18n="forgotPass">Mot de passe oublié ?</a>
+      <button class="primary" onclick="handleLogin()" data-i18n="loginBtn">Connexion</button>
+    </div>
+
+    <div class="card" style="text-align:center; margin-top:20px;">
+      <h3 data-i18n="displayPref">Préférences d'affichage</h3>
+      <div class="settings-option">
+        <span data-i18n="languageLabel">Langue</span>
+        <select id="authLangSelect" onchange="changeLanguage(this.value)" style="width:140px;padding:8px;border-radius:10px;background:var(--input-bg);color:var(--text-color);border:1px solid var(--border-color);">
+          <option value="fr">Français 🇫🇷</option>
+          <option value="en">English 🇬🇧</option>
+          <option value="sw">Swahili 🌍</option>
+        </select>
+      </div>
+      <div class="settings-option" style="border:none;">
+        <span data-i18n="darkMode">Mode sombre</span>
+        <label class="switch">
+          <input type="checkbox" id="authDarkModeToggle" onchange="toggleDarkMode(this.checked)">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="app" id="dashboard" style="display:none;">
+  <header class="header">
+    <div class="logo"><span>▰</span>LIBERTY FUNDS</div>
+    <div class="header-actions">
+      <a id="whatsapp-link" href="https://whatsapp.com/channel/0029Vb8mSJMIN9iggTA9bP0h" target="_blank" title="Canal WhatsApp officiel">💬</a>
+      <a id="telegram-link" href="https://t.me/+CldM71cidYIyNjA0" target="_blank" title="Canal Telegram officiel">✈️</a>
+      <div class="avatar" id="userAvatar" title="Mon profil">U</div>
+      <a href="#" onclick="handleLogout()" title="Fermer la session" style="font-size:18px;">⏻</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="balance">
+      <div class="balance-row">
+        <div class="icon">▣</div>
+        <div>
+          <div><span class="amount" id="mainBalance">0.00</span><span class="currency">$</span></div>
+          <div class="label" data-i18n="mainWallet">Portefeuille Principal (Disponible)</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="balance-row">
+        <div class="icon">♟</div>
+        <div>
+          <div><span class="amount" id="profitBalance">0.00</span><span class="currency">$</span></div>
+          <div class="label" data-i18n="profitWallet">Portefeuille de Profits (Gains 24h)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button class="action" onclick="openPage('depositPage')"><div class="aicon">↙</div><span data-i18n="depositVip">Dépôt VIP</span></button>
+      <button class="action" onclick="openPage('investPage')"><div class="aicon">↗</div><span data-i18n="investBtn">Investir</span></button>
+      <button class="action" onclick="openPage('withdrawPage')"><div class="aicon">↘</div><span data-i18n="withdrawBtn">Retirer</span></button>
+    </section>
+
+    <h2 class="section-title" data-i18n="navSpace">ESPACE DE NAVIGATION</h2>
+    <nav class="nav-list">
+      <div class="nav-item" onclick="openPage('gamePage')"><div class="nicon">🎡</div><span data-i18n="wheelGame">Jeu Roue</span></div>
+      <div class="nav-item" onclick="openPage('depositPage')"><div class="nicon">▣</div><span data-i18n="depositNav">Dépôt</span></div>
+      <div class="nav-item" onclick="openPage('aboutPage')"><div class="nicon">ⓘ</div><span data-i18n="aboutNav">À propos</span></div>
+      <div class="nav-item" onclick="openPage('referralPage')"><div class="nicon">♙</div><span data-i18n="referralNav">Parrainage</span></div>
+      <div class="nav-item" onclick="openPage('settingsPage')"><div class="nicon">⚙</div><span data-i18n="settingsNav">Réglages</span></div>
+    </nav>
+
+    <div class="card">
+      <h3 data-i18n="txHistory">Suivi des Transactions & Investissements</h3>
+      <div class="history-tabs">
+        <button id="depositTab" class="active" onclick="showHistoryTab('deposit')" data-i18n="tabDeposits">Dépôts</button>
+        <button id="withdrawTab" onclick="showHistoryTab('withdraw')" data-i18n="tabWithdraws">Retraits</button>
+        <button id="investTabBtn" onclick="showHistoryTab('invest')" data-i18n="tabInvests">Investissements</button>
+      </div>
+      <div id="historyList" class="empty" data-i18n="noHistory">Aucun historique enregistré pour le moment.</div>
+    </div>
+  </main>
+</div>
+
+<div class="floating-socials">
+  <a href="https://t.me/+CldM71cidYIyNjA0" target="_blank" class="chat-float telegram-float" title="Support Telegram">✈️</a>
+  <a href="https://whatsapp.com/channel/0029Vb8mSJMIN9iggTA9bP0h" target="_blank" class="chat-float whatsapp-float" title="Support WhatsApp">
+    💬<span class="online"></span>
   </a>
-  <a href="https://t.me/+Lj8P68tk4O5kYjI0" target="_blank" class="social-float-btn telegram-float" title="Telegram">
-   <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.14-.26.26-.534.26l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.534-.195 1.001.132.834 1.043z"/></path></svg>
-  </a>
- </div>
+</div>
 
- <!-- ONGLET ACCUEIL -->
- <main id="viewAccueil" class="container main-view">
-  <div class="hero">
-   <h1>Plateforme d'Investissement 🇨🇩</h1>
-   <p>Bâtissez votre avenir financier en toute sérénité grâce à nos portefeuilles d'actifs sécurisés. Vos gains augmentent automatiquement toutes les 24 heures !</p>
-  </div>
-
-  <div class="balance">
-   <div class="card"><small>Solde disponible</small><strong id="balance">0 FC</strong></div>
-   <div class="card"><small>Total investi</small><strong id="totalInvested">0 FC</strong></div>
-  </div>
-
-  <div class="actions">
-   <button class="action red" onclick="switchTab('withdraw')"><span>💸</span>Effectuer un Retrait</button>
-   <button class="action yellow" onclick="scrollToPlans()"><span>📊</span>Explorer les Opportunités</button>
-  </div>
-
-  <!-- Plans d'investissement -->
-  <div class="section" id="plansSection">
-   <h2>📊 Plans d'investissement (Cycle 365 Jours)</h2>
-   <p style="color:var(--muted); font-size:13px; margin-bottom:14px;">Sélectionnez un pack adapté à vos objectifs. <i>Note : Les Niveaux 1 et 2 ne peuvent être achetés qu'une seule fois.</i></p>
-   
-   <!-- Plan 1 -->
-   <div class="plan">
-    <div class="plan-top-row">
-     <div class="plan-thumb"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=150&q=80" alt="Réfrigérateur"></div>
-     <div class="plan-content">
-      <div class="plan-head"><b>MicroEssentials® VIP 1</b><span class="badge">6 000 FC (1x max)</span></div>
-      <p class="plan-obj"><b>Produit :</b> Réfrigérateur 1 porte</p>
-     </div>
+<section class="page" id="depositPage">
+  <div class="page-header"><button class="back" onclick="closePage()">←</button><div class="page-title" data-i18n="depositVip">Dépôts & Niveaux VIP</div></div>
+  <div class="page-body">
+    <div class="form-card">
+      <h3 data-i18n="selectVipTitle">Sélectionnez votre palier VIP</h3>
+      <p style="color:var(--text-muted);font-size:13px;margin-top:8px" data-i18n="selectVipDesc">Chaque niveau d'investissement vous permet d'activer des plans de rendement garantis sur 24 heures et de booster votre éligibilité aux commissions de parrainage.</p>
+      <div class="vip-grid">
+        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 1</span><span class="vip-amount">5 $</span></div><p data-i18n="vip1Desc">Rendement quotidien : 1,80 $ / 24h<br>Activation rapide validée par l'admin</p><button class="primary" onclick="openPayment('VIP 1', 5)" data-i18n="deposit5">Déposer 5 $</button></div>
+        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 2</span><span class="vip-amount">10 $</span></div><p data-i18n="vip2Desc">Rendement quotidien : 3,80 $ / 24h<br>Activation rapide validée par l'admin</p><button class="primary" onclick="openPayment('VIP 2', 10)" data-i18n="deposit10">Déposer 10 $</button></div>
+        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 3</span><span class="vip-amount">20 $</span></div><p data-i18n="vip3Desc">Rendement quotidien : 8,00 $ / 24h<br>Activation rapide validée par l'admin</p><button class="primary" onclick="openPayment('VIP 3', 20)" data-i18n="deposit20">Déposer 20 $</button></div>
+        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 4</span><span class="vip-amount">50 $</span></div><p data-i18n="vip4Desc">Rendement quotidien : 21,00 $ / 24h<br>Activation rapide validée par l'admin</p><button class="primary" onclick="openPayment('VIP 4', 50)" data-i18n="deposit50">Déposer 50 $</button></div>
+        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 5</span><span class="vip-amount">100 $</span></div><p data-i18n="vip5Desc">Rendement quotidien : 45,00 $ / 24h<br>Activation rapide validée par l'admin</p><button class="primary" onclick="openPayment('VIP 5', 100)" data-i18n="deposit100">Déposer 100 $</button></div>
+        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 6</span><span class="vip-amount">200 $</span></div><p data-i18n="vip6Desc">Rendement quotidien : 95,00 $ / 24h<br>Activation rapide validée par l'admin</p><button class="primary" onclick="openPayment('VIP 6', 200)" data-i18n="deposit200">Déposer 200 $</button></div>
+        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 7</span><span class="vip-amount">500 $</span></div><p data-i18n="vip7Desc">Rendement quotidien : 250,00 $ / 24h<br>Activation rapide validée par l'admin</p><button class="primary" onclick="openPayment('VIP 7', 500)" data-i18n="deposit500">Déposer 500 $</button></div>
+        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 8</span><span class="vip-amount">1 000 $</span></div><p data-i18n="vip8Desc">Rendement quotidien : 550,00 $ / 24h<br>Activation rapide validée par l'admin</p><button class="primary" onclick="openPayment('VIP 8', 1000)" data-i18n="deposit1000">Déposer 1 000 $</button></div>
+      </div>
     </div>
-    <div class="plan-metrics">
-     <div class="metric-item"><small>Cycle</small><strong>365 Jours</strong></div>
-     <div class="metric-item"><small>Gain Quotidien</small><strong class="highlight">1 680 FC</strong></div>
-     <div class="metric-item"><small>Total Estimé</small><strong class="highlight">613 200 FC</strong></div>
-    </div>
-    <button class="invest-btn" onclick="openPlanDetail('Réfrigérateur 1 porte (MicroEssentials® VIP 1)', 6000, 1680, '365 jours', '28% (Gain quotidien : 1 680 FC)', 'Réfrigérateur 1 porte. Limité à 1 seul achat par utilisateur.', 'Total à gagner estimé : 613 200 FC.')">Investir (6 000 FC)</button>
-   </div>
-
-   <!-- Plan 2 -->
-   <div class="plan">
-    <div class="plan-top-row">
-     <div class="plan-thumb"><img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=150&q=80" alt="Machine à laver"></div>
-     <div class="plan-content">
-      <div class="plan-head"><b>MicroEssentials® VIP 2</b><span class="badge">12 000 FC (1x max)</span></div>
-      <p class="plan-obj"><b>Produit :</b> Machine à laver automatique</p>
-     </div>
-    </div>
-    <div class="plan-metrics">
-     <div class="metric-item"><small>Cycle</small><strong>365 Jours</strong></div>
-     <div class="metric-item"><small>Gain Quotidien</small><strong class="highlight">3 480 FC</strong></div>
-     <div class="metric-item"><small>Total Estimé</small><strong class="highlight">1 270 200 FC</strong></div>
-    </div>
-    <button class="invest-btn" onclick="openPlanDetail('Machine à laver automatique (MicroEssentials® VIP 2)', 12000, 3480, '365 jours', '29% (Gain quotidien : 3 480 FC)', 'Machine à laver automatique. Limité à 1 seul achat par utilisateur.', 'Total à gagner estimé : 1 270 200 FC.')">Investir (12 000 FC)</button>
-   </div>
-
-   <!-- Plan 3 -->
-   <div class="plan">
-    <div class="plan-top-row">
-     <div class="plan-thumb"><img src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=150&q=80" alt="Micro-ondes"></div>
-     <div class="plan-content">
-      <div class="plan-head"><b>MicroEssentials® VIP 3</b><span class="badge">24 000 FC (Illimité)</span></div>
-      <p class="plan-obj"><b>Produit :</b> Micro-ondes multifonction</p>
-     </div>
-    </div>
-    <div class="plan-metrics">
-     <div class="metric-item"><small>Cycle</small><strong>365 Jours</strong></div>
-     <div class="metric-item"><small>Gain Quotidien</small><strong class="highlight">7 200 FC</strong></div>
-     <div class="metric-item"><small>Total Estimé</small><strong class="highlight">2 628 000 FC</strong></div>
-    </div>
-    <button class="invest-btn" onclick="openPlanDetail('Micro-ondes multifonction (MicroEssentials® VIP 3)', 24000, 7200, '365 jours', '30% (Gain quotidien : 7 200 FC)', 'Micro-ondes multifonction. Achat illimité.', 'Total à gagner estimé : 2 628 000 FC.')">Investir (24 000 FC)</button>
-   </div>
-
-   <!-- Plan 4 -->
-   <div class="plan">
-    <div class="plan-top-row">
-     <div class="plan-thumb"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=150&q=80" alt="Cuisinière"></div>
-     <div class="plan-content">
-      <div class="plan-head"><b>Pegasus® VIP 1</b><span class="badge">50 000 FC (Illimité)</span></div>
-      <p class="plan-obj"><b>Produit :</b> Cuisinière à gaz 4 feux + four</p>
-     </div>
-    </div>
-    <div class="plan-metrics">
-     <div class="metric-item"><small>Cycle</small><strong>365 Jours</strong></div>
-     <div class="metric-item"><small>Gain Quotidien</small><strong class="highlight">16 000 FC</strong></div>
-     <div class="metric-item"><small>Total Estimé</small><strong class="highlight">5 840 000 FC</strong></div>
-    </div>
-    <button class="invest-btn" onclick="openPlanDetail('Cuisinière à gaz 4 feux + four (Pegasus® VIP 1)', 50000, 16000, '365 jours', '32% (Gain quotidien : 16 000 FC)', 'Cuisinière à gaz 4 feux + four. Achat illimité.', 'Total à gagner estimé : 5 840 000 FC.')">Investir (50 000 FC)</button>
-   </div>
-
-   <!-- Plan 5 -->
-   <div class="plan">
-    <div class="plan-top-row">
-     <div class="plan-thumb"><img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=150&q=80" alt="Smart TV"></div>
-     <div class="plan-content">
-      <div class="plan-head"><b>Pegasus® VIP 2</b><span class="badge">100 000 FC (Illimité)</span></div>
-      <p class="plan-obj"><b>Produit :</b> Téléviseur Smart TV 43"</p>
-     </div>
-    </div>
-    <div class="plan-metrics">
-     <div class="metric-item"><small>Cycle</small><strong>365 Jours</strong></div>
-     <div class="metric-item"><small>Gain Quotidien</small><strong class="highlight">34 000 FC</strong></div>
-     <div class="metric-item"><small>Total Estimé</small><strong class="highlight">12 410 000 FC</strong></div>
-    </div>
-    <button class="invest-btn" onclick="openPlanDetail('Téléviseur Smart TV 43 pouces (Pegasus® VIP 2)', 100000, 34000, '365 jours', '34% (Gain quotidien : 34 000 FC)', 'Téléviseur Smart TV 43\". Achat illimité.', 'Total à gagner estimé : 12 410 000 FC.')">Investir (100 000 FC)</button>
-   </div>
-
-   <!-- Plan 6 -->
-   <div class="plan">
-    <div class="plan-top-row">
-     <div class="plan-thumb"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=150&q=80" alt="Canapé"></div>
-     <div class="plan-content">
-      <div class="plan-head"><b>Pegasus® VIP 3</b><span class="badge">200 000 FC (Illimité)</span></div>
-      <p class="plan-obj"><b>Produit :</b> Canapé 7 places</p>
-     </div>
-    </div>
-    <div class="plan-metrics">
-     <div class="metric-item"><small>Cycle</small><strong>365 Jours</strong></div>
-     <div class="metric-item"><small>Gain Quotidien</small><strong class="highlight">72 000 FC</strong></div>
-     <div class="metric-item"><small>Total Estimé</small><strong class="highlight">26 280 000 FC</strong></div>
-    </div>
-    <button class="invest-btn" onclick="openPlanDetail('Canapé 7 places (Pegasus® VIP 3)', 200000, 72000, '365 jours', '36% (Gain quotidien : 72 000 FC)', 'Canapé 7 places. Achat illimité.', 'Total à gagner estimé : 26 280 000 FC.')">Investir (200 000 FC)</button>
-   </div>
-
-   <!-- Plan 7 -->
-   <div class="plan">
-    <div class="plan-top-row">
-     <div class="plan-thumb"><img src="https://images.unsplash.com/photo-1570222094114-d074f3e95e5d?auto=format&fit=crop&w=150&q=80" alt="Blender"></div>
-     <div class="plan-content">
-      <div class="plan-head"><b>Aspire® VIP 1</b><span class="badge">500 000 FC (Illimité)</span></div>
-      <p class="plan-obj"><b>Produit :</b> Blender professionnel</p>
-     </div>
-    </div>
-    <div class="plan-metrics">
-     <div class="metric-item"><small>Cycle</small><strong>365 Jours</strong></div>
-     <div class="metric-item"><small>Gain Quotidien</small><strong class="highlight">195 000 FC</strong></div>
-     <div class="metric-item"><small>Total Estimé</small><strong class="highlight">71 175 000 FC</strong></div>
-    </div>
-    <button class="invest-btn" onclick="openPlanDetail('Blender professionnel (Aspire® VIP 1)', 500000, 195000, '365 jours', '39% (Gain quotidien : 195 000 FC)', 'Blender professionnel. Achat illimité.', 'Total à gagner estimé : 71 175 000 FC.')">Investir (500 000 FC)</button>
-   </div>
-
-   <!-- Plan 8 -->
-   <div class="plan">
-    <div class="plan-top-row">
-     <div class="plan-thumb"><img src="https://images.unsplash.com/photo-1540518614846-7ede433c4ef0?auto=format&fit=crop&w=150&q=80" alt="Chambre à coucher"></div>
-     <div class="plan-content">
-      <div class="plan-head"><b>Aspire® VIP 2</b><span class="badge">1 000 000 FC (Illimité)</span></div>
-      <p class="plan-obj"><b>Produit :</b> Chambre à coucher complète</p>
-     </div>
-    </div>
-    <div class="plan-metrics">
-     <div class="metric-item"><small>Cycle</small><strong>365 Jours</strong></div>
-     <div class="metric-item"><small>Gain Quotidien</small><strong class="highlight">420 000 FC</strong></div>
-     <div class="metric-item"><small>Total Estimé</small><strong class="highlight">153 300 000 FC</strong></div>
-    </div>
-    <button class="invest-btn" onclick="openPlanDetail('Chambre à coucher complète (Aspire® VIP 2)', 1000000, 420000, '365 jours', '42% (Gain quotidien : 420 000 FC)', 'Chambre à coucher complète. Achat illimité.', 'Total à gagner estimé : 153 300 000 FC.')">Investir (1 000 000 FC)</button>
-   </div>
-
-   <!-- Plan 9 -->
-   <div class="plan">
-    <div class="plan-top-row">
-     <div class="plan-thumb"><img src="https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?auto=format&fit=crop&w=150&q=80" alt="Salle à manger"></div>
-     <div class="plan-content">
-      <div class="plan-head"><b>Aspire® VIP 3</b><span class="badge">1 500 000 FC (Illimité)</span></div>
-      <p class="plan-obj"><b>Produit :</b> Salle à manger 6 places</p>
-     </div>
-    </div>
-    <div class="plan-metrics">
-     <div class="metric-item"><small>Cycle</small><strong>365 Jours</strong></div>
-     <div class="metric-item"><small>Gain Quotidien</small><strong class="highlight">675 000 FC</strong></div>
-     <div class="metric-item"><small>Total Estimé</small><strong class="highlight">246 375 000 FC</strong></div>
-    </div>
-    <button class="invest-btn" onclick="openPlanDetail('Salle à manger 6 places (Aspire® VIP 3)', 1500000, 675000, '365 jours', '45% (Gain quotidien : 675 000 FC)', 'Salle à manger 6 places. Achat illimité.', 'Total à gagner estimé : 246 375 000 FC.')">Investir (1 500 000 FC)</button>
-   </div>
-
-   <!-- Plan 10 -->
-   <div class="plan">
-    <div class="plan-top-row">
-     <div class="plan-thumb"><img src="https://images.unsplash.com/photo-1631545706212-2f22e92c2079?auto=format&fit=crop&w=150&q=80" alt="Climatiseur"></div>
-     <div class="plan-content">
-      <div class="plan-head"><b>Aspire® VIP 4</b><span class="badge">2 000 000 FC (Illimité)</span></div>
-      <p class="plan-obj"><b>Produit :</b> Climatiseur 1.5 CV + installation</p>
-     </div>
-    </div>
-    <div class="plan-metrics">
-     <div class="metric-item"><small>Cycle</small><strong>365 Jours</strong></div>
-     <div class="metric-item"><small>Gain Quotidien</small><strong class="highlight">960 000 FC</strong></div>
-     <div class="metric-item"><small>Total Estimé</small><strong class="highlight">350 400 000 FC</strong></div>
-    </div>
-    <button class="invest-btn" onclick="openPlanDetail('Climatiseur 1.5 CV + installation (Aspire® VIP 4)', 2000000, 960000, '365 jours', '48% (Gain quotidien : 960 000 FC)', 'Climatiseur 1.5 CV + installation. Achat illimité.', 'Total à gagner estimé : 350 400 000 FC.')">Investir (2 000 000 FC)</button>
-   </div>
-
-   <div class="info" style="margin-top:14px;">🛡️ Vos gains s'accumulent et augmentent automatiquement toutes les 24 heures sur votre solde disponible.</div>
   </div>
- </main>
+</section>
 
- <!-- PAGE DÉTAILS DU PLAN -->
- <main id="viewPlanDetail" class="container main-view hidden">
-  <div style="margin-bottom:14px;">
-   <button class="link-btn" onclick="switchTab('accueil')" style="text-align:left; width:auto; font-weight:800; display:flex; align-items:center; gap:6px;">← Retour aux plans</button>
+<section class="page" id="settingsPage">
+  <div class="page-header"><button class="back" onclick="closePage()">←</button><div class="page-title" data-i18n="settingsNav">Paramètres du compte</div></div>
+  <div class="page-body">
+    <div class="form-card">
+      <h3 data-i18n="displayPref">Options de personnalisation</h3>
+      <div class="settings-option">
+        <div><strong data-i18n="appLang">Langue de l'application</strong></div>
+        <select id="pageLangSelect" onchange="changeLanguage(this.value)" style="width:140px;padding:8px;border-radius:10px;background:var(--input-bg);color:var(--text-color);border:1px solid var(--border-color);">
+          <option value="fr">Français 🇫🇷</option>
+          <option value="en">English 🇬🇧</option>
+          <option value="sw">Swahili 🌍</option>
+        </select>
+      </div>
+      <div class="settings-option">
+        <div><strong data-i18n="darkMode">Mode sombre (Dark Mode)</strong></div>
+        <label class="switch">
+          <input type="checkbox" id="pageDarkModeToggle" onchange="toggleDarkMode(this.checked)">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div style="margin-top: 25px;">
+        <button class="primary" onclick="handleLogout()" style="background: #e74c3c; color: #fff;" data-i18n="logoutBtn">Fermer la session actuelle</button>
+      </div>
+    </div>
   </div>
-  <div class="section">
-   <h2 id="modalPlanName">Détails de l'actif</h2>
-   <div class="info" style="margin-top:14px;">
-    <p><b>Capital d'investissement :</b> <span id="modalPlanAmount">--</span></p>
-    <p><b>Période de cycle :</b> <span id="modalPlanDuration">--</span></p>
-    <p><b>Rendement quotidien :</b> <span id="modalPlanReturn">--</span></p>
-    <p><b>Spécifications du produit :</b> <span id="modalPlanConditions">--</span></p>
-    <p><b>Projection des gains :</b> <span class="success" id="modalPlanRisks">--</span></p>
-   </div>
-   <button id="btnSubmitPlan" class="primary" onclick="proceedToDeposit()" style="margin-top:20px;">Confirmer et procéder au dépôt</button>
+</section>
+
+<section class="page" id="paymentPage">
+  <div class="page-header"><button class="back" onclick="openPage('depositPage')">←</button><div class="page-title" data-i18n="paymentValidation">Validation de Paiement</div></div>
+  <div class="page-body">
+    <div class="form-card">
+      <h3 id="selectedVip" style="color:var(--text-color);margin-bottom:10px;" data-i18n="depositDetails">Détails du Dépôt</h3>
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:15px;" data-i18n="paymentInstructions">Veuillez effectuer le transfert du montant exact sur le numéro officiel de l'entreprise ci-dessous, puis soumettez votre preuve avec le code de transaction.</p>
+      <div class="info-box">
+        <strong data-i18n="companyNumberLabel">Numéro officiel de l'entreprise :</strong>
+        <div class="company-number">0962385107</div>
+        <button class="copy-btn" onclick="copyCompanyNumber()" data-i18n="copyNumBtn">Copier le numéro de dépôt</button>
+      </div>
+      <label data-i18n="senderPhone">Votre numéro de téléphone expéditeur</label>
+      <input id="senderNumber" type="tel" placeholder="Ex : 09xxxxxxxx">
+      <label data-i18n="txCodeLabel">Code de transaction / Référence du transfert</label>
+      <input id="transactionCode" type="text" placeholder="Entrez le code de confirmation reçu par SMS">
+      <button class="primary" onclick="submitPayment()" data-i18n="submitAdminBtn">Soumettre pour approbation par l'administrateur</button>
+    </div>
   </div>
- </main>
+</section>
 
- <!-- PAGE DÉPÔT -->
- <main id="viewDeposit" class="container main-view hidden">
-  <div style="margin-bottom:14px;">
-   <button class="link-btn" onclick="switchTab('planDetail')" style="text-align:left; width:auto; font-weight:800; display:flex; align-items:center; gap:6px;">← Retour aux détails</button>
+<section class="page" id="investPage">
+  <div class="page-header"><button class="back" onclick="closePage()">←</button><div class="page-title" data-i18n="investPageTitle">Investissement VIP (Cycle 24h)</div></div>
+  <div class="page-body">
+    <div style="margin-bottom:16px;padding:14px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:16px;font-size:13px;color:var(--text-muted);">
+      💡 <strong data-i18n="reminderLabel">Rappel :</strong> <span data-i18n="investReminderText">Dès que l'administrateur approuve votre dépôt, votre produit s'active automatiquement dans votre historique d'investissement pour un cycle de 24h.</span>
+    </div>
+    <div class="vip-grid">
+      <div class="vip-card">
+        <div class="vip-top"><span class="vip-name">VIP 1</span><span class="vip-amount">5 $</span></div>
+        <p data-i18n="plan1Text">Investissement requis : <strong>5 $</strong><br>Rendement quotidien : <strong>1,80 $</strong> / 24h<br>Cycle automatique renouvelable</p>
+      </div>
+      <div class="vip-card">
+        <div class="vip-top"><span class="vip-name">VIP 2</span><span class="vip-amount">10 $</span></div>
+        <p data-i18n="plan2Text">Investissement requis : <strong>10 $</strong><br>Rendement quotidien : <strong>3,80 $</strong> / 24h<br>Cycle automatique renouvelable</p>
+      </div>
+      <div class="vip-card">
+        <div class="vip-top"><span class="vip-name">VIP 3</span><span class="vip-amount">20 $</span></div>
+        <p data-i18n="plan3Text">Investissement requis : <strong>20 $</strong><br>Rendement quotidien : <strong>8,00 $</strong> / 24h<br>Cycle automatique renouvelable</p>
+      </div>
+      <div class="vip-card">
+        <div class="vip-top"><span class="vip-name">VIP 4</span><span class="vip-amount">50 $</span></div>
+        <p data-i18n="plan4Text">Investissement requis : <strong>50 $</strong><br>Rendement quotidien : <strong>21,00 $</strong> / 24h<br>Cycle automatique renouvelable</p>
+      </div>
+      <div class="vip-card">
+        <div class="vip-top"><span class="vip-name">VIP 5</span><span class="vip-amount">100 $</span></div>
+        <p data-i18n="plan5Text">Investissement requis : <strong>100 $</strong><br>Rendement quotidien : <strong>45,00 $</strong> / 24h<br>Cycle automatique renouvelable</p>
+      </div>
+      <div class="vip-card">
+        <div class="vip-top"><span class="vip-name">VIP 6</span><span class="vip-amount">200 $</span></div>
+        <p data-i18n="plan6Text">Investissement requis : <strong>200 $</strong><br>Rendement quotidien : <strong>95,00 $</strong> / 24h<br>Cycle automatique renouvelable</p>
+      </div>
+      <div class="vip-card">
+        <div class="vip-top"><span class="vip-name">VIP 7</span><span class="vip-amount">500 $</span></div>
+        <p data-i18n="plan7Text">Investissement requis : <strong>500 $</strong><br>Rendement quotidien : <strong>250,00 $</strong> / 24h<br>Cycle automatique renouvelable</p>
+      </div>
+      <div class="vip-card">
+        <div class="vip-top"><span class="vip-name">VIP 8</span><span class="vip-amount">1 000 $</span></div>
+        <p data-i18n="plan8Text">Investissement requis : <strong>1 000 $</strong><br>Rendement quotidien : <strong>550,00 $</strong> / 24h<br>Cycle automatique renouvelable</p>
+      </div>
+    </div>
   </div>
-  <div class="section">
-   <h2>💳 Validation du Dépôt</h2>
-   <div class="info">
-    <p><b>Produit sélectionné :</b> <span id="depPlanName">--</span></p>
-    <p><b>Montant exact dû :</b> <span id="depAmount" class="success">--</span></p>
-    <p><b>Bénéficiaire officiel :</b> <strong style="color:var(--blue);">Landrine</strong></p>
-    <p><b>Numéro de versement :</b> <strong style="color:var(--blue); font-size:16px;">0965459468</strong></p>
-   </div>
-   
-   <button class="copy-btn" onclick="copyDepositNumber()" style="width:100%; margin-top:10px; padding:12px;">📋 Copier le numéro (Landrine)</button>
+</section>
 
-   <div class="info" style="background:rgba(247,214,24,.12); border-left:4px solid var(--yellow); margin-top:12px;">
-    <b>Procédure de validation :</b><br>
-    Transférez le montant exact sur le compte de <b>Landrine (0965459468)</b>, puis remplissez le numéro de l'expéditeur et l'ID de transaction ci-dessous.
-   </div>
-
-   <label>📞 Votre numéro de téléphone (qui a envoyé l'argent) *</label>
-   <input type="tel" id="depSenderPhone" placeholder="09XXXXXXXX">
-
-   <label>🔢 Référence ou ID de transaction *</label>
-   <input type="text" id="depTxRef" placeholder="Ex. TX987654321">
-
-   <button id="btnConfirmDeposit" class="primary" onclick="confirmDeposit(this)">Soumettre pour validation</button>
+<section class="page" id="withdrawPage">
+  <div class="page-header"><button class="back" onclick="closePage()">←</button><div class="page-title" data-i18n="withdrawPageTitle">Retrait des Fonds</div></div>
+  <div class="page-body">
+    <div class="form-card">
+      <div class="info-box" data-i18n="withdrawRulesBox">Montant minimum : 3 $ | Frais de réseau : 5% | Horaires de traitement : 08h00 - 15h00</div>
+      <label data-i18n="withdrawAmountLabel">Montant du retrait souhaité (USD)</label>
+      <input id="withdrawAmount" type="number" min="3" placeholder="Ex : 20">
+      <label data-i18n="receiverPhoneLabel">Numéro de réception mobile</label>
+      <input id="withdrawNumber" type="tel" placeholder="Votre numéro de téléphone">
+      <label data-i18n="paymentOperatorLabel">Opérateur de paiement</label>
+      <select id="withdrawMethod"><option>Airtel Money</option><option>Orange Money</option><option>Vodacom M-Pesa</option></select>
+      <button class="primary" onclick="submitWithdraw()" data-i18n="submitWithdrawBtn">Valider la demande de retrait</button>
+    </div>
   </div>
- </main>
+</section>
 
- <!-- PAGE RETRAIT -->
- <main id="viewWithdraw" class="container main-view hidden">
-  <div style="margin-bottom:14px;">
-   <button class="link-btn" onclick="switchTab('accueil')" style="text-align:left; width:auto; font-weight:800; display:flex; align-items:center; gap:6px;">← Retour à l'accueil</button>
+<section class="page" id="referralPage">
+  <div class="page-header"><button class="back" onclick="closePage()">←</button><div class="page-title" data-i18n="referralPageTitle">Programme de Parrainage</div></div>
+  <div class="page-body">
+    <div class="form-card">
+      <h3 data-i18n="exclusiveRefTitle">Votre lien de parrainage exclusif (Auto-Parrainage Intégré)</h3>
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:10px;" data-i18n="exclusiveRefDesc">Partagez ce lien avec vos filleuls pour bâtir votre réseau sur 3 niveaux et percevoir des commissions validées par l'administrateur.</p>
+      <input id="refLink" readonly value="Génération en cours...">
+      <button class="primary" onclick="copyRefLink()" style="margin-bottom:20px;" data-i18n="copyRefBtn">Copier le lien de parrainage</button>
+      
+      <h3 style="margin-top:10px;margin-bottom:8px;color:var(--text-color);" data-i18n="uplineInfoTitle">Informations sur votre Parrain</h3>
+      <div id="myUplineBox" class="info-box" style="margin-bottom:20px;">
+        Chargement des informations du parrain...
+      </div>
+
+      <h3 style="margin-top:15px;margin-bottom:12px;color:var(--text-color);" data-i18n="networkDetailsTitle">Détails de votre Réseau (3 Niveaux)</h3>
+      <p style="color:var(--text-muted);font-size:12px;margin-bottom:15px;" data-i18n="networkDetailsDesc">Visualisez ci-dessous le numéro de chaque filleul, son statut d'investissement et le montant de commission perçu après approbation par l'administrateur.</p>
+      
+      <div class="ref-level-card">
+        <div class="ref-level-header"><span data-i18n="level1Header">Niveau 1 (Commission : 32%)</span><span style="color:var(--accent-gold);" id="countLevel1">0 filleul(s)</span></div>
+        <div id="listLevel1"><div class="empty" style="padding:10px 0;" data-i18n="noRefLevel">Aucun filleul au niveau 1</div></div>
+      </div>
+
+      <div class="ref-level-card">
+        <div class="ref-level-header"><span data-i18n="level2Header">Niveau 2 (Commission : 5%)</span><span style="color:var(--accent-gold);" id="countLevel2">0 filleul(s)</span></div>
+        <div id="listLevel2"><div class="empty" style="padding:10px 0;" data-i18n="noRefLevel">Aucun filleul au niveau 2</div></div>
+      </div>
+
+      <div class="ref-level-card">
+        <div class="ref-level-header"><span data-i18n="level3Header">Niveau 3 (Commission : 1%)</span><span style="color:var(--accent-gold);" id="countLevel3">0 filleul(s)</span></div>
+        <div id="listLevel3"><div class="empty" style="padding:10px 0;" data-i18n="noRefLevel">Aucun filleul au niveau 3</div></div>
+      </div>
+    </div>
   </div>
-  <div class="section">
-   <h2>💸 Demande de Retrait</h2>
-   <div class="info" style="background:rgba(0,133,247,.08); border-left:4px solid var(--blue); margin-bottom:12px;">
-    ℹ️ <b>Conditions de retrait :</b><br>
-    • Montant minimum : <b>3 500 FC</b><br>
-    • Frais de service : <b>7%</b><br>
-    • Disponibilité : <b>24h/24 et 7j/7</b>
-   </div>
-   <label>Opérateur</label>
-   <select id="withdrawOperator">
-    <option>Airtel Money</option>
-   </select>
-   <label>Numéro de téléphone de réception (Airtel)</label>
-   <input type="tel" id="withdrawPhone" placeholder="09XXXXXXXX">
-   <label>Montant à retirer (FC)</label>
-   <input id="withdrawAmount" type="number" min="3500" placeholder="Minimum 3500 FC">
-   <button id="btnDemoWithdraw" class="primary" onclick="demoWithdraw(this)">Lancer la demande de retrait</button>
+</section>
+
+<section class="page" id="aboutPage">
+  <div class="page-header"><button class="back" onclick="closePage()">←</button><div class="page-title" data-i18n="aboutPageTitle">À propos de Liberty Funds</div></div>
+  <div class="page-body">
+    <div class="form-card">
+      <h3 data-i18n="platformPresentation">Présentation de la plateforme</h3>
+      <p style="color:var(--text-muted);line-height:1.6;margin-bottom:15px;" data-i18n="aboutText1">Liberty Funds est une solution innovante d'investissement et de gestion d'actifs numériques conçue pour offrir à notre communauté des rendements réguliers et sécurisés 24h/24.</p>
+      
+      <h4 style="color:var(--text-color);margin:15px 0 8px;" data-i18n="keyFeatures">Fonctionnalités clés :</h4>
+      <p style="color:var(--text-muted);line-height:1.6;margin-bottom:10px;" data-i18n="feature1">• <strong>Dépôts & Niveaux VIP :</strong> Choisissez votre palier, effectuez votre transfert et soumettez votre preuve pour approbation rapide par l'administrateur.</p>
+      <p style="color:var(--text-muted);line-height:1.6;margin-bottom:10px;" data-i18n="feature2">• <strong>Investissements sur 24h :</strong> Dès l'approbation du dépôt, votre produit s'active automatiquement dans votre historique.</p>
+      <p style="color:var(--text-muted);line-height:1.6;margin-bottom:10px;" data-i18n="feature3">• <strong>Réseau de Parrainage Détaillé :</strong> Suivez en temps réel les numéros de vos filleuls, leurs investissements approuvés et les montants reçus sur 3 niveaux (32%, 5% et 1%).</p>
+      <p style="color:var(--text-muted);line-height:1.6;" data-i18n="feature4">• <strong>Retraits Rapides :</strong> Transférez vos profits vers votre compte mobile money en toute sécurité et transparence.</p>
+    </div>
   </div>
- </main>
+</section>
 
- <!-- ONGLET ÉQUIPE (AVEC LES TROIS TABLEAUX 33%, 5%, 1%) -->
- <main id="viewEquipe" class="container main-view hidden">
-  <div class="hero" style="background:linear-gradient(135deg,rgba(13,27,42,.95),rgba(0,133,247,.95))">
-   <h1>Programme Partenaire & Réseau 👥</h1>
-   <p>Développez votre équipe sur 3 niveaux sécurisés et percevez des commissions exceptionnelles générées par vos filleuls.</p>
+<section class="page" id="gamePage">
+  <div class="page-header"><button class="back" onclick="closePage()">←</button><div class="page-title" data-i18n="wheelPageTitle">Jeu de la Roue Vrai/Faux</div></div>
+  <div class="page-body">
+    <div class="form-card" style="text-align:center">
+      <h3 data-i18n="wheelFortuneTitle">Roue de la Fortune</h3>
+      <p style="color:var(--text-muted);margin:10px 0 15px" data-i18n="wheelFortuneDesc">Tentez de doubler votre mise (Minimum 1 $) en pronostiquant le bon résultat sur notre roue interactive.</p>
+      
+      <label style="text-align:left;" data-i18n="betAmountLabel">Montant de la mise ($)</label>
+      <input id="wheelBetAmount" type="number" min="1" value="1" placeholder="Ex : 1">
+
+      <div style="margin:10px 0;">
+        <label style="text-align:left;margin-bottom:6px;" data-i18n="forecastChoiceLabel">Votre choix de pronostic :</label>
+        <div class="choice-group">
+          <div id="choiceVrai" class="choice-btn selected" onclick="selectWheelChoice('Vrai')" data-i18n="trueBtn">VRAI</div>
+          <div id="choiceFaux" class="choice-btn" onclick="selectWheelChoice('Faux')" data-i18n="falseBtn">FAUX</div>
+        </div>
+      </div>
+
+      <div style="margin:10px 0;font-size:14px;color:var(--text-muted)"><span data-i18n="spinsLeftText">Tours disponibles aujourd'hui :</span> <strong id="spinsLeft">5</strong> / 5</div>
+
+      <div id="wheel" style="width:180px;height:180px;border-radius:50%;margin:20px auto;border:8px solid var(--btn-dark-bg);background:conic-gradient(var(--accent-gold) 0 180deg,var(--card-bg) 180deg 360deg);display:grid;place-items:center;transition: transform 8s cubic-bezier(0.15, 0.95, 0.35, 1)">
+        <div style="width:50px;height:50px;border-radius:50%;background:var(--btn-dark-bg);color:var(--btn-dark-color);display:grid;place-items:center;font-weight:900;font-size:12px">ROUE</div>
+      </div>
+      <button class="primary" id="spinBtn" onclick="spinWheel()" data-i18n="spinWheelBtn">Lancer la roue (Mise sécurisée)</button>
+      <div id="gameResult" style="font-weight:800;font-size:15px;margin-top:15px;" data-i18n="readyToPlay">Prêt à jouer</div>
+    </div>
+
+    <div class="card" style="margin-top: 20px;">
+      <h3 style="margin-bottom: 12px; font-size: 16px;" data-i18n="wheelHistoryTitle">Historique du Jeu de la Roue</h3>
+      <div id="wheelHistoryList" class="empty" data-i18n="noWheelHistory">Aucun historique de jeu enregistré.</div>
+    </div>
   </div>
-
-  <div class="section">
-   <h2>🔗 Partagez votre opportunité</h2>
-   <label>Votre code de parrainage personnel</label>
-   <div class="copy-box">
-    <input id="refCodeDisplay" type="text" readonly value="RDC-8842">
-    <button class="copy-btn" onclick="copyRef()">Copier</button>
-   </div>
-   <label style="margin-top:10px;">Votre lien d'invitation direct</label>
-   <div class="copy-box">
-    <input id="refLinkDisplay" type="text" readonly value="https://investrdc.cd/ref?id=RDC-8842">
-    <button class="copy-btn" onclick="copyLink()">Copier</button>
-   </div>
-  </div>
-
-  <!-- Tableau 1 : Niveau 1 (33%) -->
-  <div class="section">
-   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-    <h2 style="margin:0; font-size:17px;">👥 Niveau 1 (Filleuls Directs)</h2>
-    <span class="badge">33%</span>
-   </div>
-   <p style="color:var(--muted); font-size:12.5px; margin:0 0 10px;">Membres inscrits : <b id="countN1">0</b> | Gains totaux : <span class="success" id="commN1">0 FC</span></p>
-   <table class="team-table">
-    <thead>
-     <tr>
-      <th>Téléphone</th>
-      <th>Date</th>
-      <th style="text-align:right;">Commission (33%)</th>
-     </tr>
-    </thead>
-    <tbody id="teamBodyN1">
-     <tr><td colspan="3" style="text-align:center; color:var(--muted);">Aucun membre dans ce niveau.</td></tr>
-    </tbody>
-   </table>
-  </div>
-
-  <!-- Tableau 2 : Niveau 2 (5%) -->
-  <div class="section">
-   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-    <h2 style="margin:0; font-size:17px;">👥 Niveau 2 (Filleuls de N1)</h2>
-    <span class="badge">5%</span>
-   </div>
-   <p style="color:var(--muted); font-size:12.5px; margin:0 0 10px;">Membres actifs : <b id="countN2">0</b> | Gains totaux : <span class="success" id="commN2">0 FC</span></p>
-   <table class="team-table">
-    <thead>
-     <tr>
-      <th>Téléphone</th>
-      <th>Date</th>
-      <th style="text-align:right;">Commission (5%)</th>
-     </tr>
-    </thead>
-    <tbody id="teamBodyN2">
-     <tr><td colspan="3" style="text-align:center; color:var(--muted);">Aucun membre dans ce niveau.</td></tr>
-    </tbody>
-   </table>
-  </div>
-
-  <!-- Tableau 3 : Niveau 3 (1%) -->
-  <div class="section">
-   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-    <h2 style="margin:0; font-size:17px;">👥 Niveau 3 (Filleuls de N2)</h2>
-    <span class="badge">1%</span>
-   </div>
-   <p style="color:var(--muted); font-size:12.5px; margin:0 0 10px;">Membres actifs : <b id="countN3">0</b> | Gains totaux : <span class="success" id="commN3">0 FC</span></p>
-   <table class="team-table">
-    <thead>
-     <tr>
-      <th>Téléphone</th>
-      <th>Date</th>
-      <th style="text-align:right;">Commission (1%)</th>
-     </tr>
-    </thead>
-    <tbody id="teamBodyN3">
-     <tr><td colspan="3" style="text-align:center; color:var(--muted);">Aucun membre dans ce niveau.</td></tr>
-    </tbody>
-   </table>
-  </div>
- </main>
-
- <!-- ONGLET PROFIL -->
- <main id="viewProfil" class="container main-view hidden">
-  <div class="hero" style="background:linear-gradient(135deg,rgba(16,136,80,.95),rgba(0,133,247,.95))">
-   <h1>Espace Personnel & Historique 👤</h1>
-   <p>Suivez l'état de vos finances, vos transactions et gérez vos paramètres de compte en toute transparence.</p>
-  </div>
-
-  <div class="section">
-   <h2>Informations du compte</h2>
-   <div class="profile-line"><b>Téléphone mobile :</b> <span id="profilePhone">--</span></div>
-   <div class="profile-line"><b>Niveau de sécurité :</b> <span class="success">Compte certifié & sécurisé 🇨🇩</span></div>
-   <div class="profile-line"><b>Code parrain :</b> <span id="profileRefCode">--</span></div>
-   <div class="profile-line"><b>Parrain attribué :</b> <span id="profileReferredBy">Aucun</span></div>
-  </div>
-
-  <div class="profile-accordion">
-   <div class="profile-accordion-header" onclick="toggleProfileAccordion(this)">
-    <span>Historique des Dépôts & Bonus</span>
-    <span class="arrow">▼</span>
-   </div>
-   <div class="profile-accordion-content">
-    <div id="profileRecharges" class="clean-tx-list">Aucun dépôt répertorié.</div>
-   </div>
-  </div>
-
-  <div class="profile-accordion">
-   <div class="profile-accordion-header" onclick="toggleProfileAccordion(this)">
-    <span>Historique des Retraits</span>
-    <span class="arrow">▼</span>
-   </div>
-   <div class="profile-accordion-content">
-    <div id="profileWithdrawals" class="clean-tx-list">Aucun retrait répertorié.</div>
-   </div>
-  </div>
-
-  <div class="profile-accordion">
-   <div class="profile-accordion-header" onclick="toggleProfileAccordion(this)">
-    <span>Portefeuille d'Investissements</span>
-    <span class="arrow">▼</span>
-   </div>
-   <div class="profile-accordion-content">
-    <div id="profileInvestments" class="clean-tx-list">Aucun actif actif pour le moment.</div>
-   </div>
-  </div>
-
-  <button class="logout" onclick="logout()">Se déconnecter de la session</button>
- </main>
-
- <!-- NAVIGATION DU BAS -->
- <nav class="bottom">
-  <button id="navAccueil" class="active" onclick="switchTab('accueil')"><span>🏠</span>Accueil</button>
-  <button id="navEquipe" onclick="switchTab('equipe')"><span>👥</span>Équipe (3 Niveaux)</button>
-  <button id="navProfil" onclick="switchTab('profil')"><span>👤</span>Mon Profil</button>
- </nav>
 </section>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
-  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
-  import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  import { getFirestore, collection, addDoc, getDocs, doc, setDoc, getDoc, updateDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
   const firebaseConfig = {
-    apiKey: "AIzaSyB_SAk06Yxk3RxybMw_wmIbbnf1uVkjEDE",
-    authDomain: "invest-rdc-dc876.firebaseapp.com",
-    projectId: "invest-rdc-dc876",
-    storageBucket: "invest-rdc-dc876.firebasestorage.app",
-    messagingSenderId: "772626561525",
-    appId: "1:772626561525:web:b89a210b244005c58cc8bc"
+    apiKey: "AIzaSyCcHdh4w-HggtFN6d4E0nIGdb-t2s0MYe4",
+    authDomain: "liberty-30448.firebaseapp.com",
+    projectId: "liberty-30448",
+    storageBucket: "liberty-30448.firebasestorage.app",
+    messagingSenderId: "956690521542",
+    appId: "1:956690521542:web:78c706c76e5bbec0d4e6c7"
   };
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
 
-  let selectedPlanData = { name: '', amount: 0, dailyGain: 0 };
-  let currentForgotPhone = '';
+  let currentUser = null;
+  let userData = { mainBalance: 0, profitBalance: 0, wheelPlays: 0, wheelTotalPlays: 0, referralCommissionEarned: 0 };
+  let activeHistoryTab = 'deposit';
+  let depositsList = [];
+  let withdrawalsList = [];
+  let investmentsList = [];
+  let wheelHistoryList = [];
+  let currentWheelChoice = 'Vrai';
+  let isWheelSpinning = false;
+  let wheelRotation = 0;
+  let currentLanguage = localStorage.getItem('liberty_lang') || 'fr';
+  let isDarkMode = localStorage.getItem('liberty_dark') === 'true';
+  let historyInterval = null;
 
-  window.showScreen = function(screenId){
-   document.getElementById('loginScreen').classList.add('hidden');
-   document.getElementById('registerScreen').classList.add('hidden');
-   document.getElementById('forgotScreen').classList.add('hidden');
-   document.getElementById(screenId).classList.remove('hidden');
-  }
+  // Code ou ID par défaut pour l'auto-parrainage si l'utilisateur visite sans lien de parrainage direct
+  const DEFAULT_AUTO_REF = "LIBERTY_MASTER_OFFICIAL";
 
-  window.toggleProfileAccordion = function(headerElement) {
-   const parent = headerElement.parentElement;
-   parent.classList.toggle('active');
-  }
+  const vipProfits = {
+    "VIP 1": 1.80,
+    "VIP 2": 3.80,
+    "VIP 3": 8.00,
+    "VIP 4": 21.00,
+    "VIP 5": 45.00,
+    "VIP 6": 95.00,
+    "VIP 7": 250.00,
+    "VIP 8": 550.00
+  };
 
-  window.getUserData = function(){
-   let u = JSON.parse(localStorage.getItem('investRdcUser') || 'null');
-   if(!u){
-    u = { 
-      phone: '', 
-      name: '',
-      balance: 0, 
-      invested: 0, 
-      transactions: [], 
-      purchasedPlans: [], 
-      activeInvestments: [], 
-      teamN1: [], 
-      teamN2: [], 
-      teamN3: [],
-      referredBy: '',
-      isAdmin: false,
-      isActive: true,
-      myRefCode: ''
-    };
-   }
-   return u;
-  }
-
-  window.saveUserData = async function(u){
-   localStorage.setItem('investRdcUser', JSON.stringify(u));
-   if(u.phone){
-    try {
-      await setDoc(doc(db, "users", u.phone), u, { merge: true });
-    } catch(e) {
-      console.error("Erreur de sauvegarde Firestore :", e);
-    }
-   }
-  }
-
-  async function distributeCommissions(buyerUser, amount, planName) {
-    if(!buyerUser.referredBy) return;
-
-    try {
-      const q = query(collection(db, "users"), where("myRefCode", "==", buyerUser.referredBy));
-      const querySnapshot = await getDocs(q);
-      
-      if(!querySnapshot.empty) {
-        let p1Doc = querySnapshot.docs[0];
-        let p1Data = p1Doc.data();
-        let comm1 = Math.round(amount * 0.33);
-        p1Data.balance += comm1;
-        
-        let member1 = p1Data.teamN1.find(m => m.phone === buyerUser.phone);
-        if(member1) {
-          member1.comm = (member1.comm || 0) + comm1;
-        } else {
-          p1Data.teamN1.push({ phone: buyerUser.phone, comm: comm1, date: new Date().toLocaleDateString() });
-        }
-
-        p1Data.transactions.unshift({
-          type: `Commission N1 (33% - ${planName})`,
-          amount: comm1,
-          date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
-          status: 'Approuvé'
-        });
-
-        await updateDoc(p1Doc.ref, {
-          balance: p1Data.balance,
-          teamN1: p1Data.teamN1,
-          transactions: p1Data.transactions
-        });
-
-        if(p1Data.referredBy) {
-          const q2 = query(collection(db, "users"), where("myRefCode", "==", p1Data.referredBy));
-          const qs2 = await getDocs(q2);
-          if(!qs2.empty) {
-            let p2Doc = qs2.docs[0];
-            let p2Data = p2Doc.data();
-            let comm2 = Math.round(amount * 0.05);
-            p2Data.balance += comm2;
-
-            let member2 = p2Data.teamN2.find(m => m.phone === buyerUser.phone);
-            if(member2) {
-              member2.comm = (member2.comm || 0) + comm2;
-            } else {
-              p2Data.teamN2.push({ phone: buyerUser.phone, comm: comm2, date: new Date().toLocaleDateString() });
-            }
-
-            p2Data.transactions.unshift({
-              type: `Commission N2 (5% - ${planName})`,
-              amount: comm2,
-              date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
-              status: 'Approuvé'
-            });
-
-            await updateDoc(p2Doc.ref, {
-              balance: p2Data.balance,
-              teamN2: p2Data.teamN2,
-              transactions: p2Data.transactions
-            });
-
-            if(p2Data.referredBy) {
-              const q3 = query(collection(db, "users"), where("myRefCode", "==", p2Data.referredBy));
-              const qs3 = await getDocs(q3);
-              if(!qs3.empty) {
-                let p3Doc = qs3.docs[0];
-                let p3Data = p3Doc.data();
-                let comm3 = Math.round(amount * 0.01);
-                p3Data.balance += comm3;
-
-                let member3 = p3Data.teamN3.find(m => m.phone === buyerUser.phone);
-                if(member3) {
-                  member3.comm = (member3.comm || 0) + comm3;
-                } else {
-                  p3Data.teamN3.push({ phone: buyerUser.phone, comm: comm3, date: new Date().toLocaleDateString() });
-                }
-
-                p3Data.transactions.unshift({
-                  type: `Commission N3 (1% - ${planName})`,
-                  amount: comm3,
-                  date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
-                  status: 'Approuvé'
-                });
-
-                await updateDoc(p3Doc.ref, {
-                  balance: p3Data.balance,
-                  teamN3: p3Data.teamN3,
-                  transactions: p3Data.transactions
-                });
-              }
-            }
-          }
-        }
-      }
-    } catch(e) {
-      console.error("Erreur distribution commissions :", e);
-    }
-  }
-
-  async function syncApprovedDeposits(){
-    let u = getUserData();
-    let updated = false;
-
-    u.transactions.forEach(tx => {
-      if(tx.type && tx.type.startsWith('Dépôt') && (tx.status === 'Approuvé' || tx.status === 'Succès') && !tx.activated){
-        tx.activated = true;
-        updated = true;
-        u.invested += tx.amount;
-
-        let planName = tx.planName || tx.type.replace('Dépôt (', '').replace(')', '');
-        let dailyGain = tx.dailyGain || Math.round(tx.amount * 0.34);
-
-        u.activeInvestments.push({
-          name: planName,
-          amount: tx.amount,
-          dailyGain: dailyGain,
-          startTime: Date.now(),
-          lastCheck: Date.now()
-        });
-
-        distributeCommissions(u, tx.amount, planName);
-      }
-    });
-
-    if(updated){
-      await saveUserData(u);
-    }
-  }
-
-  window.registerWithFirebase = async function(btn) {
-    const phone = document.getElementById('regPhone').value.trim();
-    const pass = document.getElementById('regPass').value;
-    const passConfirm = document.getElementById('regPassConfirm').value;
-    const secretQuestion = document.getElementById('regSecretQuestion').value;
-    const secretAnswer = document.getElementById('regSecretAnswer').value.trim();
-    const refCode = document.getElementById('regRef').value.trim();
-
-    if(!phone || phone.length < 9) { alert('Veuillez entrer un numéro de téléphone valide.'); return; }
-    if(!pass || pass.length < 6) { alert('Le mot de passe doit comporter au moins 6 caractères.'); return; }
-    if(pass !== passConfirm) { alert('Les mots de passe ne correspondent pas.'); return; }
-    if(!secretAnswer) { alert('Veuillez renseigner votre réponse secrète.'); return; }
-
-    if(refCode && refCode === phone) {
-      alert("Erreur de sécurité : Vous ne pouvez pas vous parrainer vous-même.");
-      return;
-    }
-
-    btn.disabled = true;
-
-    try {
-      const userDocRef = doc(db, "users", phone);
-      const userSnap = await getDoc(userDocRef);
-      if(userSnap.exists()) {
-        btn.disabled = false;
-        alert('Ce numéro de téléphone est déjà enregistré. Veuillez vous connecter.');
-        return;
-      }
-
-      let referrerRef = null;
-      if(refCode) {
-        const qRef = query(collection(db, "users"), where("myRefCode", "==", refCode));
-        const refSnap = await getDocs(qRef);
-        if(refSnap.empty) {
-          btn.disabled = false;
-          alert('Erreur : Le code de parrainage entré est invalide ou inexistant.');
-          return;
-        }
-        referrerRef = refSnap.docs[0];
-        if(referrerRef.id === phone) {
-          btn.disabled = false;
-          alert('Erreur de sécurité : Auto-parrainage interdit.');
-          return;
-        }
-      }
-
-      const fakeEmail = phone + "@investrdc.cd";
-      await createUserWithEmailAndPassword(auth, fakeEmail, pass);
-      
-      const generatedRefCode = 'RDC-' + Math.floor(1000 + Math.random() * 9000);
-
-      let u = { 
-        phone: phone, 
-        name: 'Membre ' + phone,
-        password: pass,
-        secretQuestion: secretQuestion,
-        secretAnswer: secretAnswer,
-        balance: 500, 
-        invested: 0, 
-        transactions: [{
-          type: 'Bonus de bienvenue',
-          amount: 500,
-          date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
-          status: 'Approuvé'
-        }], 
-        purchasedPlans: [], 
-        activeInvestments: [], 
-        teamN1: [], 
-        teamN2: [], 
-        teamN3: [],
-        referredBy: refCode || '',
-        myRefCode: generatedRefCode,
-        isAdmin: false,
-        isActive: true
-      };
-
-      await setDoc(userDocRef, u);
-
-      if(referrerRef) {
-        let parentData = referrerRef.data();
-        if(!parentData.teamN1.some(m => m.phone === phone)) {
-          parentData.teamN1.push({ phone: phone, comm: 0, date: new Date().toLocaleDateString() });
-          await updateDoc(referrerRef.ref, { teamN1: parentData.teamN1 });
-        }
-
-        if(parentData.referredBy) {
-          const qRef2 = query(collection(db, "users"), where("myRefCode", "==", parentData.referredBy));
-          const refSnap2 = await getDocs(qRef2);
-          if(!refSnap2.empty) {
-            let gpDoc = refSnap2.docs[0];
-            let gpData = gpDoc.data();
-            if(!gpData.teamN2.some(m => m.phone === phone)) {
-              gpData.teamN2.push({ phone: phone, comm: 0, date: new Date().toLocaleDateString() });
-              await updateDoc(gpDoc.ref, { teamN2: gpData.teamN2 });
-            }
-
-            if(gpData.referredBy) {
-              const qRef3 = query(collection(db, "users"), where("myRefCode", "==", gpData.referredBy));
-              const refSnap3 = await getDocs(qRef3);
-              if(!refSnap3.empty) {
-                let ggpDoc = refSnap3.docs[0];
-                let ggpData = ggpDoc.data();
-                if(!ggpData.teamN3.some(m => m.phone === phone)) {
-                  ggpData.teamN3.push({ phone: phone, comm: 0, date: new Date().toLocaleDateString() });
-                  await updateDoc(ggpDoc.ref, { teamN3: ggpData.teamN3 });
-                }
-              }
-            }
-          }
-        }
-      }
-
-      localStorage.setItem('investRdcUser', JSON.stringify(u));
-      btn.disabled = false;
-      document.getElementById('welcome').classList.remove('hidden');
-    } catch (error) {
-      btn.disabled = false;
-      if (error.code === 'auth/email-already-in-use') {
-        alert('Ce numéro de téléphone est déjà enregistré. Veuillez vous connecter.');
-      } else {
-        alert("Erreur lors de l'inscription : " + error.message);
-      }
+  const translations = {
+    fr: {
+      startAdventure: "Commencer l'aventure",
+      tabRegister: "Créer un compte",
+      tabLogin: "Se connecter",
+      joinTitle: "Rejoignez Liberty Funds",
+      joinSub: "Remplissez les informations ci-dessous pour ouvrir votre portefeuille sécurisé.",
+      fullName: "Nom complet",
+      phoneNum: "Numéro de téléphone",
+      password: "Mot de passe",
+      refCode: "Code de parrainage (Auto-parrainage actif)",
+      validateReg: "Valider l'inscription",
+      loginTitle: "Accès sécurisé au compte",
+      loginSub: "Veuillez saisir vos identifiants pour accéder à votre tableau de bord.",
+      forgotPass: "Mot de passe oublié ?",
+      loginBtn: "Connexion",
+      displayPref: "Préférences d'affichage",
+      languageLabel: "Langue",
+      darkMode: "Mode sombre",
+      mainWallet: "Portefeuille Principal (Disponible)",
+      profitWallet: "Portefeuille de Profits (Gains 24h & Commissions)",
+      depositVip: "Dépôt VIP",
+      investBtn: "Investir",
+      withdrawBtn: "Retirer",
+      navSpace: "ESPACE DE NAVIGATION",
+      wheelGame: "Jeu Roue",
+      depositNav: "Dépôt",
+      aboutNav: "À propos",
+      referralNav: "Parrainage",
+      settingsNav: "Réglages",
+      txHistory: "Suivi des Transactions & Investissements",
+      tabDeposits: "Dépôts",
+      tabWithdraws: "Retraits",
+      tabInvests: "Investissements",
+      noHistory: "Aucun historique enregistré pour le moment.",
+      selectVipTitle: "Sélectionnez votre palier VIP",
+      selectVipDesc: "Chaque niveau d'investissement vous permet d'activer des plans de rendement garantis sur 24 heures et de booster votre éligibilité aux commissions de parrainage.",
+      vip1Desc: "Rendement quotidien : 1,80 $ / 24h<br>Activation rapide validée par l'admin",
+      vip2Desc: "Rendement quotidien : 3,80 $ / 24h<br>Activation rapide validée par l'admin",
+      vip3Desc: "Rendement quotidien : 8,00 $ / 24h<br>Activation rapide validée par l'admin",
+      vip4Desc: "Rendement quotidien : 21,00 $ / 24h<br>Activation rapide validée par l'admin",
+      vip5Desc: "Rendement quotidien : 45,00 $ / 24h<br>Activation rapide validée par l'admin",
+      vip6Desc: "Rendement quotidien : 95,00 $ / 24h<br>Activation rapide validée par l'admin",
+      vip7Desc: "Rendement quotidien : 250,00 $ / 24h<br>Activation rapide validée par l'admin",
+      vip8Desc: "Rendement quotidien : 550,00 $ / 24h<br>Activation rapide validée par l'admin",
+      deposit5: "Déposer 5 $", deposit10: "Déposer 10 $", deposit20: "Déposer 20 $", deposit50: "Déposer 50 $",
+      deposit100: "Déposer 100 $", deposit200: "Déposer 200 $", deposit500: "Déposer 500 $", deposit1000: "Déposer 1 000 $",
+      appLang: "Langue de l'application",
+      logoutBtn: "Fermer la session actuelle",
+      paymentValidation: "Validation de Paiement",
+      depositDetails: "Détails du Dépôt",
+      paymentInstructions: "Veuillez effectuer le transfert du montant exact sur le numéro officiel de l'entreprise ci-dessous, puis soumettez votre preuve avec le code de transaction.",
+      companyNumberLabel: "Numéro officiel de l'entreprise :",
+      copyNumBtn: "Copier le numéro de dépôt",
+      senderPhone: "Votre numéro de téléphone expéditeur",
+      txCodeLabel: "Code de transaction / Référence du transfert",
+      submitAdminBtn: "Soumettre pour approbation par l'administrateur",
+      investPageTitle: "Investissement VIP (Cycle 24h)",
+      reminderLabel: "Rappel :",
+      investReminderText: "Dès que l'administrateur approuve votre dépôt, votre produit s'active automatiquement dans votre historique d'investissement pour un cycle de 24h.",
+      withdrawPageTitle: "Retrait des Fonds",
+      withdrawRulesBox: "Montant minimum : 3 $ | Frais de réseau : 5% | Horaires de traitement : 08h00 - 15h00",
+      withdrawAmountLabel: "Montant du retrait souhaité (USD)",
+      receiverPhoneLabel: "Numéro de réception mobile",
+      paymentOperatorLabel: "Opérateur de paiement",
+      submitWithdrawBtn: "Valider la demande de retrait",
+      referralPageTitle: "Programme de Parrainage",
+      exclusiveRefTitle: "Votre lien de parrainage exclusif",
+      exclusiveRefDesc: "Partagez ce lien avec vos filleuls pour bâtir votre réseau sur 3 niveaux et percevoir des commissions validées par l'administrateur.",
+      copyRefBtn: "Copier le lien de parrainage",
+      uplineInfoTitle: "Informations sur votre Parrain",
+      networkDetailsTitle: "Détails de votre Réseau (3 Niveaux)",
+      networkDetailsDesc: "Visualisez ci-dessous le numéro de chaque filleul, son statut d'investissement et le montant de commission perçu après approbation par l'administrateur.",
+      level1Header: "Niveau 1 (Commission : 32%)",
+      level2Header: "Niveau 2 (Commission : 5%)",
+      level3Header: "Niveau 3 (Commission : 1%)",
+      noRefLevel: "Aucun filleul à ce niveau",
+      aboutPageTitle: "À propos de Liberty Funds",
+      platformPresentation: "Présentation de la plateforme",
+      aboutText1: "Liberty Funds est une solution innovante d'investissement et de gestion d'actifs numériques conçue pour offrir à notre communauté des rendements réguliers et sécurisés 24h/24.",
+      keyFeatures: "Fonctionnalités clés :",
+      feature1: "• <strong>Dépôts & Niveaux VIP :</strong> Choisissez votre palier, effectuez votre transfert et soumettez votre preuve pour approbation rapide par l'administrateur.",
+      feature2: "• <strong>Investissements sur 24h :</strong> Dès l'approbation du dépôt, votre produit s'active automatiquement dans votre historique.",
+      feature3: "• <strong>Réseau de Parrainage Détaillé :</strong> Suivez en temps réel les numéros de vos filleuls, leurs investissements approuvés et les montants reçus sur 3 niveaux (32%, 5% et 1%).",
+      feature4: "• <strong>Retraits Rapides :</strong> Transférez vos profits vers votre compte mobile money en toute sécurité et transparence.",
+      wheelPageTitle: "Jeu de la Roue Vrai/Faux",
+      wheelFortuneTitle: "Roue de la Fortune",
+      wheelFortuneDesc: "Tentez de doubler votre mise (Minimum 1 $) en pronostiquant le bon résultat sur notre roue interactive.",
+      betAmountLabel: "Montant de la mise ($)",
+      forecastChoiceLabel: "Votre choix de pronostic :",
+      trueBtn: "VRAI",
+      falseBtn: "FAUX",
+      spinsLeftText: "Tours disponibles aujourd'hui :",
+      spinWheelBtn: "Lancer la roue (Mise sécurisée)",
+      readyToPlay: "Prêt à jouer",
+      wheelHistoryTitle: "Historique du Jeu de la Roue",
+      noWheelHistory: "Aucun historique de jeu enregistré."
+    },
+    en: {
+      startAdventure: "Start Adventure",
+      tabRegister: "Register",
+      tabLogin: "Login",
+      joinTitle: "Join Liberty Funds",
+      joinSub: "Fill in the information below to open your secure wallet.",
+      fullName: "Full Name",
+      phoneNum: "Phone Number",
+      password: "Password",
+      refCode: "Referral Code (Auto-Referral Active)",
+      validateReg: "Validate Registration",
+      loginTitle: "Secure Account Access",
+      loginSub: "Please enter your credentials to access your dashboard.",
+      forgotPass: "Forgot password?",
+      loginBtn: "Login",
+      displayPref: "Display Preferences",
+      languageLabel: "Language",
+      darkMode: "Dark Mode",
+      mainWallet: "Main Wallet (Available)",
+      profitWallet: "Profit Wallet (24h Earnings & Commissions)",
+      depositVip: "VIP Deposit",
+      investBtn: "Invest",
+      withdrawBtn: "Withdraw",
+      navSpace: "NAVIGATION SPACE",
+      wheelGame: "Wheel Game",
+      depositNav: "Deposit",
+      aboutNav: "About",
+      referralNav: "Referral",
+      settingsNav: "Settings",
+      txHistory: "Transaction & Investment Tracking",
+      tabDeposits: "Deposits",
+      tabWithdraws: "Withdrawals",
+      tabInvests: "Investments",
+      noHistory: "No history recorded yet.",
+      selectVipTitle: "Select your VIP Tier",
+      selectVipDesc: "Each investment level allows you to activate guaranteed 24-hour return plans and boost your referral commission eligibility.",
+      vip1Desc: "Daily return: $1.80 / 24h<br>Fast activation approved by admin",
+      vip2Desc: "Daily return: $3.80 / 24h<br>Fast activation approved by admin",
+      vip3Desc: "Daily return: $8.00 / 24h<br>Fast activation approved by admin",
+      vip4Desc: "Daily return: $21.00 / 24h<br>Fast activation approved by admin",
+      vip5Desc: "Daily return: $45.00 / 24h<br>Fast activation approved by admin",
+      vip6Desc: "Daily return: $95.00 / 24h<br>Fast activation approved by admin",
+      vip7Desc: "Daily return: $250.00 / 24h<br>Fast activation approved by admin",
+      vip8Desc: "Daily return: $550.00 / 24h<br>Fast activation approved by admin",
+      deposit5: "Deposit $5", deposit10: "Deposit $10", deposit20: "Deposit $20", deposit50: "Deposit $50",
+      deposit100: "Deposit $100", deposit200: "Deposit $200", deposit500: "Deposit $500", deposit1000: "Deposit $1,000",
+      appLang: "Application Language",
+      logoutBtn: "Close current session",
+      paymentValidation: "Payment Validation",
+      depositDetails: "Deposit Details",
+      paymentInstructions: "Please transfer the exact amount to the official company number below, then submit your proof with the transaction code.",
+      companyNumberLabel: "Official Company Number:",
+      copyNumBtn: "Copy Deposit Number",
+      senderPhone: "Your Sender Phone Number",
+      txCodeLabel: "Transaction Code / Transfer Reference",
+      submitAdminBtn: "Submit for Admin Approval",
+      withdrawPageTitle: "Withdraw Funds",
+      withdrawRulesBox: "Minimum amount: $3 | Network fee: 5% | Processing hours: 08:00 AM - 03:00 PM",
+      withdrawAmountLabel: "Desired Withdrawal Amount (USD)",
+      receiverPhoneLabel: "Mobile Receiving Number",
+      paymentOperatorLabel: "Payment Operator",
+      submitWithdrawBtn: "Validate Withdrawal Request",
+      referralPageTitle: "Referral Program",
+      exclusiveRefTitle: "Your Exclusive Referral Link",
+      exclusiveRefDesc: "Share this link with your referees to build your 3-level network and earn commissions approved by the admin.",
+      copyRefBtn: "Copy Referral Link",
+      uplineInfoTitle: "Your Upline Information",
+      networkDetailsTitle: "Network Details (3 Levels)",
+      networkDetailsDesc: "View below each referee's number, investment status, and commission amount received after admin approval.",
+      level1Header: "Level 1 (Commission: 32%)",
+      level2Header: "Level 2 (Commission: 5%)",
+      level3Header: "Level 3 (Commission: 1%)",
+      noRefLevel: "No referrals at this level",
+      aboutPageTitle: "About Liberty Funds",
+      platformPresentation: "Platform Overview",
+      aboutText1: "Liberty Funds is an innovative digital asset investment and management solution designed to provide our community with regular and secure 24/7 returns.",
+      keyFeatures: "Key Features:",
+      feature1: "• <strong>VIP Deposits & Tiers:</strong> Choose your tier, transfer funds, and submit proof for quick admin approval.",
+      feature2: "• <strong>24h Investments:</strong> Upon deposit approval, your product automatically activates in your history.",
+      feature3: "• <strong>Detailed Referral Network:</strong> Track referee numbers, approved investments, and commissions across 3 levels (32%, 5%, and 1%).",
+      feature4: "• <strong>Fast Withdrawals:</strong> Safely and transparently transfer profits to your mobile money account.",
+      wheelPageTitle: "True/False Wheel Game",
+      wheelFortuneTitle: "Wheel of Fortune",
+      wheelFortuneDesc: "Try to double your stake (Minimum $1) by predicting the correct outcome on our interactive wheel.",
+      betAmountLabel: "Stake Amount ($)",
+      forecastChoiceLabel: "Your Prediction Choice:",
+      trueBtn: "TRUE",
+      falseBtn: "FALSE",
+      spinsLeftText: "Spins remaining today:",
+      spinWheelBtn: "Spin the Wheel (Secure Stake)",
+      readyToPlay: "Ready to play",
+      wheelHistoryTitle: "Wheel Game History",
+      noWheelHistory: "No game history recorded."
+    },
+    sw: {
+      startAdventure: "Anza Safari",
+      tabRegister: "Fungua Akaunti",
+      tabLogin: "Ingia",
+      joinTitle: "Jiunge na Liberty Funds",
+      joinSub: "Jaza maelezo hapa chini kufungua mkoba wako salama.",
+      fullName: "Jina Kamili",
+      phoneNum: "Namba ya Simu",
+      password: "Nenosiri",
+      refCode: "Nambari ya Rufaa (Auto-Referral Hai)",
+      validateReg: "Thibitisha Usajili",
+      loginTitle: "Upatikanaji Salama wa Akaunti",
+      loginSub: "Tafadhali weka maelezo yako ili kufikia dashibodi yako.",
+      forgotPass: "Umesahau nenosiri?",
+      loginBtn: "Ingia",
+      displayPref: "Mapendeleo ya Onyesho",
+      languageLabel: "Lugha",
+      darkMode: "Hali ya Giza",
+      mainWallet: "Mkoba Mkuu (Inapatikana)",
+      profitWallet: "Mkoba wa Faida (Mapato ya 24h & Kamisheni)",
+      depositVip: "Amana ya VIP",
+      investBtn: "Wekeza",
+      withdrawBtn: "Toa",
+      navSpace: "Eneo la Urambazaji",
+      wheelGame: "Mchezo wa Gurudumu",
+      depositNav: "Amana",
+      aboutNav: "Kuhusu",
+      referralNav: "Rufaa",
+      settingsNav: "Mipangilio",
+      txHistory: "Ufuatiliaji wa Miamala & Uwekezaji",
+      tabDeposits: "Amana",
+      tabWithdraws: "Toa Fedha",
+      tabInvests: "Uwekezaji",
+      noHistory: "Hakuna historia iliyorekodiwa bado.",
+      selectVipTitle: "Chagua Kiwango chako cha VIP",
+      selectVipDesc: "Kila kiwango cha uwekezaji kinakuwezesha kuamsha mipango ya mapato ya saa 24 na kuongeza ustahiki wako wa kamisheni ya rufaa.",
+      vip1Desc: "Mapato ya kila siku: $1.80 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
+      vip2Desc: "Mapato ya kila siku: $3.80 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
+      vip3Desc: "Mapato ya kila siku: $8.00 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
+      vip4Desc: "Mapato ya kila siku: $21.00 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
+      vip5Desc: "Mapato ya kila siku: $45.00 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
+      vip6Desc: "Mapato ya kila siku: $95.00 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
+      vip7Desc: "Mapato ya kila siku: $250.00 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
+      vip8Desc: "Mapato ya kila siku: $550.00 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
+      withdrawPageTitle: "Toa Fedha",
+      withdrawRulesBox: "Kiasi cha chini: $3 | Ada ya mtandao: 5% | Saa za uchakataji: 08:00 AM - 03:00 PM",
+      withdrawAmountLabel: "Kiasi cha kutoa unachotaka (USD)",
+      receiverPhoneLabel: "Namba ya simu ya kupokelea",
+      paymentOperatorLabel: "Mtendaji wa malipo",
+      submitWithdrawBtn: "Thibitisha ombi la kutoa fedha",
+      referralPageTitle: "Mpango wa Rufaa",
+      exclusiveRefTitle: "Kiungo chako cha kipekee cha rufaa",
+      exclusiveRefDesc: "Shiriki kiungo hiki na walio chini yako ili kujenga mtandao wako wa viwango 3 na kupokea kamisheni zilizoidhinishwa na admin.",
+      copyRefBtn: "Nakili kiungo cha rufaa",
+      uplineInfoTitle: "Taarifa za Msimamizi wako (Upline)",
+      networkDetailsTitle: "Maelezo ya Mtandao wako (Viwango 3)",
+      networkDetailsDesc: "Tazama hapa chini namba ya kila mwanachama, hali yake ya uwekezaji, na kiasi cha kamisheni kilichopokelewa baada ya idhini ya admin.",
+      level1Header: "Kiwango cha 1 (Kamisheni: 32%)",
+      level2Header: "Kiwango cha 2 (Kamisheni: 5%)",
+      level3Header: "Kiwango cha 3 (Kamisheni: 1%)",
+      noRefLevel: "Hakuna rufaa katika kiwango hiki",
+      aboutPageTitle: "Kuhusu Liberty Funds",
+      platformPresentation: "Muhtasari wa Jukwaa",
+      aboutText1: "Liberty Funds ni suluhisho bunifu la uwekezaji na usimamizi wa mali za kidijitali lililoundwa ili kuipa jamii yetu mapato ya mara kwa mara na salama 24/7.",
+      keyFeatures: "Vipengele muhimu:",
+      feature1: "• <strong>Amana na Viwango vya VIP:</strong> Chagua kiwango chako, fanya uhamisho na uwasilishe ushahidi kwa idhini ya haraka ya admin.",
+      feature2: "• <strong>Uwekezaji wa Saa 24:</strong> Mara amana inapoidhinishwa, bidhaa yako inajianzisha yenyewe kwenye historia.",
+      feature3: "• <strong>Mtandao wa Kina wa Rufaa:</strong> Fuatilia namba za walio chini yako, uwekezaji uliopitishwa, na kamisheni katika viwango 3 (32%, 5%, na 1%).",
+      feature4: "• <strong>Utoaji wa Haraka:</strong> Hamisha faida yako kwa usalama na uwazi kwenda kwenye akaunti yako ya pesa za simu.",
+      wheelPageTitle: "Mchezo wa Gurudumu la Kweli/Uongo",
+      wheelFortuneTitle: "Gurudumu la Bahati",
+      wheelFortuneDesc: "Jaribu kuzidisha dau lako (Kima cha chini $1) kwa kutabiri matokeo sahihi kwenye gurudumu letu shirikishi.",
+      betAmountLabel: "Kiasi cha dau ($)",
+      forecastChoiceLabel: "Uchaguzi wako wa utabiri:",
+      trueBtn: "KWELI",
+      falseBtn: "UONGO",
+      spinsLeftText: "Zamu zilizobaki leo:",
+      spinWheelBtn: "Zungusha gurudumu (Dau salama)",
+      readyToPlay: "Tayari kucheza",
+      wheelHistoryTitle: "Historia ya Mchezo wa Gurudumu",
+      noWheelHistory: "Hakuna historia ya mchezo iliyorekodiwa."
     }
   };
 
-  window.loginWithFirebase = async function(btn) {
-    const phone = document.getElementById('loginPhone').value.trim();
-    const pass = document.getElementById('loginPass').value;
-    if(!phone || !pass) { alert('Veuillez remplir tous les champs.'); return; }
-
-    btn.disabled = true;
-    const fakeEmail = phone + "@investrdc.cd";
-
-    try {
-      await signInWithEmailAndPassword(auth, fakeEmail, pass);
-      
-      const userDocRef = doc(db, "users", phone);
-      const userSnap = await getDoc(userDocRef);
-
-      if(userSnap.exists()){
-        let u = userSnap.data();
-        if(u.isActive === false){
-          btn.disabled = false;
-          alert("Votre compte a été bloqué par l'administration.");
-          return;
-        }
-        localStorage.setItem('investRdcUser', JSON.stringify(u));
-      } else {
-        let u = { 
-          phone: phone, 
-          name: 'Membre ' + phone,
-          password: pass,
-          secretQuestion: '',
-          secretAnswer: '',
-          balance: 500, 
-          invested: 0, 
-          transactions: [{
-            type: 'Bonus de bienvenue',
-            amount: 500,
-            date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
-            status: 'Approuvé'
-          }], 
-          purchasedPlans: [], 
-          activeInvestments: [], 
-          teamN1: [], 
-          teamN2: [], 
-          teamN3: [],
-          referredBy: '',
-          myRefCode: 'RDC-' + Math.floor(1000 + Math.random() * 9000),
-          isAdmin: false,
-          isActive: true
-        };
-        await setDoc(userDocRef, u);
-        localStorage.setItem('investRdcUser', JSON.stringify(u));
-      }
-
-      btn.disabled = false;
-      document.getElementById('welcome').classList.add('hidden');
-      enterDashboard();
-    } catch (error) {
-      btn.disabled = false;
-      alert('Identifiants incorrects ou compte introuvable.');
-    }
-  };
-
-  window.findSecretQuestion = async function(){
-    const phone = document.getElementById('forgotPhone').value.trim();
-    if(!phone) { alert('Veuillez entrer votre numéro de téléphone.'); return; }
-
-    try {
-      const userDocRef = doc(db, "users", phone);
-      const userSnap = await getDoc(userDocRef);
-
-      if(!userSnap.exists()) {
-        alert('Aucun compte enregistré avec ce numéro de téléphone.');
-        return;
-      }
-
-      let target = userSnap.data();
-      currentForgotPhone = phone;
-      document.getElementById('forgotDisplayQuestion').value = target.secretQuestion || 'Quel est le nom de votre première école ?';
-      document.getElementById('forgotStep1').classList.add('hidden');
-      document.getElementById('forgotStep2').classList.remove('hidden');
-    } catch(e) {
-      alert("Erreur lors de la recherche du compte.");
-    }
-  };
-
-  window.resetPasswordWithSecret = async function(){
-    const answer = document.getElementById('forgotAnswer').value.trim();
-    const newPass = document.getElementById('forgotNewPass').value;
-
-    if(!answer || !newPass || newPass.length < 6){
-      alert('Veuillez remplir tous les champs (nouveau mot de passe de 6 caractères min.).');
-      return;
-    }
-
-    try {
-      const userDocRef = doc(db, "users", currentForgotPhone);
-      const userSnap = await getDoc(userDocRef);
-
-      if(userSnap.exists()) {
-        let uData = userSnap.data();
-        if(uData.secretAnswer.toLowerCase() !== answer.toLowerCase()) {
-          alert('La réponse secrète est incorrecte.');
-          return;
-        }
-        uData.password = newPass;
-        await updateDoc(userDocRef, { password: newPass });
-        
-        alert('Mot de passe réinitialisé avec succès ! Vous pouvez maintenant vous connecter.');
-        document.getElementById('forgotStep1').classList.remove('hidden');
-        document.getElementById('forgotStep2').classList.add('hidden');
-        document.getElementById('forgotPhone').value = '';
-        document.getElementById('forgotAnswer').value = '';
-        document.getElementById('forgotNewPass').value = '';
-        showScreen('loginScreen');
-      } else {
-        alert('Erreur lors de la réinitialisation.');
-      }
-    } catch(e) {
-      alert("Erreur technique lors de la réinitialisation.");
-    }
-  };
-
-  window.enterDashboard = async function(){
-   let u = getUserData();
-   if(!u.phone) return;
-
-   try {
-     const docSnap = await getDoc(doc(db, "users", u.phone));
-     if(docSnap.exists()){
-       u = docSnap.data();
-       localStorage.setItem('investRdcUser', JSON.stringify(u));
-     }
-   } catch(e){}
-
-   if(u.isActive === false){
-     alert("Votre compte a été bloqué par l'administration.");
-     logout();
-     return;
-   }
-   document.getElementById('welcome').classList.add('hidden');
-   document.getElementById('loginScreen').classList.add('hidden');
-   document.getElementById('registerScreen').classList.add('hidden');
-   document.getElementById('forgotScreen').classList.add('hidden');
-   document.getElementById('dashboard').classList.add('active');
-   switchTab('accueil');
-   await syncApprovedDeposits();
-   checkDailyEarnings();
-   updateDashboardUI();
+  function phoneToEmail(phone) {
+    const cleanPhone = phone.replace(/[^0-9]/g, '');
+    return `phone_${cleanPhone}@libertyfunds.app`;
   }
 
-  window.switchTab = function(tabName){
-   document.querySelectorAll('.main-view').forEach(v => v.classList.add('hidden'));
-
-   if(tabName === 'accueil'){
-    document.getElementById('viewAccueil').classList.remove('hidden');
-   } else if(tabName === 'equipe'){
-    document.getElementById('viewEquipe').classList.remove('hidden');
-   } else if(tabName === 'profil'){
-    document.getElementById('viewProfil').classList.remove('hidden');
-   } else if(tabName === 'planDetail'){
-    document.getElementById('viewPlanDetail').classList.remove('hidden');
-   } else if(tabName === 'deposit'){
-    document.getElementById('viewDeposit').classList.remove('hidden');
-   } else if(tabName === 'withdraw'){
-    document.getElementById('viewWithdraw').classList.remove('hidden');
-   }
-
-   document.querySelectorAll('.bottom button').forEach(b => b.classList.remove('active'));
-   if(tabName === 'accueil') document.getElementById('navAccueil').classList.add('active');
-   if(tabName === 'equipe') document.getElementById('navEquipe').classList.add('active');
-   if(tabName === 'profil') document.getElementById('navProfil').classList.add('active');
-
-   window.scrollTo({top:0, behavior:'smooth'});
-   if(['accueil', 'equipe', 'profil'].includes(tabName)){
-    syncApprovedDeposits().then(() => {
-      checkDailyEarnings();
-      updateDashboardUI();
-    });
-   }
-  }
-
-  window.updateDashboardUI = function(){
-   const u = getUserData();
-   if(u.isActive === false){
-     alert("Votre compte a été bloqué par l'administration.");
-     logout();
-     return;
-   }
-
-   document.getElementById('balance').textContent = u.balance.toLocaleString() + ' FC';
-   document.getElementById('totalInvested').textContent = u.invested.toLocaleString() + ' FC';
-   document.getElementById('topPhoneDisplay').textContent = u.phone || '--';
-   document.getElementById('profilePhone').textContent = u.phone || '--';
-   document.getElementById('profileRefCode').textContent = u.myRefCode || '--';
-   document.getElementById('profileReferredBy').textContent = u.referredBy ? u.referredBy : 'Aucun (Parrain direct non défini)';
-   document.getElementById('refCodeDisplay').value = u.myRefCode || '';
-   
-   const currentBaseURL = window.location.origin + window.location.pathname;
-   document.getElementById('refLinkDisplay').value = currentBaseURL + '?id=' + (u.myRefCode || '');
-   
-   const adminBtn = document.getElementById('adminLinkBtn');
-   if(adminBtn){
-     if(u.isAdmin === true){
-       adminBtn.classList.remove('hidden');
-     } else {
-       adminBtn.classList.add('hidden');
-     }
-   }
-
-   let sumN1 = u.teamN1.reduce((acc, cur) => acc + (cur.comm || 0), 0);
-   let sumN2 = u.teamN2.reduce((acc, cur) => acc + (cur.comm || 0), 0);
-   let sumN3 = u.teamN3.reduce((acc, cur) => acc + (cur.comm || 0), 0);
-
-   document.getElementById('countN1').textContent = u.teamN1.length;
-   document.getElementById('commN1').textContent = sumN1.toLocaleString() + ' FC';
-   document.getElementById('countN2').textContent = u.teamN2.length;
-   document.getElementById('commN2').textContent = sumN2.toLocaleString() + ' FC';
-   document.getElementById('countN3').textContent = u.teamN3.length;
-   document.getElementById('commN3').textContent = sumN3.toLocaleString() + ' FC';
-
-   let htmlN1 = '';
-   u.teamN1.forEach(m => {
-     let commVal = m.comm || 0;
-     htmlN1 += `<tr><td><b>${m.phone}</b></td><td>${m.date || '-'}</td><td style="text-align:right;" class="success">+${commVal.toLocaleString()} FC</td></tr>`;
-   });
-   document.getElementById('teamBodyN1').innerHTML = htmlN1 || `<tr><td colspan="3" style="text-align:center; color:var(--muted);">Aucun membre dans ce niveau.</td></tr>`;
-
-   let htmlN2 = '';
-   u.teamN2.forEach(m => {
-     let commVal = m.comm || 0;
-     htmlN2 += `<tr><td><b>${m.phone}</b></td><td>${m.date || '-'}</td><td style="text-align:right;" class="success">+${commVal.toLocaleString()} FC</td></tr>`;
-   });
-   document.getElementById('teamBodyN2').innerHTML = htmlN2 || `<tr><td colspan="3" style="text-align:center; color:var(--muted);">Aucun membre dans ce niveau.</td></tr>`;
-
-   let htmlN3 = '';
-   u.teamN3.forEach(m => {
-     let commVal = m.comm || 0;
-     htmlN3 += `<tr><td><b>${m.phone}</b></td><td>${m.date || '-'}</td><td style="text-align:right;" class="success">+${commVal.toLocaleString()} FC</td></tr>`;
-   });
-   document.getElementById('teamBodyN3').innerHTML = htmlN3 || `<tr><td colspan="3" style="text-align:center; color:var(--muted);">Aucun membre dans ce niveau.</td></tr>`;
-
-   let rechargesHtml = '';
-   let withdrawalsHtml = '';
-   let investmentsHtml = '';
-
-   u.transactions.forEach(tx => {
-    let statusBadge = '';
-    if(tx.status === 'En cours') {
-     statusBadge = '<span class="pending">En cours</span>';
-    } else if(tx.status === 'Approuvé' || tx.status === 'Succès') {
-     statusBadge = '<span class="success">Approuvé</span>';
-    } else if(tx.status === 'Refusé') {
-     statusBadge = '<span class="danger">Refusé</span>';
-    }
-
-    let refInfo = tx.ref ? `<br><small style="color:var(--muted)">Réf: ${tx.ref} ${tx.senderPhone ? '• Exp: ' + tx.senderPhone : ''}</small>` : '';
-
-    if(tx.type.includes('Dépôt') || tx.type.includes('Recharge') || tx.type.includes('Bonus') || tx.type.includes('Commission') || tx.type.includes('Admin')){
-     rechargesHtml += `<div class="clean-tx-card"><div class="clean-tx-info"><h4>${tx.type}</h4><small>${tx.date}</small>${refInfo}</div><div class="clean-tx-right"><span class="clean-tx-amount positive">+${tx.amount.toLocaleString()} FC</span>${statusBadge}</div></div>`;
-    } else if(tx.type.includes('Retrait')){
-     withdrawalsHtml += `<div class="clean-tx-card"><div class="clean-tx-info"><h4>${tx.type}</h4><small>${tx.date}</small>${refInfo}</div><div class="clean-tx-right"><span class="clean-tx-amount negative">-${tx.amount.toLocaleString()} FC</span>${statusBadge}</div></div>`;
-    }
-   });
-
-   u.activeInvestments.forEach((inv, index) => {
-    let nextPayout = inv.lastCheck + (24 * 60 * 60 * 1000);
-    let diff = Math.max(0, nextPayout - Date.now());
-    let h = Math.floor(diff / (1000 * 60 * 60));
-    let m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    let s = Math.floor((diff % (1000 * 60)) / 1000);
-    let timeStr = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-
-    investmentsHtml += `<div class="clean-tx-card"><div class="clean-tx-info"><h4>${inv.name}</h4><small>Investissement : ${inv.amount.toLocaleString()} FC • Gain : ${inv.dailyGain.toLocaleString()} FC/j</small></div><div class="clean-tx-right"><span class="clean-tx-amount neutral" id="inv-timer-${index}">${timeStr}</span><small style="color:var(--muted); font-size:10px;">Prochain cycle</small></div></div>`;
-   });
-
-   document.getElementById('profileRecharges').innerHTML = rechargesHtml || 'Aucun dépôt ou bonus enregistré.';
-   document.getElementById('profileWithdrawals').innerHTML = withdrawalsHtml || 'Aucun retrait enregistré.';
-   document.getElementById('profileInvestments').innerHTML = investmentsHtml || 'Aucun actif actif pour le moment.';
-  }
-
-  window.openPlanDetail = function(name, amount, dailyGain, duration, returnRate, conditions, risks){
-   const u = getUserData();
-   if((name.includes('MicroEssentials® VIP 1') || name.includes('MicroEssentials® VIP 2')) && u.purchasedPlans.includes(name)){
-    alert("Attention : Ce produit de Niveau 1 ou 2 ne peut être acheté qu'une seule fois par utilisateur.");
-    return;
-   }
-
-   selectedPlanData = { name, amount, dailyGain };
-   document.getElementById('modalPlanName').textContent = name;
-   document.getElementById('modalPlanAmount').textContent = amount.toLocaleString() + ' FC';
-   document.getElementById('modalPlanDuration').textContent = duration;
-   document.getElementById('modalPlanReturn').textContent = returnRate;
-   document.getElementById('modalPlanConditions').textContent = conditions;
-   document.getElementById('modalPlanRisks').textContent = risks;
-   
-   switchTab('planDetail');
-  }
-
-  window.proceedToDeposit = function(){
-   document.getElementById('depPlanName').textContent = selectedPlanData.name;
-   document.getElementById('depAmount').textContent = selectedPlanData.amount.toLocaleString() + ' FC';
-   switchTab('deposit');
-  }
-
-  window.copyDepositNumber = function(){
-   navigator.clipboard.writeText('0965459468');
-   alert('Numéro de recharge de Landrine (0965459468) copié avec succès !');
-  }
-
-  window.confirmDeposit = async function(btn){
-   const senderPhone = document.getElementById('depSenderPhone').value.trim();
-   const txRef = document.getElementById('depTxRef').value.trim();
-
-   if(!senderPhone || !txRef){
-     alert('Veuillez renseigner votre numéro de téléphone (expéditeur) et la référence/ID de transaction.');
-     return;
-   }
-
-   btn.disabled = true;
-   let u = getUserData();
-   
-   if((selectedPlanData.name.includes('MicroEssentials® VIP 1') || selectedPlanData.name.includes('MicroEssentials® VIP 2'))){
-    if(!u.purchasedPlans.includes(selectedPlanData.name)){
-     u.purchasedPlans.push(selectedPlanData.name);
-    }
-   }
-
-   u.transactions.unshift({
-    type: 'Dépôt (' + selectedPlanData.name + ')',
-    amount: selectedPlanData.amount,
-    date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
-    status: 'En cours',
-    ref: txRef,
-    senderPhone: senderPhone,
-    planName: selectedPlanData.name,
-    dailyGain: selectedPlanData.dailyGain,
-    activated: false
-   });
-   
-   await saveUserData(u);
-   updateDashboardUI();
-   
-   btn.disabled = false;
-   alert("Demande de dépôt soumise avec succès ! Le statut est actuellement \"En cours\" en attendant la validation de l'administrateur.");
-   document.getElementById('depSenderPhone').value = '';
-   document.getElementById('depTxRef').value = '';
-   switchTab('accueil');
-  }
-
-  window.demoWithdraw = async function(btn){
-   const amount = Number(document.getElementById('withdrawAmount').value);
-   const phoneReceiver = document.getElementById('withdrawPhone').value.trim();
-   if(!amount || amount < 3500){
-    alert('Le montant minimum pour effectuer un retrait est de 3 500 FC.');
-    return;
-   }
-   if(!phoneReceiver){
-    alert('Veuillez entrer votre numéro Airtel de réception.');
-    return;
-   }
-   let u = getUserData();
-   if(u.balance < amount){
-    alert('Solde insuffisant pour honorer ce retrait.');
-    return;
-   }
-   
-   btn.disabled = true;
-   let fee = amount * 0.07;
-   let netAmount = amount - fee;
-
-   u.balance -= amount;
-   
-   u.transactions.unshift({
-    type: 'Retrait (' + document.getElementById('withdrawOperator').value + ' - Net : ' + Math.round(netAmount).toLocaleString() + ' FC)',
-    amount: amount,
-    date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
-    status: 'En cours',
-    ref: phoneReceiver
-   });
-   await saveUserData(u);
-   updateDashboardUI();
-   
-   btn.disabled = false;
-   alert('Demande de retrait enregistrée avec succès ! En attente de validation admin.');
-   document.getElementById('withdrawAmount').value = '';
-   document.getElementById('withdrawPhone').value = '';
-   switchTab('accueil');
-  }
-
-  window.scrollToPlans = function(){
-   document.getElementById('plansSection').scrollIntoView({behavior:'smooth'});
-  }
-
-  window.copyRef = function(){
-   navigator.clipboard.writeText(document.getElementById('refCodeDisplay').value);
-   alert('Code de parrainage copié dans le presse-papier !');
-  }
-
-  window.copyLink = function(){
-   navigator.clipboard.writeText(document.getElementById('refLinkDisplay').value);
-   alert("Lien d'invitation copié dans le presse-papier !");
-  }
-
-  window.logout = async function(){
-   try {
-     await signOut(auth);
-   } catch (e) {
-     console.error(e);
-   }
-   localStorage.removeItem('investRdcUser');
-   document.getElementById('dashboard').classList.remove('active');
-   showScreen('loginScreen');
-  }
-
-  function checkDailyEarnings(){
-   let u = getUserData();
-   if(!u.phone) return;
-   let now = Date.now();
-   let updated = false;
-   
-   u.activeInvestments.forEach(inv => {
-    if(!inv.lastCheck) inv.lastCheck = inv.startTime;
-    let elapsedMs = now - inv.lastCheck;
-    let oneDayMs = 24 * 60 * 60 * 1000;
+  window.changeLanguage = function(lang) {
+    currentLanguage = lang;
+    localStorage.setItem('liberty_lang', lang);
     
-    if(elapsedMs >= oneDayMs){
-     let cycles = Math.floor(elapsedMs / oneDayMs);
-     let addedGain = cycles * inv.dailyGain;
-     u.balance += addedGain;
-     inv.lastCheck += (cycles * oneDayMs);
-     updated = true;
-     
-     u.transactions.unshift({
-      type: 'Gain quotidien (' + inv.name + ')',
-      amount: addedGain,
-      date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
-      status: 'Approuvé'
-     });
-    }
-   });
+    const authSelect = document.getElementById('authLangSelect');
+    const pageSelect = document.getElementById('pageLangSelect');
+    if(authSelect) authSelect.value = lang;
+    if(pageSelect) pageSelect.value = lang;
 
-   if(updated) saveUserData(u);
+    const elements = document.querySelectorAll('[data-i18n]');
+    elements.forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[lang] && translations[lang][key]) {
+        el.innerHTML = translations[lang][key];
+      }
+    });
+  };
+
+  window.toggleDarkMode = function(enabled) {
+    isDarkMode = enabled;
+    localStorage.setItem('liberty_dark', enabled);
+    const authToggle = document.getElementById('authDarkModeToggle');
+    const pageToggle = document.getElementById('pageDarkModeToggle');
+    if(authToggle) authToggle.checked = enabled;
+    if(pageToggle) pageToggle.checked = enabled;
+    document.body.classList.toggle('dark-mode', enabled);
+  };
+
+  window.switchAuthMode = function(mode) {
+    if(mode === 'login') {
+      document.getElementById('tabLogin').classList.add('active');
+      document.getElementById('tabRegister').classList.remove('active');
+      document.getElementById('loginFormCard').style.display = 'block';
+      document.getElementById('registerFormCard').style.display = 'none';
+    } else {
+      document.getElementById('tabRegister').classList.add('active');
+      document.getElementById('tabLogin').classList.remove('active');
+      document.getElementById('registerFormCard').style.display = 'block';
+      document.getElementById('loginFormCard').style.display = 'none';
+    }
   }
 
-  setInterval(() => {
-   checkDailyEarnings();
-   let u = getUserData();
-   if(u.activeInvestments){
-    u.activeInvestments.forEach((inv, index) => {
-     let el = document.getElementById(`inv-timer-${index}`);
-     if(el){
-      let nextPayout = inv.lastCheck + (24 * 60 * 60 * 1000);
-      let diff = Math.max(0, nextPayout - Date.now());
-      let h = Math.floor(diff / (1000 * 60 * 60));
-      let m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      let s = Math.floor((diff % (1000 * 60)) / 1000);
-      el.textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-     }
-    });
-   }
-  }, 1000);
+  window.handleForgotPassword = function() {
+    alert(currentLanguage === 'en' ? "To securely reset your password, please contact official customer support via WhatsApp or Telegram." : currentLanguage === 'sw' ? "Ili kuweka upya nenosiri lako kwa usalama, tafadhali wasiliana na msaada rasmi kupitia WhatsApp au Telegram." : "Pour réinitialiser votre mot de passe en toute sécurité, veuillez contacter le support client officiel via WhatsApp ou Telegram.");
+  }
 
-  window.onload = function() {
-   const urlParams = new URLSearchParams(window.location.search);
-   const refId = urlParams.get('id') || urlParams.get('ref');
-   if(refId){
-    const regRefInput = document.getElementById('regRef');
-    if(regRefInput){
-     regRefInput.value = refId;
-     showScreen('registerScreen');
+  window.addEventListener('DOMContentLoaded', () => {
+    window.changeLanguage(currentLanguage);
+    window.toggleDarkMode(isDarkMode);
+
+    // Auto-Parrainage Intégré : Si aucun lien ?ref= n'est fourni, attribue automatiquement le code par défaut ou l'ID maître
+    const urlParams = new URLSearchParams(window.location.search);
+    let refParam = urlParams.get('ref');
+    if(!refParam || refParam.trim() === '') {
+      refParam = DEFAULT_AUTO_REF;
     }
-   }
-   syncApprovedDeposits().then(() => {
-     checkDailyEarnings();
-   });
-  };
+    document.getElementById('regRefCode').value = refParam;
+
+    switchAuthMode('register');
+  });
+
+  onSnapshot(doc(db, "settings", "general"), (docSnap) => {
+      if (docSnap.exists()) {
+          const data = docSnap.data();
+          const waLink = document.getElementById('whatsapp-link');
+          if (waLink && data.whatsapp) {
+              waLink.href = data.whatsapp;
+          }
+          const tgLink = document.getElementById('telegram-link');
+          if (tgLink && data.telegram) {
+              tgLink.href = data.telegram;
+          }
+      }
+  });
+
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+      currentUser = user;
+      document.getElementById('authApp').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      document.getElementById('userAvatar').textContent = 'U';
+      
+      const generatedLink = window.location.origin + window.location.pathname + '?ref=' + user.uid;
+      document.getElementById('refLink').value = generatedLink;
+
+      await loadUserData();
+      await loadHistoryFromFirestore();
+      loadWheelHistory();
+      await loadReferralData();
+      
+      if (historyInterval) clearInterval(historyInterval);
+      historyInterval = setInterval(() => {
+        if(activeHistoryTab === 'invest') renderHistoryUI();
+      }, 1000);
+
+    } else {
+      currentUser = null;
+      if (historyInterval) clearInterval(historyInterval);
+      document.getElementById('dashboard').style.display = 'none';
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('authApp').style.display = 'block';
+    }
+  });
+
+  window.handleRegister = async function() {
+    const name = document.getElementById('regName').value.trim();
+    const phone = document.getElementById('regPhone').value.trim();
+    const password = document.getElementById('regPassword').value.trim();
+    let refCode = document.getElementById('regRefCode').value.trim();
+
+    if(!name || !phone || password.length < 6) {
+      alert("Veuillez remplir tous les champs avec des informations valides (mot de passe d'au moins 6 caractères).");
+      return;
+    }
+
+    // Si le code parrain est vide ou correspond à la valeur par défaut globale
+    if(!refCode) {
+      refCode = DEFAULT_AUTO_REF;
+    }
+
+    try {
+      const emailCredential = phoneToEmail(phone);
+      const userCredential = await createUserWithEmailAndPassword(auth, emailCredential, password);
+      const uid = userCredential.user.uid;
+
+      await setDoc(doc(db, "users", uid), {
+        name: name,
+        phone: phone,
+        createdAt: new Date().toISOString(),
+        referredBy: refCode,
+        mainBalance: 0.50,
+        profitBalance: 0,
+        referralCommissionEarned: 0,
+        bonusClaimed: true,
+        wheelPlays: 0,
+        wheelTotalPlays: 0,
+        lastWheelDate: ""
+      });
+
+      await addDoc(collection(db, "deposits"), {
+        userId: uid,
+        vip: "Bonus de Bienvenue",
+        amount: 0.50,
+        date: new Date().toLocaleString('fr-FR'),
+        status: 'Approuvé',
+        investmentCreated: true
+      });
+
+      document.getElementById('welcomeModal').style.display = 'grid';
+    } catch(e) {
+      alert("Erreur lors de l'inscription : " + e.message);
+    }
+  }
+
+  window.closeWelcomeModal = function() {
+    document.getElementById('welcomeModal').style.display = 'none';
+  }
+
+  window.handleLogin = async function() {
+    const phone = document.getElementById('loginPhone').value.trim();
+    const password = document.getElementById('loginPassword').value.trim();
+    if(!phone || !password) {
+      alert("Veuillez renseigner votre numéro de téléphone et votre mot de passe.");
+      return;
+    }
+    try {
+      const emailCredential = phoneToEmail(phone);
+      await signInWithEmailAndPassword(auth, emailCredential, password);
+    } catch(e) {
+      alert("Échec de la connexion : Vérifiez votre numéro de téléphone ou votre mot de passe.");
+    }
+  }
+
+  window.handleLogout = async function() {
+    try { 
+      if (historyInterval) clearInterval(historyInterval); 
+      await signOut(auth); 
+    } catch(e) { 
+      console.error(e); 
+    }
+  }
+
+  window.openPage = function(pageId) {
+    document.getElementById('dashboard').style.display = 'none';
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    if(pageId === 'referralPage') loadReferralData();
+    if(pageId === 'gamePage') loadWheelHistory();
+    window.scrollTo(0,0);
+  }
+
+  window.closePage = function() {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('dashboard').style.display = 'block';
+    loadUserData();
+    window.scrollTo(0,0);
+  }
+
+  async function loadUserData() {
+    if(!currentUser) return;
+    const userSnap = await getDoc(doc(db, "users", currentUser.uid));
+    if(userSnap.exists()) {
+      userData = userSnap.data();
+      document.getElementById('mainBalance').textContent = Number(userData.mainBalance || 0).toFixed(2);
+      document.getElementById('profitBalance').textContent = Number(userData.profitBalance || 0).toFixed(2);
+      updateWheelUI();
+    }
+  }
+
+  let selectedVipName = 'VIP 1';
+  let selectedVipAmount = 5;
+
+  window.openPayment = function(vip, amount) {
+    selectedVipName = vip;
+    selectedVipAmount = amount;
+    document.getElementById('selectedVip').textContent = 'Palier choisi : ' + vip + ' — ' + amount + ' $';
+    window.openPage('paymentPage');
+  }
+
+  window.copyCompanyNumber = function() {
+    navigator.clipboard?.writeText('0962385107').then(() => alert('Numéro de dépôt copié : 0962385107'));
+  }
+
+  window.copyRefLink = function() {
+    navigator.clipboard?.writeText(document.getElementById('refLink').value).then(() => alert('Lien de parrainage copié avec succès !'));
+  }
+
+  window.submitPayment = async function() {
+    const sender = document.getElementById('senderNumber').value.trim();
+    const code = document.getElementById('transactionCode').value.trim();
+    if (!sender || !code) { alert('Veuillez remplir tous les champs du formulaire de paiement.'); return; }
+
+    await addDoc(collection(db, "deposits"), {
+      userId: currentUser.uid,
+      vip: selectedVipName,
+      amount: selectedVipAmount,
+      senderNumber: sender,
+      code: code,
+      date: new Date().toLocaleString('fr-FR'),
+      status: 'En cours',
+      investmentCreated: false 
+    });
+    alert('Votre demande de dépôt a été transmise avec succès. Elle est en attente d\'approbation par l\'administrateur.');
+    window.closePage();
+    loadHistoryFromFirestore();
+  }
+
+  window.submitWithdraw = async function() {
+    const amount = Number(document.getElementById('withdrawAmount').value);
+    const number = document.getElementById('withdrawNumber').value.trim();
+    if (!amount || amount < 3 || !number) { alert('Vérifiez que le montant est d\'au moins 3 $ et que le numéro de réception est valide.'); return; }
+    if ((userData.mainBalance || 0) < amount) { alert('Votre solde principal est insuffisant pour effectuer ce retrait.'); return; }
+
+    const newBalance = Number(userData.mainBalance) - amount;
+    await updateDoc(doc(db, "users", currentUser.uid), { mainBalance: newBalance });
+
+    await addDoc(collection(db, "withdrawals"), {
+      userId: currentUser.uid,
+      amount: amount,
+      number: number,
+      date: new Date().toLocaleString('fr-FR'),
+      status: 'En cours'
+    });
+    alert('Votre demande de retrait a été validée et enregistrée.');
+    loadUserData();
+    window.closePage();
+    loadHistoryFromFirestore();
+  }
+
+  window.selectWheelChoice = function(choice) {
+    if (isWheelSpinning) return; 
+    currentWheelChoice = choice;
+    document.getElementById('choiceVrai').classList.toggle('selected', choice === 'Vrai');
+    document.getElementById('choiceFaux').classList.toggle('selected', choice === 'Faux');
+  }
+
+  function updateWheelUI() {
+    const today = new Date().toDateString();
+    if(userData.lastWheelDate !== today) {
+      userData.wheelPlays = 0;
+      userData.lastWheelDate = today;
+      updateDoc(doc(db, "users", currentUser.uid), { wheelPlays: 0, lastWheelDate: today });
+    }
+    const left = 5 - (userData.wheelPlays || 0);
+    document.getElementById('spinsLeft').textContent = Math.max(0, left);
+    if(left <= 0) {
+      document.getElementById('spinBtn').disabled = true;
+      document.getElementById('spinBtn').style.opacity = '0.5';
+    } else {
+      document.getElementById('spinBtn').disabled = false;
+      document.getElementById('spinBtn').style.opacity = '1';
+    }
+  }
+
+  window.spinWheel = async function() {
+    const hasApprovedDepositOrInvestment = depositsList.some(d => d.status === 'Approuvé' || d.status === 'Approuvée') || investmentsList.length > 0;
+    if(!hasApprovedDepositOrInvestment) {
+      alert(currentLanguage === 'en' ? "You must have an approved deposit or active investment to play the wheel." : currentLanguage === 'sw' ? "Lazima uwe na amana au uwekezaji ulioidhinishwa ili kucheza gurudumu." : "Vous devez avoir un dépôt ou un investissement approuvé pour pouvoir jouer au jeu de la roue.");
+      return;
+    }
+
+    const betAmount = Number(document.getElementById('wheelBetAmount').value);
+    if(!betAmount || betAmount < 1) {
+      alert("Le montant minimum de mise pour la roue est de 1 $.");
+      return;
+    }
+
+    if((userData.profitBalance || 0) < betAmount) {
+      alert("Votre portefeuille de profits est insuffisant pour placer cette mise.");
+      return;
+    }
+
+    const today = new Date().toDateString();
+    if(userData.lastWheelDate !== today) { userData.wheelPlays = 0; userData.lastWheelDate = today; }
+
+    const currentPlays = userData.wheelPlays || 0;
+    if(currentPlays >= 5) { alert('Limite de 5 tours quotidiens atteinte.'); return; }
+
+    isWheelSpinning = true;
+    const spinBtn = document.getElementById('spinBtn');
+    spinBtn.disabled = true;
+
+    const totalPlays = (userData.wheelTotalPlays || 0) + 1;
+    const isWin = (totalPlays % 15 === 0);
+    const wheelResult = isWin ? currentWheelChoice : (currentWheelChoice === 'Vrai' ? 'Faux' : 'Vrai');
+    
+    wheelRotation += 2160 + Math.floor(Math.random() * 720);
+    const wheel = document.getElementById('wheel');
+    wheel.style.transform = `rotate(${wheelRotation}deg)`;
+    document.getElementById('gameResult').textContent = 'Tour de la roue en cours...';
+
+    setTimeout(async () => {
+      const newPlays = currentPlays + 1;
+      let newProfitBalance = Number(userData.profitBalance) - betAmount;
+      let winAmount = 0;
+
+      if(isWin) {
+        winAmount = betAmount * 2;
+        newProfitBalance += winAmount;
+      }
+
+      userData.wheelPlays = newPlays;
+      userData.wheelTotalPlays = totalPlays;
+      userData.profitBalance = newProfitBalance;
+
+      await updateDoc(doc(db, "users", currentUser.uid), {
+        wheelPlays: newPlays,
+        wheelTotalPlays: totalPlays,
+        lastWheelDate: today,
+        profitBalance: newProfitBalance
+      });
+
+      await addDoc(collection(db, "wheelHistory"), {
+        userId: currentUser.uid,
+        bet: betAmount,
+        result: wheelResult,
+        status: isWin ? 'Gagné' : 'Perdu',
+        gain: isWin ? winAmount : 0,
+        date: new Date().toLocaleString('fr-FR')
+      });
+
+      loadUserData();
+      loadWheelHistory();
+      
+      isWheelSpinning = false;
+      spinBtn.disabled = false;
+      document.getElementById('gameResult').textContent = isWin ? `🎉 Gagné ! Votre portefeuille de profits a été crédité de ${winAmount} $` : `❌ Perdu ! Votre mise de ${betAmount} $ a été débitée de votre portefeuille de profits.`;
+      updateWheelUI();
+    }, 8000);
+  }
+
+  async function loadWheelHistory() {
+    if(!currentUser) return;
+    try {
+      const snap = await getDocs(collection(db, "wheelHistory"));
+      wheelHistoryList = [];
+      snap.forEach(d => {
+        const data = d.data();
+        if(data.userId === currentUser.uid) {
+          wheelHistoryList.push({ id: d.id, ...data });
+        }
+      });
+      renderWheelHistoryUI();
+    } catch(e) { console.error(e); }
+  }
+
+  function renderWheelHistoryUI() {
+    const box = document.getElementById('wheelHistoryList');
+    if(!wheelHistoryList.length) {
+      box.className = 'empty';
+      box.textContent = 'Aucun historique de jeu enregistré.';
+      return;
+    }
+    box.className = '';
+    box.innerHTML = wheelHistoryList.map(item => {
+      const isWon = item.status === 'Gagné';
+      return `
+        <div class="history-row">
+          <div>
+            <strong>Mise : ${item.bet} $</strong> (${item.status})<br>
+            <small style="color:var(--text-muted);">${item.date || ''}</small>
+          </div>
+          <span class="status ${isWon ? '' : 'pending'}" style="${isWon ? '' : 'background:rgba(220,53,69,0.15);color:#dc3545;'}">
+            ${isWon ? '+' + item.gain + ' $' : '-' + item.bet + ' $'}
+          </span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.showHistoryTab = function(type) {
+    activeHistoryTab = type;
+    document.getElementById('depositTab').classList.toggle('active', type === 'deposit');
+    document.getElementById('withdrawTab').classList.toggle('active', type === 'withdraw');
+    document.getElementById('investTabBtn').classList.toggle('active', type === 'invest');
+    renderHistoryUI();
+  }
+
+  async function loadReferralData() {
+    if(!currentUser) return;
+    try {
+      const userSnap = await getDoc(doc(db, "users", currentUser.uid));
+      const myData = userSnap.data();
+      const uplineId = myData ? myData.referredBy : null;
+
+      const uplineBox = document.getElementById('myUplineBox');
+      if (uplineId && uplineId !== DEFAULT_AUTO_REF) {
+        const uplineSnap = await getDoc(doc(db, "users", uplineId));
+        if (uplineSnap.exists()) {
+          const uplineData = uplineSnap.data();
+          uplineBox.innerHTML = `Numéro de téléphone de votre parrain : <strong>${uplineData.phone || 'Non spécifié'}</strong>`;
+        } else {
+          uplineBox.innerHTML = `Parrain enregistré dans le système (ID : ${uplineId.substring(0, 6)}...)`;
+        }
+      } else {
+        uplineBox.innerHTML = `Parrainage automatique système actif (ID : ${DEFAULT_AUTO_REF}).`;
+      }
+
+      const usersSnap = await getDocs(collection(db, "users"));
+      const depositsSnap = await getDocs(collection(db, "deposits"));
+      
+      let approvedDeposits = {};
+      depositsSnap.forEach(d => {
+        const data = d.data();
+        if(data.status === 'Approuvé' || data.status === 'Approuvée') {
+          if(!approvedDeposits[data.userId]) approvedDeposits[data.userId] = [];
+          approvedDeposits[data.userId].push(data);
+        }
+      });
+
+      let level1Users = [];
+      let level2Users = [];
+      let level3Users = [];
+      let totalCalculatedCommission = 0;
+
+      usersSnap.forEach(d => {
+        const data = d.data();
+        if(data.referredBy === currentUser.uid) {
+          const hasInvested = approvedDeposits[d.id] && approvedDeposits[d.id].length > 0;
+          let totalInvested = 0;
+          if(hasInvested) {
+            approvedDeposits[d.id].forEach(dep => { totalInvested += (dep.amount || 0); });
+          }
+          const commission = hasInvested ? (totalInvested * 0.32) : 0;
+          totalCalculatedCommission += commission;
+          level1Users.push({ phone: data.phone || 'Inconnu', hasInvested, commission, totalInvested });
+        }
+      });
+
+      let lvl1Ids = [];
+      usersSnap.forEach(d => {
+        const data = d.data();
+        if(data.referredBy === currentUser.uid) lvl1Ids.push(d.id);
+      });
+
+      let lvl2Ids = [];
+      usersSnap.forEach(d => {
+        const data = d.data();
+        if(data.referredBy && lvl1Ids.includes(data.referredBy)) {
+          lvl2Ids.push(d.id);
+          const hasInvested = approvedDeposits[d.id] && approvedDeposits[d.id].length > 0;
+          let totalInvested = 0;
+          if(hasInvested) {
+            approvedDeposits[d.id].forEach(dep => { totalInvested += (dep.amount || 0); });
+          }
+          const commission = hasInvested ? (totalInvested * 0.05) : 0;
+          totalCalculatedCommission += commission;
+          level2Users.push({ phone: data.phone || 'Inconnu', hasInvested, commission, totalInvested });
+        }
+      });
+
+      usersSnap.forEach(d => {
+        const data = d.data();
+        if(data.referredBy && lvl2Ids.includes(data.referredBy)) {
+          const hasInvested = approvedDeposits[d.id] && approvedDeposits[d.id].length > 0;
+          let totalInvested = 0;
+          if(hasInvested) {
+            approvedDeposits[d.id].forEach(dep => { totalInvested += (dep.amount || 0); });
+          }
+          const commission = hasInvested ? (totalInvested * 0.01) : 0;
+          totalCalculatedCommission += commission;
+          level3Users.push({ phone: data.phone || 'Inconnu', hasInvested, commission, totalInvested });
+        }
+      });
+
+      const previousCommission = myData.referralCommissionEarned || 0;
+      if (totalCalculatedCommission > previousCommission) {
+        const diff = totalCalculatedCommission - previousCommission;
+        await updateDoc(doc(db, "users", currentUser.uid), {
+          referralCommissionEarned: totalCalculatedCommission,
+          profitBalance: increment(diff)
+        });
+        loadUserData();
+      }
+
+      document.getElementById('countLevel1').textContent = level1Users.length + ' filleul(s)';
+      const l1Box = document.getElementById('listLevel1');
+      if(level1Users.length === 0) {
+        l1Box.innerHTML = '<div class="empty" style="padding:10px 0;">Aucun filleul au niveau 1</div>';
+      } else {
+        l1Box.innerHTML = level1Users.map(u => `
+          <div class="ref-item">
+            <div><strong>Filleul : ${u.phone}</strong><br><small style="color:var(--text-muted);">${u.hasInvested ? 'Investissement approuvé: ' + u.totalInvested + '$' : 'Non investi ou en attente d\'approbation'}</small></div>
+            <span style="font-weight:bold;color:${u.hasInvested ? '#28a745' : 'var(--text-muted)'};">${u.hasInvested ? 'Profit/Commission: +' + u.commission.toFixed(2) + ' $' : '0.00 $'}</span>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('countLevel2').textContent = level2Users.length + ' filleul(s)';
+      const l2Box = document.getElementById('listLevel2');
+      if(level2Users.length === 0) {
+        l2Box.innerHTML = '<div class="empty" style="padding:10px 0;">Aucun filleul au niveau 2</div>';
+      } else {
+        l2Box.innerHTML = level2Users.map(u => `
+          <div class="ref-item">
+            <div><strong>Filleul : ${u.phone}</strong><br><small style="color:var(--text-muted);">${u.hasInvested ? 'Investissement approuvé: ' + u.totalInvested + '$' : 'Non investi ou en attente d\'approbation'}</small></div>
+            <span style="font-weight:bold;color:${u.hasInvested ? '#28a745' : 'var(--text-muted)'};">${u.hasInvested ? 'Profit/Commission: +' + u.commission.toFixed(2) + ' $' : '0.00 $'}</span>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('countLevel3').textContent = level3Users.length + ' filleul(s)';
+      const l3Box = document.getElementById('listLevel3');
+      if(level3Users.length === 0) {
+        l3Box.innerHTML = '<div class="empty" style="padding:10px 0;">Aucun filleul au niveau 3</div>';
+      } else {
+        l3Box.innerHTML = level3Users.map(u => `
+          <div class="ref-item">
+            <div><strong>Filleul : ${u.phone}</strong><br><small style="color:var(--text-muted);">${u.hasInvested ? 'Investissement approuvé: ' + u.totalInvested + '$' : 'Non investi ou en attente d\'approbation'}</small></div>
+            <span style="font-weight:bold;color:${u.hasInvested ? '#28a745' : 'var(--text-muted)'};">${u.hasInvested ? 'Profit/Commission: +' + u.commission.toFixed(2) + ' $' : '0.00 $'}</span>
+          </div>
+        `).join('');
+      }
+
+    } catch(e) { console.error(e); }
+  }
+
+  async function loadHistoryFromFirestore() {
+    if(!currentUser) return;
+    try {
+      const depSnap = await getDocs(collection(db, "deposits"));
+      depositsList = [];
+      const now = Date.now();
+
+      for(const d of depSnap.docs) {
+        const data = d.data();
+        if(data.userId === currentUser.uid) {
+          depositsList.push({ id: d.id, ...data });
+
+          const isApproved = (data.status === 'Approuvé' || data.status === 'Approuvée');
+          if(isApproved && !data.investmentCreated) {
+            const vipName = data.vip || "VIP 1";
+            const amount = data.amount || 5;
+            const profit = vipProfits[vipName] || (amount * 0.36);
+
+            const startTime = Date.now();
+            const endTime = startTime + (24 * 60 * 60 * 1000);
+
+            await addDoc(collection(db, "investments"), {
+              userId: currentUser.uid,
+              planName: vipName,
+              amount: amount,
+              profit: profit,
+              startTime: startTime,
+              endTime: endTime,
+              date: new Date().toLocaleString('fr-FR'),
+              status: 'En cours'
+            });
+
+            await updateDoc(doc(db, "deposits", d.id), { investmentCreated: true });
+            data.investmentCreated = true;
+          }
+        }
+      }
+
+      const witSnap = await getDocs(collection(db, "withdrawals"));
+      withdrawalsList = [];
+      witSnap.forEach(d => { if(d.data().userId === currentUser.uid) withdrawalsList.push({ id: d.id, ...d.data() }); });
+
+      const invSnap = await getDocs(collection(db, "investments"));
+      investmentsList = [];
+      
+      for(const docSnap of invSnap.docs) {
+        const data = docSnap.data();
+        if(data.userId === currentUser.uid) {
+          let startTime = data.startTime;
+          let endTime = data.endTime;
+          
+          if(now >= endTime) {
+            const extraTimeElapsed = now - startTime;
+            const cyclesPassed = Math.floor(extraTimeElapsed / (24 * 60 * 60 * 1000));
+            
+            if(cyclesPassed > 0) {
+              const totalProfitEarned = data.profit * cyclesPassed;
+              await updateDoc(doc(db, "users", currentUser.uid), { profitBalance: increment(totalProfitEarned) });
+              
+              const newStartTime = startTime + (cyclesPassed * 24 * 60 * 60 * 1000);
+              const newEndTime = newStartTime + (24 * 60 * 60 * 1000);
+              
+              await updateDoc(doc(db, "investments", docSnap.id), {
+                startTime: newStartTime,
+                endTime: newEndTime
+              });
+              
+              data.startTime = newStartTime;
+              data.endTime = newEndTime;
+              loadUserData();
+            }
+          }
+          investmentsList.push({ id: docSnap.id, ...data });
+        }
+      }
+      renderHistoryUI();
+    } catch(e) { console.error(e); }
+  }
+
+  function renderHistoryUI() {
+    const box = document.getElementById('historyList');
+    if(activeHistoryTab === 'invest') {
+      const now = Date.now();
+      if (!investmentsList.length) { box.className = 'empty'; box.textContent = 'Aucun investissement en cours.'; return; }
+      box.className = '';
+      box.innerHTML = investmentsList.map(item => {
+        const diff = item.endTime - now;
+        let timerText = "Cycle terminé / Actualisation...";
+        if(diff > 0) {
+          const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+          timerText = `⏱️ Restant : ${String(hours).padStart(2, '0')}h ${String(minutes).padStart(2, '0')}m ${String(seconds).padStart(2, '0')}s`;
+        } else {
+          loadHistoryFromFirestore();
+        }
+
+        return `
+          <div class="history-row">
+            <div>
+              <strong>Plan : ${item.planName} (${item.amount} $)</strong><br>
+              <small style="color:var(--accent-gold);font-weight:bold;">${timerText}</small>
+            </div>
+            <span class="status pending">En cours (24h)</span>
+          </div>
+        `;
+      }).join('');
+      return;
+    }
+
+    let data = activeHistoryTab === 'deposit' ? depositsList : withdrawalsList;
+    if (!data.length) { box.className = 'empty'; box.textContent = 'Aucun historique disponible.'; return; }
+    box.className = '';
+    box.innerHTML = data.map(item => {
+      const statusClass = (item.status === 'En cours') ? 'pending' : '';
+      const statusText = item.status || 'En cours';
+      return `
+        <div class="history-row">
+          <div><strong>${item.vip || item.amount + ' $'}</strong><br><small style="color:var(--text-muted);">${item.date || ''}</small></div>
+          <span class="status ${statusClass}">${statusText}</span>
+        </div>
+      `;
+    }).join('');
+  }
 </script>
+
 </body>
 </html>
