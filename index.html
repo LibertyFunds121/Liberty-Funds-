@@ -193,8 +193,8 @@ input:checked + .slider:before {transform: translateX(24px);}
       <input id="regPhone" type="tel" placeholder="Ex : 0900000000">
       <label data-i18n="password">Mot de passe</label>
       <input id="regPassword" type="password" placeholder="Minimum 6 caractères sécurisés">
-      <label data-i18n="refCode">Code de parrainage (Auto-parrainage / Parrain actif)</label>
-      <input id="regRefCode" type="text" placeholder="Code ou ID du parrain" readonly style="background:var(--border-color);cursor:not-allowed;">
+      <!-- Code parrain masqué / détecté automatiquement depuis l'URL -->
+      <input id="regRefCode" type="hidden">
       <button class="primary" onclick="handleRegister()" data-i18n="validateReg">Valider l'inscription</button>
     </div>
 
@@ -255,7 +255,7 @@ input:checked + .slider:before {transform: translateX(24px);}
         <div class="icon">♟</div>
         <div>
           <div><span class="amount" id="profitBalance">0.00</span><span class="currency">$</span></div>
-          <div class="label" data-i18n="profitWallet">Portefeuille de Profits (Gains 24h)</div>
+          <div class="label" data-i18n="profitWallet">Portefeuille de Profits & Commissions</div>
         </div>
       </div>
     </section>
@@ -271,7 +271,7 @@ input:checked + .slider:before {transform: translateX(24px);}
       <div class="nav-item" onclick="openPage('gamePage')"><div class="nicon">🎡</div><span data-i18n="wheelGame">Jeu Roue</span></div>
       <div class="nav-item" onclick="openPage('depositPage')"><div class="nicon">▣</div><span data-i18n="depositNav">Dépôt</span></div>
       <div class="nav-item" onclick="openPage('aboutPage')"><div class="nicon">ⓘ</div><span data-i18n="aboutNav">À propos</span></div>
-      <div class="nav-item" onclick="openPage('referralPage')"><div class="nicon">♙</div><span data-i18n="referralNav">Parrainage</span></div>
+      <div class="nav-item" onclick="openPage('referralPage')"><div class="nicon">♙</div><span data-i18n="referralNav">Mon équipe</span></div>
       <div class="nav-item" onclick="openPage('settingsPage')"><div class="nicon">⚙</div><span data-i18n="settingsNav">Réglages</span></div>
     </nav>
 
@@ -408,20 +408,20 @@ input:checked + .slider:before {transform: translateX(24px);}
   <div class="page-header"><button class="back" onclick="closePage()">←</button><div class="page-title" data-i18n="withdrawPageTitle">Retrait des Fonds</div></div>
   <div class="page-body">
     <div class="form-card">
-      <div class="info-box" data-i18n="withdrawRulesBox">Montant minimum : 3 $ | Frais de réseau : 5% | Horaires de traitement : 08h00 - 15h00</div>
+      <div class="info-box" data-i18n="withdrawRulesBox">Montant minimum : 3 $ | Frais de réseau : 5% | Retrait exclusif depuis le Portefeuille de Profits & Commissions | Horaires : 08h00 - 15h00</div>
       <label data-i18n="withdrawAmountLabel">Montant du retrait souhaité (USD)</label>
       <input id="withdrawAmount" type="number" min="3" placeholder="Ex : 20">
       <label data-i18n="receiverPhoneLabel">Numéro de réception mobile</label>
       <input id="withdrawNumber" type="tel" placeholder="Votre numéro de téléphone">
       <label data-i18n="paymentOperatorLabel">Opérateur de paiement</label>
-      <select id="withdrawMethod"><option>Airtel Money</option><option>Orange Money</option><option>Vodacom M-Pesa</option></select>
+      <select id="withdrawMethod"><option>Airtel Money</option></select>
       <button class="primary" onclick="submitWithdraw()" data-i18n="submitWithdrawBtn">Valider la demande de retrait</button>
     </div>
   </div>
 </section>
 
 <section class="page" id="referralPage">
-  <div class="page-header"><button class="back" onclick="closePage()">←</button><div class="page-title" data-i18n="referralPageTitle">Programme de Parrainage</div></div>
+  <div class="page-header"><button class="back" onclick="closePage()">←</button><div class="page-title" data-i18n="referralPageTitle">Mon Équipe & Parrainage</div></div>
   <div class="page-body">
     <div class="form-card">
       <h3 data-i18n="exclusiveRefTitle">Votre lien de parrainage exclusif (Auto-Parrainage Intégré)</h3>
@@ -434,7 +434,7 @@ input:checked + .slider:before {transform: translateX(24px);}
         Chargement des informations du parrain...
       </div>
 
-      <h3 style="margin-top:15px;margin-bottom:12px;color:var(--text-color);" data-i18n="networkDetailsTitle">Détails de votre Réseau (3 Niveaux)</h3>
+      <h3 style="margin-top:15px;margin-bottom:12px;color:var(--text-color);" data-i18n="networkDetailsTitle">Détails de votre Équipe (3 Niveaux)</h3>
       <p style="color:var(--text-muted);font-size:12px;margin-bottom:15px;" data-i18n="networkDetailsDesc">Visualisez ci-dessous le numéro de chaque filleul, son statut d'investissement et le montant de commission perçu après approbation par l'administrateur.</p>
       
       <div class="ref-level-card">
@@ -465,8 +465,8 @@ input:checked + .slider:before {transform: translateX(24px);}
       <h4 style="color:var(--text-color);margin:15px 0 8px;" data-i18n="keyFeatures">Fonctionnalités clés :</h4>
       <p style="color:var(--text-muted);line-height:1.6;margin-bottom:10px;" data-i18n="feature1">• <strong>Dépôts & Niveaux VIP :</strong> Choisissez votre palier, effectuez votre transfert et soumettez votre preuve pour approbation rapide par l'administrateur.</p>
       <p style="color:var(--text-muted);line-height:1.6;margin-bottom:10px;" data-i18n="feature2">• <strong>Investissements sur 24h :</strong> Dès l'approbation du dépôt, votre produit s'active automatiquement dans votre historique.</p>
-      <p style="color:var(--text-muted);line-height:1.6;margin-bottom:10px;" data-i18n="feature3">• <strong>Réseau de Parrainage Détaillé :</strong> Suivez en temps réel les numéros de vos filleuls, leurs investissements approuvés et les montants reçus sur 3 niveaux (32%, 5% et 1%).</p>
-      <p style="color:var(--text-muted);line-height:1.6;" data-i18n="feature4">• <strong>Retraits Rapides :</strong> Transférez vos profits vers votre compte mobile money en toute sécurité et transparence.</p>
+      <p style="color:var(--text-muted);line-height:1.6;margin-bottom:10px;" data-i18n="feature3">• <strong>Équipe & Parrainage Détaillé :</strong> Suivez en temps réel les numéros de vos filleuls, leurs investissements approuvés et les montants reçus sur 3 niveaux (32%, 5% et 1%).</p>
+      <p style="color:var(--text-muted);line-height:1.6;" data-i18n="feature4">• <strong>Retraits Airtel Money :</strong> Transférez vos profits vers votre compte Airtel Money en toute sécurité.</p>
     </div>
   </div>
 </section>
@@ -537,7 +537,7 @@ input:checked + .slider:before {transform: translateX(24px);}
   let isDarkMode = localStorage.getItem('liberty_dark') === 'true';
   let historyInterval = null;
 
-  // Code ou ID par défaut pour l'auto-parrainage si l'utilisateur visite sans lien de parrainage direct
+  // Code ou ID par défaut pour l'auto-parrainage si l'utilisateur visite sans lien direct
   const DEFAULT_AUTO_REF = "LIBERTY_MASTER_OFFICIAL";
 
   const vipProfits = {
@@ -561,7 +561,6 @@ input:checked + .slider:before {transform: translateX(24px);}
       fullName: "Nom complet",
       phoneNum: "Numéro de téléphone",
       password: "Mot de passe",
-      refCode: "Code de parrainage (Auto-parrainage actif)",
       validateReg: "Valider l'inscription",
       loginTitle: "Accès sécurisé au compte",
       loginSub: "Veuillez saisir vos identifiants pour accéder à votre tableau de bord.",
@@ -571,7 +570,7 @@ input:checked + .slider:before {transform: translateX(24px);}
       languageLabel: "Langue",
       darkMode: "Mode sombre",
       mainWallet: "Portefeuille Principal (Disponible)",
-      profitWallet: "Portefeuille de Profits (Gains 24h & Commissions)",
+      profitWallet: "Portefeuille de Profits & Commissions",
       depositVip: "Dépôt VIP",
       investBtn: "Investir",
       withdrawBtn: "Retirer",
@@ -579,7 +578,7 @@ input:checked + .slider:before {transform: translateX(24px);}
       wheelGame: "Jeu Roue",
       depositNav: "Dépôt",
       aboutNav: "À propos",
-      referralNav: "Parrainage",
+      referralNav: "Mon équipe",
       settingsNav: "Réglages",
       txHistory: "Suivi des Transactions & Investissements",
       tabDeposits: "Dépôts",
@@ -611,18 +610,18 @@ input:checked + .slider:before {transform: translateX(24px);}
       investPageTitle: "Investissement VIP (Cycle 24h)",
       reminderLabel: "Rappel :",
       investReminderText: "Dès que l'administrateur approuve votre dépôt, votre produit s'active automatiquement dans votre historique d'investissement pour un cycle de 24h.",
-      withdrawPageTitle: "Retrait des Fonds",
-      withdrawRulesBox: "Montant minimum : 3 $ | Frais de réseau : 5% | Horaires de traitement : 08h00 - 15h00",
+      withdrawPageTitle: "Retrait des Fonds (Airtel Money)",
+      withdrawRulesBox: "Montant minimum : 3 $ | Frais de réseau : 5% | Retrait exclusif depuis le Portefeuille de Profits & Commissions | Horaires : 08h00 - 15h00",
       withdrawAmountLabel: "Montant du retrait souhaité (USD)",
-      receiverPhoneLabel: "Numéro de réception mobile",
+      receiverPhoneLabel: "Numéro de réception Airtel Money",
       paymentOperatorLabel: "Opérateur de paiement",
       submitWithdrawBtn: "Valider la demande de retrait",
-      referralPageTitle: "Programme de Parrainage",
+      referralPageTitle: "Mon Équipe & Parrainage",
       exclusiveRefTitle: "Votre lien de parrainage exclusif",
       exclusiveRefDesc: "Partagez ce lien avec vos filleuls pour bâtir votre réseau sur 3 niveaux et percevoir des commissions validées par l'administrateur.",
       copyRefBtn: "Copier le lien de parrainage",
       uplineInfoTitle: "Informations sur votre Parrain",
-      networkDetailsTitle: "Détails de votre Réseau (3 Niveaux)",
+      networkDetailsTitle: "Détails de votre Équipe (3 Niveaux)",
       networkDetailsDesc: "Visualisez ci-dessous le numéro de chaque filleul, son statut d'investissement et le montant de commission perçu après approbation par l'administrateur.",
       level1Header: "Niveau 1 (Commission : 32%)",
       level2Header: "Niveau 2 (Commission : 5%)",
@@ -634,8 +633,8 @@ input:checked + .slider:before {transform: translateX(24px);}
       keyFeatures: "Fonctionnalités clés :",
       feature1: "• <strong>Dépôts & Niveaux VIP :</strong> Choisissez votre palier, effectuez votre transfert et soumettez votre preuve pour approbation rapide par l'administrateur.",
       feature2: "• <strong>Investissements sur 24h :</strong> Dès l'approbation du dépôt, votre produit s'active automatiquement dans votre historique.",
-      feature3: "• <strong>Réseau de Parrainage Détaillé :</strong> Suivez en temps réel les numéros de vos filleuls, leurs investissements approuvés et les montants reçus sur 3 niveaux (32%, 5% et 1%).",
-      feature4: "• <strong>Retraits Rapides :</strong> Transférez vos profits vers votre compte mobile money en toute sécurité et transparence.",
+      feature3: "• <strong>Équipe & Parrainage Détaillé :</strong> Suivez en temps réel les numéros de vos filleuls, leurs investissements approuvés et les montants reçus sur 3 niveaux (32%, 5% et 1%).",
+      feature4: "• <strong>Retraits Airtel Money :</strong> Transférez vos profits vers votre compte Airtel Money en toute sécurité.",
       wheelPageTitle: "Jeu de la Roue Vrai/Faux",
       wheelFortuneTitle: "Roue de la Fortune",
       wheelFortuneDesc: "Tentez de doubler votre mise (Minimum 1 $) en pronostiquant le bon résultat sur notre roue interactive.",
@@ -658,7 +657,6 @@ input:checked + .slider:before {transform: translateX(24px);}
       fullName: "Full Name",
       phoneNum: "Phone Number",
       password: "Password",
-      refCode: "Referral Code (Auto-Referral Active)",
       validateReg: "Validate Registration",
       loginTitle: "Secure Account Access",
       loginSub: "Please enter your credentials to access your dashboard.",
@@ -668,7 +666,7 @@ input:checked + .slider:before {transform: translateX(24px);}
       languageLabel: "Language",
       darkMode: "Dark Mode",
       mainWallet: "Main Wallet (Available)",
-      profitWallet: "Profit Wallet (24h Earnings & Commissions)",
+      profitWallet: "Profit & Commissions Wallet",
       depositVip: "VIP Deposit",
       investBtn: "Invest",
       withdrawBtn: "Withdraw",
@@ -676,7 +674,7 @@ input:checked + .slider:before {transform: translateX(24px);}
       wheelGame: "Wheel Game",
       depositNav: "Deposit",
       aboutNav: "About",
-      referralNav: "Referral",
+      referralNav: "My Team",
       settingsNav: "Settings",
       txHistory: "Transaction & Investment Tracking",
       tabDeposits: "Deposits",
@@ -705,18 +703,18 @@ input:checked + .slider:before {transform: translateX(24px);}
       senderPhone: "Your Sender Phone Number",
       txCodeLabel: "Transaction Code / Transfer Reference",
       submitAdminBtn: "Submit for Admin Approval",
-      withdrawPageTitle: "Withdraw Funds",
-      withdrawRulesBox: "Minimum amount: $3 | Network fee: 5% | Processing hours: 08:00 AM - 03:00 PM",
+      withdrawPageTitle: "Withdraw Funds (Airtel Money)",
+      withdrawRulesBox: "Minimum amount: $3 | Network fee: 5% | Exclusive withdrawal from Profit & Commissions Wallet | Processing hours: 08:00 AM - 03:00 PM",
       withdrawAmountLabel: "Desired Withdrawal Amount (USD)",
-      receiverPhoneLabel: "Mobile Receiving Number",
+      receiverPhoneLabel: "Airtel Money Receiving Number",
       paymentOperatorLabel: "Payment Operator",
       submitWithdrawBtn: "Validate Withdrawal Request",
-      referralPageTitle: "Referral Program",
+      referralPageTitle: "My Team & Referral",
       exclusiveRefTitle: "Your Exclusive Referral Link",
       exclusiveRefDesc: "Share this link with your referees to build your 3-level network and earn commissions approved by the admin.",
       copyRefBtn: "Copy Referral Link",
       uplineInfoTitle: "Your Upline Information",
-      networkDetailsTitle: "Network Details (3 Levels)",
+      networkDetailsTitle: "Team Details (3 Levels)",
       networkDetailsDesc: "View below each referee's number, investment status, and commission amount received after admin approval.",
       level1Header: "Level 1 (Commission: 32%)",
       level2Header: "Level 2 (Commission: 5%)",
@@ -728,8 +726,8 @@ input:checked + .slider:before {transform: translateX(24px);}
       keyFeatures: "Key Features:",
       feature1: "• <strong>VIP Deposits & Tiers:</strong> Choose your tier, transfer funds, and submit proof for quick admin approval.",
       feature2: "• <strong>24h Investments:</strong> Upon deposit approval, your product automatically activates in your history.",
-      feature3: "• <strong>Detailed Referral Network:</strong> Track referee numbers, approved investments, and commissions across 3 levels (32%, 5%, and 1%).",
-      feature4: "• <strong>Fast Withdrawals:</strong> Safely and transparently transfer profits to your mobile money account.",
+      feature3: "• <strong>Detailed Team & Referral:</strong> Track referee numbers, approved investments, and commissions across 3 levels (32%, 5%, and 1%).",
+      feature4: "• <strong>Airtel Money Withdrawals:</strong> Safely transfer your profits to your Airtel Money account.",
       wheelPageTitle: "True/False Wheel Game",
       wheelFortuneTitle: "Wheel of Fortune",
       wheelFortuneDesc: "Try to double your stake (Minimum $1) by predicting the correct outcome on our interactive wheel.",
@@ -752,7 +750,6 @@ input:checked + .slider:before {transform: translateX(24px);}
       fullName: "Jina Kamili",
       phoneNum: "Namba ya Simu",
       password: "Nenosiri",
-      refCode: "Nambari ya Rufaa (Auto-Referral Hai)",
       validateReg: "Thibitisha Usajili",
       loginTitle: "Upatikanaji Salama wa Akaunti",
       loginSub: "Tafadhali weka maelezo yako ili kufikia dashibodi yako.",
@@ -762,7 +759,7 @@ input:checked + .slider:before {transform: translateX(24px);}
       languageLabel: "Lugha",
       darkMode: "Hali ya Giza",
       mainWallet: "Mkoba Mkuu (Inapatikana)",
-      profitWallet: "Mkoba wa Faida (Mapato ya 24h & Kamisheni)",
+      profitWallet: "Mkoba wa Faida na Kamisheni",
       depositVip: "Amana ya VIP",
       investBtn: "Wekeza",
       withdrawBtn: "Toa",
@@ -770,7 +767,7 @@ input:checked + .slider:before {transform: translateX(24px);}
       wheelGame: "Mchezo wa Gurudumu",
       depositNav: "Amana",
       aboutNav: "Kuhusu",
-      referralNav: "Rufaa",
+      referralNav: "Timu Yangu",
       settingsNav: "Mipangilio",
       txHistory: "Ufuatiliaji wa Miamala & Uwekezaji",
       tabDeposits: "Amana",
@@ -787,18 +784,18 @@ input:checked + .slider:before {transform: translateX(24px);}
       vip6Desc: "Mapato ya kila siku: $95.00 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
       vip7Desc: "Mapato ya kila siku: $250.00 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
       vip8Desc: "Mapato ya kila siku: $550.00 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
-      withdrawPageTitle: "Toa Fedha",
-      withdrawRulesBox: "Kiasi cha chini: $3 | Ada ya mtandao: 5% | Saa za uchakataji: 08:00 AM - 03:00 PM",
+      withdrawPageTitle: "Toa Fedha (Airtel Money)",
+      withdrawRulesBox: "Kiasi cha chini: $3 | Ada ya mtandao: 5% | Utoaji wa kipekee kutoka kwenye Mkoba wa Faida na Kamisheni | Saa za uchakataji: 08:00 AM - 03:00 PM",
       withdrawAmountLabel: "Kiasi cha kutoa unachotaka (USD)",
-      receiverPhoneLabel: "Namba ya simu ya kupokelea",
+      receiverPhoneLabel: "Namba ya simu ya kupokelea Airtel Money",
       paymentOperatorLabel: "Mtendaji wa malipo",
       submitWithdrawBtn: "Thibitisha ombi la kutoa fedha",
-      referralPageTitle: "Mpango wa Rufaa",
+      referralPageTitle: "Timu Yangu & Rufaa",
       exclusiveRefTitle: "Kiungo chako cha kipekee cha rufaa",
       exclusiveRefDesc: "Shiriki kiungo hiki na walio chini yako ili kujenga mtandao wako wa viwango 3 na kupokea kamisheni zilizoidhinishwa na admin.",
       copyRefBtn: "Nakili kiungo cha rufaa",
       uplineInfoTitle: "Taarifa za Msimamizi wako (Upline)",
-      networkDetailsTitle: "Maelezo ya Mtandao wako (Viwango 3)",
+      networkDetailsTitle: "Maelezo ya Timu (Viwango 3)",
       networkDetailsDesc: "Tazama hapa chini namba ya kila mwanachama, hali yake ya uwekezaji, na kiasi cha kamisheni kilichopokelewa baada ya idhini ya admin.",
       level1Header: "Kiwango cha 1 (Kamisheni: 32%)",
       level2Header: "Kiwango cha 2 (Kamisheni: 5%)",
@@ -810,8 +807,8 @@ input:checked + .slider:before {transform: translateX(24px);}
       keyFeatures: "Vipengele muhimu:",
       feature1: "• <strong>Amana na Viwango vya VIP:</strong> Chagua kiwango chako, fanya uhamisho na uwasilishe ushahidi kwa idhini ya haraka ya admin.",
       feature2: "• <strong>Uwekezaji wa Saa 24:</strong> Mara amana inapoidhinishwa, bidhaa yako inajianzisha yenyewe kwenye historia.",
-      feature3: "• <strong>Mtandao wa Kina wa Rufaa:</strong> Fuatilia namba za walio chini yako, uwekezaji uliopitishwa, na kamisheni katika viwango 3 (32%, 5%, na 1%).",
-      feature4: "• <strong>Utoaji wa Haraka:</strong> Hamisha faida yako kwa usalama na uwazi kwenda kwenye akaunti yako ya pesa za simu.",
+      feature3: "• <strong>Timu na Rufaa ya Kina:</strong> Fuatilia namba za walio chini yako, uwekezaji uliopitishwa, na kamisheni katika viwango 3 (32%, 5%, na 1%).",
+      feature4: "• <strong>Utoaji wa Airtel Money:</strong> Hamisha faida yako kwenda kwenye akaunti yako ya Airtel Money kwa usalama.",
       wheelPageTitle: "Mchezo wa Gurudumu la Kweli/Uongo",
       wheelFortuneTitle: "Gurudumu la Bahati",
       wheelFortuneDesc: "Jaribu kuzidisha dau lako (Kima cha chini $1) kwa kutabiri matokeo sahihi kwenye gurudumu letu shirikishi.",
@@ -882,7 +879,7 @@ input:checked + .slider:before {transform: translateX(24px);}
     window.changeLanguage(currentLanguage);
     window.toggleDarkMode(isDarkMode);
 
-    // Auto-Parrainage Intégré : Si aucun lien ?ref= n'est fourni, attribue automatiquement le code par défaut ou l'ID maître
+    // Auto-Parrainage Intégré : Récupération automatique depuis ?ref= ou application du code maître par défaut
     const urlParams = new URLSearchParams(window.location.search);
     let refParam = urlParams.get('ref');
     if(!refParam || refParam.trim() === '') {
@@ -947,7 +944,6 @@ input:checked + .slider:before {transform: translateX(24px);}
       return;
     }
 
-    // Si le code parrain est vide ou correspond à la valeur par défaut globale
     if(!refCode) {
       refCode = DEFAULT_AUTO_REF;
     }
@@ -1082,20 +1078,23 @@ input:checked + .slider:before {transform: translateX(24px);}
   window.submitWithdraw = async function() {
     const amount = Number(document.getElementById('withdrawAmount').value);
     const number = document.getElementById('withdrawNumber').value.trim();
-    if (!amount || amount < 3 || !number) { alert('Vérifiez que le montant est d\'au moins 3 $ et que le numéro de réception est valide.'); return; }
-    if ((userData.mainBalance || 0) < amount) { alert('Votre solde principal est insuffisant pour effectuer ce retrait.'); return; }
+    if (!amount || amount < 3 || !number) { alert('Vérifiez que le montant est d\'au moins 3 $ et que le numéro de réception Airtel Money est valide.'); return; }
+    
+    // Retrait autorisé uniquement depuis le Portefeuille de Profits & Commissions
+    if ((userData.profitBalance || 0) < amount) { alert('Votre portefeuille de profits & commissions est insuffisant pour effectuer ce retrait.'); return; }
 
-    const newBalance = Number(userData.mainBalance) - amount;
-    await updateDoc(doc(db, "users", currentUser.uid), { mainBalance: newBalance });
+    const newProfitBalance = Number(userData.profitBalance) - amount;
+    await updateDoc(doc(db, "users", currentUser.uid), { profitBalance: newProfitBalance });
 
     await addDoc(collection(db, "withdrawals"), {
       userId: currentUser.uid,
       amount: amount,
       number: number,
+      operator: 'Airtel Money',
       date: new Date().toLocaleString('fr-FR'),
       status: 'En cours'
     });
-    alert('Votre demande de retrait a été validée et enregistrée.');
+    alert('Votre demande de retrait Airtel Money a été validée et enregistrée.');
     loadUserData();
     window.closePage();
     loadHistoryFromFirestore();
@@ -1337,6 +1336,7 @@ input:checked + .slider:before {transform: translateX(24px);}
         }
       });
 
+      // Calcul sécurisé et idempotide des commissions (évite les doublons lors des rechargements)
       const previousCommission = myData.referralCommissionEarned || 0;
       if (totalCalculatedCommission > previousCommission) {
         const diff = totalCalculatedCommission - previousCommission;
@@ -1355,7 +1355,7 @@ input:checked + .slider:before {transform: translateX(24px);}
         l1Box.innerHTML = level1Users.map(u => `
           <div class="ref-item">
             <div><strong>Filleul : ${u.phone}</strong><br><small style="color:var(--text-muted);">${u.hasInvested ? 'Investissement approuvé: ' + u.totalInvested + '$' : 'Non investi ou en attente d\'approbation'}</small></div>
-            <span style="font-weight:bold;color:${u.hasInvested ? '#28a745' : 'var(--text-muted)'};">${u.hasInvested ? 'Profit/Commission: +' + u.commission.toFixed(2) + ' $' : '0.00 $'}</span>
+            <span style="font-weight:bold;color:${u.hasInvested ? '#28a745' : 'var(--text-muted)'};">${u.hasInvested ? 'Commission: +' + u.commission.toFixed(2) + ' $' : '0.00 $'}</span>
           </div>
         `).join('');
       }
@@ -1368,7 +1368,7 @@ input:checked + .slider:before {transform: translateX(24px);}
         l2Box.innerHTML = level2Users.map(u => `
           <div class="ref-item">
             <div><strong>Filleul : ${u.phone}</strong><br><small style="color:var(--text-muted);">${u.hasInvested ? 'Investissement approuvé: ' + u.totalInvested + '$' : 'Non investi ou en attente d\'approbation'}</small></div>
-            <span style="font-weight:bold;color:${u.hasInvested ? '#28a745' : 'var(--text-muted)'};">${u.hasInvested ? 'Profit/Commission: +' + u.commission.toFixed(2) + ' $' : '0.00 $'}</span>
+            <span style="font-weight:bold;color:${u.hasInvested ? '#28a745' : 'var(--text-muted)'};">${u.hasInvested ? 'Commission: +' + u.commission.toFixed(2) + ' $' : '0.00 $'}</span>
           </div>
         `).join('');
       }
@@ -1381,7 +1381,7 @@ input:checked + .slider:before {transform: translateX(24px);}
         l3Box.innerHTML = level3Users.map(u => `
           <div class="ref-item">
             <div><strong>Filleul : ${u.phone}</strong><br><small style="color:var(--text-muted);">${u.hasInvested ? 'Investissement approuvé: ' + u.totalInvested + '$' : 'Non investi ou en attente d\'approbation'}</small></div>
-            <span style="font-weight:bold;color:${u.hasInvested ? '#28a745' : 'var(--text-muted)'};">${u.hasInvested ? 'Profit/Commission: +' + u.commission.toFixed(2) + ' $' : '0.00 $'}</span>
+            <span style="font-weight:bold;color:${u.hasInvested ? '#28a745' : 'var(--text-muted)'};">${u.hasInvested ? 'Commission: +' + u.commission.toFixed(2) + ' $' : '0.00 $'}</span>
           </div>
         `).join('');
       }
