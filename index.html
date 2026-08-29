@@ -79,7 +79,7 @@ body{
 .action:hover{border-color:var(--accent-gold);background:rgba(232,190,56,0.05)}
 .action .aicon{font-size:30px;color:var(--accent-gold)}
 .section-title{font-size:17px;font-weight:800;letter-spacing:1px;margin:28px 0 14px;color:var(--text-color)}
-.nav-list{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;cursor:pointer}
+.nav-list{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;cursor:pointer}
 .nav-item{text-align:center;font-size:11px;font-weight:700;color:var(--text-color);background:var(--card-bg);padding:12px 4px;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,0.04);border:1px solid var(--border-color)}
 .nav-item .nicon{font-size:22px;margin-bottom:5px;color:var(--accent-gold)}
 
@@ -139,10 +139,6 @@ button{font:inherit}
 .forgot-link{display:block;text-align:right;color:var(--text-muted);font-size:13px;margin:-10px 0 15px;cursor:pointer;text-decoration:none}
 .forgot-link:hover{text-decoration:underline;color:var(--text-color)}
 
-.choice-group{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
-.choice-btn{padding:12px;border-radius:12px;background:var(--input-bg);border:2px solid var(--border-color);font-weight:bold;font-size:15px;cursor:pointer;color:var(--text-color);text-align:center;transition:all 0.2s}
-.choice-btn.selected{background:var(--accent-gold);border-color:var(--text-color);color:#1a1a1a}
-
 .settings-option{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border-color)}
 .switch {position: relative; display: inline-block; width: 50px; height: 26px;}
 .switch input {opacity: 0; width: 0; height: 0;}
@@ -167,7 +163,7 @@ input:checked + .slider:before {transform: translateX(24px);}
 <div class="modal-overlay" id="welcomeModal">
   <div class="modal-content">
     <h3 id="modalTitle">Bienvenue sur Liberty Funds ! 🎉</h3>
-    <p id="modalText">Votre compte a été créé avec succès. Un bonus de bienvenue de 0,50 $ a été crédité sur votre historique de dépôt en attente d'approbation. Explorez nos plans VIP et faites fructifier vos actifs dès aujourd'hui.</p>
+    <p id="modalText">Votre compte a été créé avec succès ! Un bonus de bienvenue de 0,50 $ a été crédité directement sur votre compte. Explorez nos plans VIP et effectuez un dépôt pour démarrer.</p>
     <div style="display:flex;gap:10px;">
       <button class="primary" onclick="closeWelcomeModal()" style="flex:1;" data-i18n="startAdventure">Commencer l'aventure</button>
     </div>
@@ -186,15 +182,17 @@ input:checked + .slider:before {transform: translateX(24px);}
 
     <div id="registerFormCard" class="form-card">
       <h3 style="margin-bottom:10px;color:var(--text-color);" data-i18n="joinTitle">Rejoignez Liberty Funds</h3>
-      <p style="color:var(--text-muted);font-size:13px;margin-bottom:16px;" data-i18n="joinSub">Remplissez les informations ci-dessous pour ouvrir votre portefeuille sécurisé.</p>
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:16px;" data-i18n="joinSub">Remplissez les informations ci-dessous pour ouvrir votre portefeuille sécurisé et recevoir votre bonus.</p>
       <label data-i18n="fullName">Nom complet</label>
       <input id="regName" type="text" placeholder="Ex : Jean Mukendi">
       <label data-i18n="phoneNum">Numéro de téléphone</label>
       <input id="regPhone" type="tel" placeholder="Ex : 0900000000">
       <label data-i18n="password">Mot de passe</label>
       <input id="regPassword" type="password" placeholder="Minimum 6 caractères sécurisés">
-      <!-- Code parrain masqué / détecté automatiquement depuis l'URL -->
-      <input id="regRefCode" type="hidden">
+      
+      <label data-i18n="refCodeLabel">Code de parrainage</label>
+      <input id="regRefCode" type="text" placeholder="Code parrain automatique ou optionnel">
+
       <button class="primary" onclick="handleRegister()" data-i18n="validateReg">Valider l'inscription</button>
     </div>
 
@@ -268,7 +266,6 @@ input:checked + .slider:before {transform: translateX(24px);}
 
     <h2 class="section-title" data-i18n="navSpace">ESPACE DE NAVIGATION</h2>
     <nav class="nav-list">
-      <div class="nav-item" onclick="openPage('gamePage')"><div class="nicon">🎡</div><span data-i18n="wheelGame">Jeu Roue</span></div>
       <div class="nav-item" onclick="openPage('depositPage')"><div class="nicon">▣</div><span data-i18n="depositNav">Dépôt</span></div>
       <div class="nav-item" onclick="openPage('aboutPage')"><div class="nicon">ⓘ</div><span data-i18n="aboutNav">À propos</span></div>
       <div class="nav-item" onclick="openPage('referralPage')"><div class="nicon">♙</div><span data-i18n="referralNav">Mon équipe</span></div>
@@ -299,16 +296,16 @@ input:checked + .slider:before {transform: translateX(24px);}
   <div class="page-body">
     <div class="form-card">
       <h3 data-i18n="selectVipTitle">Sélectionnez votre palier VIP</h3>
-      <p style="color:var(--text-muted);font-size:13px;margin-top:8px" data-i18n="selectVipDesc">Chaque niveau d'investissement vous permet d'activer des plans de rendement garantis sur 24 heures et de booster votre éligibilité aux commissions de parrainage.</p>
+      <p style="color:var(--text-muted);font-size:13px;margin-top:8px" data-i18n="selectVipDesc">Chaque niveau d'investissement vous permet d'activer des plans de rendement garantis sur 24 heures.</p>
       <div class="vip-grid">
-        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 1</span><span class="vip-amount">5 $</span></div><p data-i18n="vip1Desc">Rendement quotidien : 1,80 $ / 24h<br>Activation rapide validée par l'admin</p><button class="primary" onclick="openPayment('VIP 1', 5)" data-i18n="deposit5">Déposer 5 $</button></div>
-        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 2</span><span class="vip-amount">10 $</span></div><p data-i18n="vip2Desc">Rendement quotidien : 3,80 $ / 24h<br>Activation rapide validée par l'admin</p><button class="primary" onclick="openPayment('VIP 2', 10)" data-i18n="deposit10">Déposer 10 $</button></div>
-        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 3</span><span class="vip-amount">20 $</span></div><p data-i18n="vip3Desc">Rendement quotidien : 8,00 $ / 24h<br>Activation rapide validée par l'admin</p><button class="primary" onclick="openPayment('VIP 3', 20)" data-i18n="deposit20">Déposer 20 $</button></div>
-        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 4</span><span class="vip-amount">50 $</span></div><p data-i18n="vip4Desc">Rendement quotidien : 21,00 $ / 24h<br>Activation rapide validée par l'admin</p><button class="primary" onclick="openPayment('VIP 4', 50)" data-i18n="deposit50">Déposer 50 $</button></div>
-        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 5</span><span class="vip-amount">100 $</span></div><p data-i18n="vip5Desc">Rendement quotidien : 45,00 $ / 24h<br>Activation rapide validée par l'admin</p><button class="primary" onclick="openPayment('VIP 5', 100)" data-i18n="deposit100">Déposer 100 $</button></div>
-        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 6</span><span class="vip-amount">200 $</span></div><p data-i18n="vip6Desc">Rendement quotidien : 95,00 $ / 24h<br>Activation rapide validée par l'admin</p><button class="primary" onclick="openPayment('VIP 6', 200)" data-i18n="deposit200">Déposer 200 $</button></div>
-        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 7</span><span class="vip-amount">500 $</span></div><p data-i18n="vip7Desc">Rendement quotidien : 250,00 $ / 24h<br>Activation rapide validée par l'admin</p><button class="primary" onclick="openPayment('VIP 7', 500)" data-i18n="deposit500">Déposer 500 $</button></div>
-        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 8</span><span class="vip-amount">1 000 $</span></div><p data-i18n="vip8Desc">Rendement quotidien : 550,00 $ / 24h<br>Activation rapide validée par l'admin</p><button class="primary" onclick="openPayment('VIP 8', 1000)" data-i18n="deposit1000">Déposer 1 000 $</button></div>
+        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 1</span><span class="vip-amount">5 $</span></div><p>Rendement quotidien : 1,80 $ / 24h<br>Activation validée par l'admin</p><button class="primary" onclick="openPayment('VIP 1', 5)" data-i18n="deposit5">Déposer 5 $</button></div>
+        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 2</span><span class="vip-amount">10 $</span></div><p>Rendement quotidien : 3,80 $ / 24h<br>Activation validée par l'admin</p><button class="primary" onclick="openPayment('VIP 2', 10)" data-i18n="deposit10">Déposer 10 $</button></div>
+        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 3</span><span class="vip-amount">20 $</span></div><p>Rendement quotidien : 8,00 $ / 24h<br>Activation validée par l'admin</p><button class="primary" onclick="openPayment('VIP 3', 20)" data-i18n="deposit20">Déposer 20 $</button></div>
+        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 4</span><span class="vip-amount">50 $</span></div><p>Rendement quotidien : 21,00 $ / 24h<br>Activation validée par l'admin</p><button class="primary" onclick="openPayment('VIP 4', 50)" data-i18n="deposit50">Déposer 50 $</button></div>
+        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 5</span><span class="vip-amount">100 $</span></div><p>Rendement quotidien : 45,00 $ / 24h<br>Activation validée par l'admin</p><button class="primary" onclick="openPayment('VIP 5', 100)" data-i18n="deposit100">Déposer 100 $</button></div>
+        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 6</span><span class="vip-amount">200 $</span></div><p>Rendement quotidien : 95,00 $ / 24h<br>Activation validée par l'admin</p><button class="primary" onclick="openPayment('VIP 6', 200)" data-i18n="deposit200">Déposer 200 $</button></div>
+        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 7</span><span class="vip-amount">500 $</span></div><p>Rendement quotidien : 250,00 $ / 24h<br>Activation validée par l'admin</p><button class="primary" onclick="openPayment('VIP 7', 500)" data-i18n="deposit500">Déposer 500 $</button></div>
+        <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 8</span><span class="vip-amount">1 000 $</span></div><p>Rendement quotidien : 550,00 $ / 24h<br>Activation validée par l'admin</p><button class="primary" onclick="openPayment('VIP 8', 1000)" data-i18n="deposit1000">Déposer 1 000 $</button></div>
       </div>
     </div>
   </div>
@@ -346,7 +343,7 @@ input:checked + .slider:before {transform: translateX(24px);}
   <div class="page-body">
     <div class="form-card">
       <h3 id="selectedVip" style="color:var(--text-color);margin-bottom:10px;" data-i18n="depositDetails">Détails du Dépôt</h3>
-      <p style="color:var(--text-muted);font-size:13px;margin-bottom:15px;" data-i18n="paymentInstructions">Veuillez effectuer le transfert du montant exact sur le numéro officiel de l'entreprise ci-dessous, puis soumettez votre preuve avec le code de transaction.</p>
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:15px;" data-i18n="paymentInstructions">Veuillez effectuer le transfert sur le numéro officiel, puis soumettez votre code de transaction unique.</p>
       <div class="info-box">
         <strong data-i18n="companyNumberLabel">Numéro officiel de l'entreprise :</strong>
         <div class="company-number">0962385107</div>
@@ -354,8 +351,8 @@ input:checked + .slider:before {transform: translateX(24px);}
       </div>
       <label data-i18n="senderPhone">Votre numéro de téléphone expéditeur</label>
       <input id="senderNumber" type="tel" placeholder="Ex : 09xxxxxxxx">
-      <label data-i18n="txCodeLabel">Code de transaction / Référence du transfert</label>
-      <input id="transactionCode" type="text" placeholder="Entrez le code de confirmation reçu par SMS">
+      <label data-i18n="txCodeLabel">Identifiant Unique de Transaction (ID de référence)</label>
+      <input id="transactionCode" type="text" placeholder="Ex: TX-RDC-987654 (Garantit l'unicité)">
       <button class="primary" onclick="submitPayment()" data-i18n="submitAdminBtn">Soumettre pour approbation par l'administrateur</button>
     </div>
   </div>
@@ -365,41 +362,17 @@ input:checked + .slider:before {transform: translateX(24px);}
   <div class="page-header"><button class="back" onclick="closePage()">←</button><div class="page-title" data-i18n="investPageTitle">Investissement VIP (Cycle 24h)</div></div>
   <div class="page-body">
     <div style="margin-bottom:16px;padding:14px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:16px;font-size:13px;color:var(--text-muted);">
-      💡 <strong data-i18n="reminderLabel">Rappel :</strong> <span data-i18n="investReminderText">Dès que l'administrateur approuve votre dépôt, votre produit s'active automatiquement dans votre historique d'investissement pour un cycle de 24h.</span>
+      💡 <strong data-i18n="reminderLabel">Rappel :</strong> <span data-i18n="investReminderText">Dès que l'administrateur approuve votre dépôt, votre produit s'active automatiquement pour un cycle de 24h et déclenche les commissions de parrainage sécurisées.</span>
     </div>
     <div class="vip-grid">
-      <div class="vip-card">
-        <div class="vip-top"><span class="vip-name">VIP 1</span><span class="vip-amount">5 $</span></div>
-        <p data-i18n="plan1Text">Investissement requis : <strong>5 $</strong><br>Rendement quotidien : <strong>1,80 $</strong> / 24h<br>Cycle automatique renouvelable</p>
-      </div>
-      <div class="vip-card">
-        <div class="vip-top"><span class="vip-name">VIP 2</span><span class="vip-amount">10 $</span></div>
-        <p data-i18n="plan2Text">Investissement requis : <strong>10 $</strong><br>Rendement quotidien : <strong>3,80 $</strong> / 24h<br>Cycle automatique renouvelable</p>
-      </div>
-      <div class="vip-card">
-        <div class="vip-top"><span class="vip-name">VIP 3</span><span class="vip-amount">20 $</span></div>
-        <p data-i18n="plan3Text">Investissement requis : <strong>20 $</strong><br>Rendement quotidien : <strong>8,00 $</strong> / 24h<br>Cycle automatique renouvelable</p>
-      </div>
-      <div class="vip-card">
-        <div class="vip-top"><span class="vip-name">VIP 4</span><span class="vip-amount">50 $</span></div>
-        <p data-i18n="plan4Text">Investissement requis : <strong>50 $</strong><br>Rendement quotidien : <strong>21,00 $</strong> / 24h<br>Cycle automatique renouvelable</p>
-      </div>
-      <div class="vip-card">
-        <div class="vip-top"><span class="vip-name">VIP 5</span><span class="vip-amount">100 $</span></div>
-        <p data-i18n="plan5Text">Investissement requis : <strong>100 $</strong><br>Rendement quotidien : <strong>45,00 $</strong> / 24h<br>Cycle automatique renouvelable</p>
-      </div>
-      <div class="vip-card">
-        <div class="vip-top"><span class="vip-name">VIP 6</span><span class="vip-amount">200 $</span></div>
-        <p data-i18n="plan6Text">Investissement requis : <strong>200 $</strong><br>Rendement quotidien : <strong>95,00 $</strong> / 24h<br>Cycle automatique renouvelable</p>
-      </div>
-      <div class="vip-card">
-        <div class="vip-top"><span class="vip-name">VIP 7</span><span class="vip-amount">500 $</span></div>
-        <p data-i18n="plan7Text">Investissement requis : <strong>500 $</strong><br>Rendement quotidien : <strong>250,00 $</strong> / 24h<br>Cycle automatique renouvelable</p>
-      </div>
-      <div class="vip-card">
-        <div class="vip-top"><span class="vip-name">VIP 8</span><span class="vip-amount">1 000 $</span></div>
-        <p data-i18n="plan8Text">Investissement requis : <strong>1 000 $</strong><br>Rendement quotidien : <strong>550,00 $</strong> / 24h<br>Cycle automatique renouvelable</p>
-      </div>
+      <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 1</span><span class="vip-amount">5 $</span></div><p>Rendement quotidien : <strong>1,80 $</strong> / 24h</p></div>
+      <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 2</span><span class="vip-amount">10 $</span></div><p>Rendement quotidien : <strong>3,80 $</strong> / 24h</p></div>
+      <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 3</span><span class="vip-amount">20 $</span></div><p>Rendement quotidien : <strong>8,00 $</strong> / 24h</p></div>
+      <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 4</span><span class="vip-amount">50 $</span></div><p>Rendement quotidien : <strong>21,00 $</strong> / 24h</p></div>
+      <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 5</span><span class="vip-amount">100 $</span></div><p>Rendement quotidien : <strong>45,00 $</strong> / 24h</p></div>
+      <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 6</span><span class="vip-amount">200 $</span></div><p>Rendement quotidien : <strong>95,00 $</strong> / 24h</p></div>
+      <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 7</span><span class="vip-amount">500 $</span></div><p>Rendement quotidien : <strong>250,00 $</strong> / 24h</p></div>
+      <div class="vip-card"><div class="vip-top"><span class="vip-name">VIP 8</span><span class="vip-amount">1 000 $</span></div><p>Rendement quotidien : <strong>550,00 $</strong> / 24h</p></div>
     </div>
   </div>
 </section>
@@ -408,11 +381,11 @@ input:checked + .slider:before {transform: translateX(24px);}
   <div class="page-header"><button class="back" onclick="closePage()">←</button><div class="page-title" data-i18n="withdrawPageTitle">Retrait des Fonds</div></div>
   <div class="page-body">
     <div class="form-card">
-      <div class="info-box" data-i18n="withdrawRulesBox">Montant minimum : 3 $ | Frais de réseau : 5% | Retrait exclusif depuis le Portefeuille de Profits & Commissions | Horaires : 08h00 - 15h00</div>
+      <div class="info-box" data-i18n="withdrawRulesBox">Montant minimum : 3 $ | Frais : 5% | Retrait exclusif depuis le Portefeuille de Profits & Commissions</div>
       <label data-i18n="withdrawAmountLabel">Montant du retrait souhaité (USD)</label>
       <input id="withdrawAmount" type="number" min="3" placeholder="Ex : 20">
       <label data-i18n="receiverPhoneLabel">Numéro de réception mobile</label>
-      <input id="withdrawNumber" type="tel" placeholder="Votre numéro de téléphone">
+      <input id="withdrawNumber" type="tel" placeholder="Votre numéro">
       <label data-i18n="paymentOperatorLabel">Opérateur de paiement</label>
       <select id="withdrawMethod"><option>Airtel Money</option></select>
       <button class="primary" onclick="submitWithdraw()" data-i18n="submitWithdrawBtn">Valider la demande de retrait</button>
@@ -424,83 +397,59 @@ input:checked + .slider:before {transform: translateX(24px);}
   <div class="page-header"><button class="back" onclick="closePage()">←</button><div class="page-title" data-i18n="referralPageTitle">Mon Équipe & Parrainage</div></div>
   <div class="page-body">
     <div class="form-card">
-      <h3 data-i18n="exclusiveRefTitle">Votre lien de parrainage exclusif (Auto-Parrainage Intégré)</h3>
-      <p style="color:var(--text-muted);font-size:13px;margin-bottom:10px;" data-i18n="exclusiveRefDesc">Partagez ce lien avec vos filleuls pour bâtir votre réseau sur 3 niveaux et percevoir des commissions validées par l'administrateur.</p>
+      <h3 data-i18n="exclusiveRefTitle">Votre lien de parrainage exclusif</h3>
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:10px;" data-i18n="exclusiveRefDesc">Partagez ce lien. Aucun gain n'est attribué à l'inscription seule ; les commissions s'activent uniquement sur validation des dépôts par l'administrateur.</p>
       <input id="refLink" readonly value="Génération en cours...">
       <button class="primary" onclick="copyRefLink()" style="margin-bottom:20px;" data-i18n="copyRefBtn">Copier le lien de parrainage</button>
       
       <h3 style="margin-top:10px;margin-bottom:8px;color:var(--text-color);" data-i18n="uplineInfoTitle">Informations sur votre Parrain</h3>
-      <div id="myUplineBox" class="info-box" style="margin-bottom:20px;">
-        Chargement des informations du parrain...
-      </div>
+      <div id="myUplineBox" class="info-box" style="margin-bottom:20px;">Chargement...</div>
 
       <h3 style="margin-top:15px;margin-bottom:12px;color:var(--text-color);" data-i18n="networkDetailsTitle">Détails de votre Équipe (3 Niveaux)</h3>
-      <p style="color:var(--text-muted);font-size:12px;margin-bottom:15px;" data-i18n="networkDetailsDesc">Visualisez ci-dessous le numéro de chaque filleul, son statut d'investissement et le montant de commission perçu après approbation par l'administrateur.</p>
       
       <div class="ref-level-card">
-        <div class="ref-level-header"><span data-i18n="level1Header">Niveau 1 (Commission : 32%)</span><span style="color:var(--accent-gold);" id="countLevel1">0 filleul(s)</span></div>
-        <div id="listLevel1"><div class="empty" style="padding:10px 0;" data-i18n="noRefLevel">Aucun filleul au niveau 1</div></div>
+        <div class="ref-level-header"><span data-i18n="level1Header">Niveau 1 (32 %)</span><span style="color:var(--accent-gold);" id="countLevel1">0 filleul(s)</span></div>
+        <div id="listLevel1"><div class="empty" style="padding:10px 0;">Aucun filleul</div></div>
       </div>
 
       <div class="ref-level-card">
-        <div class="ref-level-header"><span data-i18n="level2Header">Niveau 2 (Commission : 5%)</span><span style="color:var(--accent-gold);" id="countLevel2">0 filleul(s)</span></div>
-        <div id="listLevel2"><div class="empty" style="padding:10px 0;" data-i18n="noRefLevel">Aucun filleul au niveau 2</div></div>
+        <div class="ref-level-header"><span data-i18n="level2Header">Niveau 2 (5 %)</span><span style="color:var(--accent-gold);" id="countLevel2">0 filleul(s)</span></div>
+        <div id="listLevel2"><div class="empty" style="padding:10px 0;">Aucun filleul</div></div>
       </div>
 
       <div class="ref-level-card">
-        <div class="ref-level-header"><span data-i18n="level3Header">Niveau 3 (Commission : 1%)</span><span style="color:var(--accent-gold);" id="countLevel3">0 filleul(s)</span></div>
-        <div id="listLevel3"><div class="empty" style="padding:10px 0;" data-i18n="noRefLevel">Aucun filleul au niveau 3</div></div>
+        <div class="ref-level-header"><span data-i18n="level3Header">Niveau 3 (1 %)</span><span style="color:var(--accent-gold);" id="countLevel3">0 filleul(s)</span></div>
+        <div id="listLevel3"><div class="empty" style="padding:10px 0;">Aucun filleul</div></div>
       </div>
     </div>
   </div>
 </section>
 
 <section class="page" id="aboutPage">
-  <div class="page-header"><button class="back" onclick="closePage()">←</button><div class="page-title" data-i18n="aboutPageTitle">À propos de Liberty Funds</div></div>
+  <div class="page-header"><button class="back" onclick="closePage()">←</button><div class="page-title" data-i18n="aboutPageTitle">À propos & Fonctionnement</div></div>
   <div class="page-body">
     <div class="form-card">
-      <h3 data-i18n="platformPresentation">Présentation de la plateforme</h3>
-      <p style="color:var(--text-muted);line-height:1.6;margin-bottom:15px;" data-i18n="aboutText1">Liberty Funds est une solution innovante d'investissement et de gestion d'actifs numériques conçue pour offrir à notre communauté des rendements réguliers et sécurisés 24h/24.</p>
+      <h3 data-i18n="platformPresentation">Comment fonctionne Liberty Funds ?</h3>
+      <p style="color:var(--text-muted);line-height:1.6;margin-bottom:15px;" data-i18n="aboutText1">Liberty Funds est une plateforme d'investissement automatisée conçue pour générer des rendements quotidiens sécurisés. Voici les étapes détaillées pour bien utiliser la plateforme :</p>
       
-      <h4 style="color:var(--text-color);margin:15px 0 8px;" data-i18n="keyFeatures">Fonctionnalités clés :</h4>
-      <p style="color:var(--text-muted);line-height:1.6;margin-bottom:10px;" data-i18n="feature1">• <strong>Dépôts & Niveaux VIP :</strong> Choisissez votre palier, effectuez votre transfert et soumettez votre preuve pour approbation rapide par l'administrateur.</p>
-      <p style="color:var(--text-muted);line-height:1.6;margin-bottom:10px;" data-i18n="feature2">• <strong>Investissements sur 24h :</strong> Dès l'approbation du dépôt, votre produit s'active automatiquement dans votre historique.</p>
-      <p style="color:var(--text-muted);line-height:1.6;margin-bottom:10px;" data-i18n="feature3">• <strong>Équipe & Parrainage Détaillé :</strong> Suivez en temps réel les numéros de vos filleuls, leurs investissements approuvés et les montants reçus sur 3 niveaux (32%, 5% et 1%).</p>
-      <p style="color:var(--text-muted);line-height:1.6;" data-i18n="feature4">• <strong>Retraits Airtel Money :</strong> Transférez vos profits vers votre compte Airtel Money en toute sécurité.</p>
-    </div>
-  </div>
-</section>
-
-<section class="page" id="gamePage">
-  <div class="page-header"><button class="back" onclick="closePage()">←</button><div class="page-title" data-i18n="wheelPageTitle">Jeu de la Roue Vrai/Faux</div></div>
-  <div class="page-body">
-    <div class="form-card" style="text-align:center">
-      <h3 data-i18n="wheelFortuneTitle">Roue de la Fortune</h3>
-      <p style="color:var(--text-muted);margin:10px 0 15px" data-i18n="wheelFortuneDesc">Tentez de doubler votre mise (Minimum 1 $) en pronostiquant le bon résultat sur notre roue interactive.</p>
-      
-      <label style="text-align:left;" data-i18n="betAmountLabel">Montant de la mise ($)</label>
-      <input id="wheelBetAmount" type="number" min="1" value="1" placeholder="Ex : 1">
-
-      <div style="margin:10px 0;">
-        <label style="text-align:left;margin-bottom:6px;" data-i18n="forecastChoiceLabel">Votre choix de pronostic :</label>
-        <div class="choice-group">
-          <div id="choiceVrai" class="choice-btn selected" onclick="selectWheelChoice('Vrai')" data-i18n="trueBtn">VRAI</div>
-          <div id="choiceFaux" class="choice-btn" onclick="selectWheelChoice('Faux')" data-i18n="falseBtn">FAUX</div>
-        </div>
+      <div class="info-box" style="margin-bottom:12px;">
+        <strong>1. Inscription & Bonus de Bienvenue :</strong> Créez votre compte en quelques secondes. Un bonus de départ de 0,50 $ est crédité instantanément dans votre portefeuille principal.
       </div>
-
-      <div style="margin:10px 0;font-size:14px;color:var(--text-muted)"><span data-i18n="spinsLeftText">Tours disponibles aujourd'hui :</span> <strong id="spinsLeft">5</strong> / 5</div>
-
-      <div id="wheel" style="width:180px;height:180px;border-radius:50%;margin:20px auto;border:8px solid var(--btn-dark-bg);background:conic-gradient(var(--accent-gold) 0 180deg,var(--card-bg) 180deg 360deg);display:grid;place-items:center;transition: transform 8s cubic-bezier(0.15, 0.95, 0.35, 1)">
-        <div style="width:50px;height:50px;border-radius:50%;background:var(--btn-dark-bg);color:var(--btn-dark-color);display:grid;place-items:center;font-weight:900;font-size:12px">ROUE</div>
+      <div class="info-box" style="margin-bottom:12px;">
+        <strong>2. Dépôt VIP :</strong> Rendez-vous dans la section "Dépôt VIP", choisissez un palier (de VIP 1 à VIP 8), effectuez le transfert vers le numéro officiel de l'entreprise indiqué, puis soumettez votre code de transaction unique pour validation par l'administrateur.
       </div>
-      <button class="primary" id="spinBtn" onclick="spinWheel()" data-i18n="spinWheelBtn">Lancer la roue (Mise sécurisée)</button>
-      <div id="gameResult" style="font-weight:800;font-size:15px;margin-top:15px;" data-i18n="readyToPlay">Prêt à jouer</div>
-    </div>
-
-    <div class="card" style="margin-top: 20px;">
-      <h3 style="margin-bottom: 12px; font-size: 16px;" data-i18n="wheelHistoryTitle">Historique du Jeu de la Roue</h3>
-      <div id="wheelHistoryList" class="empty" data-i18n="noWheelHistory">Aucun historique de jeu enregistré.</div>
+      <div class="info-box" style="margin-bottom:12px;">
+        <strong>3. Cycles de Rendement (24h) :</strong> Dès que l'administrateur approuve votre dépôt, votre plan d'investissement s'active automatiquement pour un cycle de 24 heures et génère des profits garantis crédités sur votre portefeuille de profits.
+      </div>
+      <div class="info-box" style="margin-bottom:12px;">
+        <strong>4. Parrainage multi-niveaux :</strong> Invitez vos amis via votre lien exclusif. Vous touchez des commissions attractives sur 3 niveaux dès que vos filleuls effectuent des dépôts validés : 
+        <br>• <strong>Niveau 1 :</strong> 32%
+        <br>• <strong>Niveau 2 :</strong> 5%
+        <br>• <strong>Niveau 3 :</strong> 1%
+      </div>
+      <div class="info-box" style="margin-bottom:0;">
+        <strong>5. Retrait des Fonds :</strong> Retirez vos profits et commissions à tout moment (montant minimum de 3 $, frais de 5%) directement vers votre compte Mobile Money.
+      </div>
     </div>
   </div>
 </section>
@@ -524,31 +473,20 @@ input:checked + .slider:before {transform: translateX(24px);}
   const db = getFirestore(app);
 
   let currentUser = null;
-  let userData = { mainBalance: 0, profitBalance: 0, wheelPlays: 0, wheelTotalPlays: 0, referralCommissionEarned: 0 };
+  let userData = { mainBalance: 0, profitBalance: 0, referralCommissionEarned: 0 };
   let activeHistoryTab = 'deposit';
   let depositsList = [];
   let withdrawalsList = [];
   let investmentsList = [];
-  let wheelHistoryList = [];
-  let currentWheelChoice = 'Vrai';
-  let isWheelSpinning = false;
-  let wheelRotation = 0;
   let currentLanguage = localStorage.getItem('liberty_lang') || 'fr';
   let isDarkMode = localStorage.getItem('liberty_dark') === 'true';
   let historyInterval = null;
 
-  // Code ou ID par défaut pour l'auto-parrainage si l'utilisateur visite sans lien direct
   const DEFAULT_AUTO_REF = "LIBERTY_MASTER_OFFICIAL";
 
   const vipProfits = {
-    "VIP 1": 1.80,
-    "VIP 2": 3.80,
-    "VIP 3": 8.00,
-    "VIP 4": 21.00,
-    "VIP 5": 45.00,
-    "VIP 6": 95.00,
-    "VIP 7": 250.00,
-    "VIP 8": 550.00
+    "VIP 1": 1.80, "VIP 2": 3.80, "VIP 3": 8.00, "VIP 4": 21.00,
+    "VIP 5": 45.00, "VIP 6": 95.00, "VIP 7": 250.00, "VIP 8": 550.00
   };
 
   const translations = {
@@ -557,13 +495,14 @@ input:checked + .slider:before {transform: translateX(24px);}
       tabRegister: "Créer un compte",
       tabLogin: "Se connecter",
       joinTitle: "Rejoignez Liberty Funds",
-      joinSub: "Remplissez les informations ci-dessous pour ouvrir votre portefeuille sécurisé.",
+      joinSub: "Remplissez les informations ci-dessous pour recevoir votre bonus.",
       fullName: "Nom complet",
       phoneNum: "Numéro de téléphone",
       password: "Mot de passe",
+      refCodeLabel: "Code de parrainage",
       validateReg: "Valider l'inscription",
       loginTitle: "Accès sécurisé au compte",
-      loginSub: "Veuillez saisir vos identifiants pour accéder à votre tableau de bord.",
+      loginSub: "Veuillez saisir vos identifiants.",
       forgotPass: "Mot de passe oublié ?",
       loginBtn: "Connexion",
       displayPref: "Préférences d'affichage",
@@ -575,7 +514,6 @@ input:checked + .slider:before {transform: translateX(24px);}
       investBtn: "Investir",
       withdrawBtn: "Retirer",
       navSpace: "ESPACE DE NAVIGATION",
-      wheelGame: "Jeu Roue",
       depositNav: "Dépôt",
       aboutNav: "À propos",
       referralNav: "Mon équipe",
@@ -584,82 +522,56 @@ input:checked + .slider:before {transform: translateX(24px);}
       tabDeposits: "Dépôts",
       tabWithdraws: "Retraits",
       tabInvests: "Investissements",
-      noHistory: "Aucun historique enregistré pour le moment.",
+      noHistory: "Aucun historique enregistré.",
       selectVipTitle: "Sélectionnez votre palier VIP",
-      selectVipDesc: "Chaque niveau d'investissement vous permet d'activer des plans de rendement garantis sur 24 heures et de booster votre éligibilité aux commissions de parrainage.",
-      vip1Desc: "Rendement quotidien : 1,80 $ / 24h<br>Activation rapide validée par l'admin",
-      vip2Desc: "Rendement quotidien : 3,80 $ / 24h<br>Activation rapide validée par l'admin",
-      vip3Desc: "Rendement quotidien : 8,00 $ / 24h<br>Activation rapide validée par l'admin",
-      vip4Desc: "Rendement quotidien : 21,00 $ / 24h<br>Activation rapide validée par l'admin",
-      vip5Desc: "Rendement quotidien : 45,00 $ / 24h<br>Activation rapide validée par l'admin",
-      vip6Desc: "Rendement quotidien : 95,00 $ / 24h<br>Activation rapide validée par l'admin",
-      vip7Desc: "Rendement quotidien : 250,00 $ / 24h<br>Activation rapide validée par l'admin",
-      vip8Desc: "Rendement quotidien : 550,00 $ / 24h<br>Activation rapide validée par l'admin",
+      selectVipDesc: "Activez vos plans de rendement garantis sur 24 heures.",
       deposit5: "Déposer 5 $", deposit10: "Déposer 10 $", deposit20: "Déposer 20 $", deposit50: "Déposer 50 $",
       deposit100: "Déposer 100 $", deposit200: "Déposer 200 $", deposit500: "Déposer 500 $", deposit1000: "Déposer 1 000 $",
       appLang: "Langue de l'application",
-      logoutBtn: "Fermer la session actuelle",
+      logoutBtn: "Fermer la session",
       paymentValidation: "Validation de Paiement",
       depositDetails: "Détails du Dépôt",
-      paymentInstructions: "Veuillez effectuer le transfert du montant exact sur le numéro officiel de l'entreprise ci-dessous, puis soumettez votre preuve avec le code de transaction.",
-      companyNumberLabel: "Numéro officiel de l'entreprise :",
-      copyNumBtn: "Copier le numéro de dépôt",
+      paymentInstructions: "Effectuez le transfert exact sur le numéro ci-dessous et entrez l'ID unique de transaction.",
+      companyNumberLabel: "Numéro officiel :",
+      copyNumBtn: "Copier le numéro",
       senderPhone: "Votre numéro de téléphone expéditeur",
-      txCodeLabel: "Code de transaction / Référence du transfert",
-      submitAdminBtn: "Soumettre pour approbation par l'administrateur",
+      txCodeLabel: "ID Unique de Transaction (Référence)",
+      submitAdminBtn: "Soumettre pour approbation admin",
       investPageTitle: "Investissement VIP (Cycle 24h)",
       reminderLabel: "Rappel :",
-      investReminderText: "Dès que l'administrateur approuve votre dépôt, votre produit s'active automatiquement dans votre historique d'investissement pour un cycle de 24h.",
-      withdrawPageTitle: "Retrait des Fonds (Airtel Money)",
-      withdrawRulesBox: "Montant minimum : 3 $ | Frais de réseau : 5% | Retrait exclusif depuis le Portefeuille de Profits & Commissions | Horaires : 08h00 - 15h00",
-      withdrawAmountLabel: "Montant du retrait souhaité (USD)",
-      receiverPhoneLabel: "Numéro de réception Airtel Money",
-      paymentOperatorLabel: "Opérateur de paiement",
-      submitWithdrawBtn: "Valider la demande de retrait",
+      investReminderText: "Dès approbation du dépôt par l'admin, le produit s'active pour 24h et les commissions de parrainage sont calculées.",
+      withdrawPageTitle: "Retrait des Fonds",
+      withdrawRulesBox: "Minimum : 3 $ | Frais : 5% | Retrait depuis le Portefeuille de Profits & Commissions",
+      withdrawAmountLabel: "Montant souhaité (USD)",
+      receiverPhoneLabel: "Numéro de réception mobile",
+      paymentOperatorLabel: "Opérateur",
+      submitWithdrawBtn: "Valider le retrait",
       referralPageTitle: "Mon Équipe & Parrainage",
       exclusiveRefTitle: "Votre lien de parrainage exclusif",
-      exclusiveRefDesc: "Partagez ce lien avec vos filleuls pour bâtir votre réseau sur 3 niveaux et percevoir des commissions validées par l'administrateur.",
-      copyRefBtn: "Copier le lien de parrainage",
+      exclusiveRefDesc: "Aucune commission n'est accordée à l'inscription seule. Les commissions sont déclenchées uniquement lors de l'approbation d'un dépôt par l'administrateur.",
+      copyRefBtn: "Copier le lien",
       uplineInfoTitle: "Informations sur votre Parrain",
       networkDetailsTitle: "Détails de votre Équipe (3 Niveaux)",
-      networkDetailsDesc: "Visualisez ci-dessous le numéro de chaque filleul, son statut d'investissement et le montant de commission perçu après approbation par l'administrateur.",
-      level1Header: "Niveau 1 (Commission : 32%)",
-      level2Header: "Niveau 2 (Commission : 5%)",
-      level3Header: "Niveau 3 (Commission : 1%)",
-      noRefLevel: "Aucun filleul à ce niveau",
-      aboutPageTitle: "À propos de Liberty Funds",
-      platformPresentation: "Présentation de la plateforme",
-      aboutText1: "Liberty Funds est une solution innovante d'investissement et de gestion d'actifs numériques conçue pour offrir à notre communauté des rendements réguliers et sécurisés 24h/24.",
-      keyFeatures: "Fonctionnalités clés :",
-      feature1: "• <strong>Dépôts & Niveaux VIP :</strong> Choisissez votre palier, effectuez votre transfert et soumettez votre preuve pour approbation rapide par l'administrateur.",
-      feature2: "• <strong>Investissements sur 24h :</strong> Dès l'approbation du dépôt, votre produit s'active automatiquement dans votre historique.",
-      feature3: "• <strong>Équipe & Parrainage Détaillé :</strong> Suivez en temps réel les numéros de vos filleuls, leurs investissements approuvés et les montants reçus sur 3 niveaux (32%, 5% et 1%).",
-      feature4: "• <strong>Retraits Airtel Money :</strong> Transférez vos profits vers votre compte Airtel Money en toute sécurité.",
-      wheelPageTitle: "Jeu de la Roue Vrai/Faux",
-      wheelFortuneTitle: "Roue de la Fortune",
-      wheelFortuneDesc: "Tentez de doubler votre mise (Minimum 1 $) en pronostiquant le bon résultat sur notre roue interactive.",
-      betAmountLabel: "Montant de la mise ($)",
-      forecastChoiceLabel: "Votre choix de pronostic :",
-      trueBtn: "VRAI",
-      falseBtn: "FAUX",
-      spinsLeftText: "Tours disponibles aujourd'hui :",
-      spinWheelBtn: "Lancer la roue (Mise sécurisée)",
-      readyToPlay: "Prêt à jouer",
-      wheelHistoryTitle: "Historique du Jeu de la Roue",
-      noWheelHistory: "Aucun historique de jeu enregistré."
+      level1Header: "Niveau 1 (32%)",
+      level2Header: "Niveau 2 (5%)",
+      level3Header: "Niveau 3 (1%)",
+      aboutPageTitle: "À propos & Fonctionnement",
+      platformPresentation: "Comment fonctionne Liberty Funds ?",
+      aboutText1: "Liberty Funds est une plateforme d'investissement automatisée conçue pour générer des rendements quotidiens sécurisés."
     },
     en: {
       startAdventure: "Start Adventure",
       tabRegister: "Register",
       tabLogin: "Login",
       joinTitle: "Join Liberty Funds",
-      joinSub: "Fill in the information below to open your secure wallet.",
+      joinSub: "Fill in the information below to claim your bonus.",
       fullName: "Full Name",
       phoneNum: "Phone Number",
       password: "Password",
+      refCodeLabel: "Referral Code",
       validateReg: "Validate Registration",
-      loginTitle: "Secure Account Access",
-      loginSub: "Please enter your credentials to access your dashboard.",
+      loginTitle: "Secure Login",
+      loginSub: "Enter credentials.",
       forgotPass: "Forgot password?",
       loginBtn: "Login",
       displayPref: "Display Preferences",
@@ -670,176 +582,136 @@ input:checked + .slider:before {transform: translateX(24px);}
       depositVip: "VIP Deposit",
       investBtn: "Invest",
       withdrawBtn: "Withdraw",
-      navSpace: "NAVIGATION SPACE",
-      wheelGame: "Wheel Game",
+      navSpace: "NAVIGATION",
       depositNav: "Deposit",
       aboutNav: "About",
       referralNav: "My Team",
       settingsNav: "Settings",
-      txHistory: "Transaction & Investment Tracking",
+      txHistory: "Transactions & Investments",
       tabDeposits: "Deposits",
       tabWithdraws: "Withdrawals",
       tabInvests: "Investments",
-      noHistory: "No history recorded yet.",
-      selectVipTitle: "Select your VIP Tier",
-      selectVipDesc: "Each investment level allows you to activate guaranteed 24-hour return plans and boost your referral commission eligibility.",
-      vip1Desc: "Daily return: $1.80 / 24h<br>Fast activation approved by admin",
-      vip2Desc: "Daily return: $3.80 / 24h<br>Fast activation approved by admin",
-      vip3Desc: "Daily return: $8.00 / 24h<br>Fast activation approved by admin",
-      vip4Desc: "Daily return: $21.00 / 24h<br>Fast activation approved by admin",
-      vip5Desc: "Daily return: $45.00 / 24h<br>Fast activation approved by admin",
-      vip6Desc: "Daily return: $95.00 / 24h<br>Fast activation approved by admin",
-      vip7Desc: "Daily return: $250.00 / 24h<br>Fast activation approved by admin",
-      vip8Desc: "Daily return: $550.00 / 24h<br>Fast activation approved by admin",
+      noHistory: "No history recorded.",
+      selectVipTitle: "Select VIP Tier",
+      selectVipDesc: "Activate guaranteed 24h return plans.",
       deposit5: "Deposit $5", deposit10: "Deposit $10", deposit20: "Deposit $20", deposit50: "Deposit $50",
       deposit100: "Deposit $100", deposit200: "Deposit $200", deposit500: "Deposit $500", deposit1000: "Deposit $1,000",
-      appLang: "Application Language",
-      logoutBtn: "Close current session",
+      appLang: "Language",
+      logoutBtn: "Log out",
       paymentValidation: "Payment Validation",
       depositDetails: "Deposit Details",
-      paymentInstructions: "Please transfer the exact amount to the official company number below, then submit your proof with the transaction code.",
-      companyNumberLabel: "Official Company Number:",
-      copyNumBtn: "Copy Deposit Number",
-      senderPhone: "Your Sender Phone Number",
-      txCodeLabel: "Transaction Code / Transfer Reference",
+      paymentInstructions: "Transfer exact amount to the official number and submit unique transaction ID.",
+      companyNumberLabel: "Official Number:",
+      copyNumBtn: "Copy Number",
+      senderPhone: "Sender Phone Number",
+      txCodeLabel: "Unique Transaction ID",
       submitAdminBtn: "Submit for Admin Approval",
-      withdrawPageTitle: "Withdraw Funds (Airtel Money)",
-      withdrawRulesBox: "Minimum amount: $3 | Network fee: 5% | Exclusive withdrawal from Profit & Commissions Wallet | Processing hours: 08:00 AM - 03:00 PM",
-      withdrawAmountLabel: "Desired Withdrawal Amount (USD)",
-      receiverPhoneLabel: "Airtel Money Receiving Number",
-      paymentOperatorLabel: "Payment Operator",
-      submitWithdrawBtn: "Validate Withdrawal Request",
+      investPageTitle: "VIP Investment (24h)",
+      reminderLabel: "Reminder:",
+      investReminderText: "Once admin approves the deposit, product activates and referral commissions are computed.",
+      withdrawPageTitle: "Withdraw Funds",
+      withdrawRulesBox: "Minimum: $3 | Fee: 5% | Profit wallet withdrawal only",
+      withdrawAmountLabel: "Amount (USD)",
+      receiverPhoneLabel: "Receiver Phone Number",
+      paymentOperatorLabel: "Operator",
+      submitWithdrawBtn: "Validate Withdrawal",
       referralPageTitle: "My Team & Referral",
-      exclusiveRefTitle: "Your Exclusive Referral Link",
-      exclusiveRefDesc: "Share this link with your referees to build your 3-level network and earn commissions approved by the admin.",
-      copyRefBtn: "Copy Referral Link",
-      uplineInfoTitle: "Your Upline Information",
+      exclusiveRefTitle: "Exclusive Referral Link",
+      exclusiveRefDesc: "No commission at registration. Commissions trigger only upon admin deposit approval.",
+      copyRefBtn: "Copy Link",
+      uplineInfoTitle: "Upline Information",
       networkDetailsTitle: "Team Details (3 Levels)",
-      networkDetailsDesc: "View below each referee's number, investment status, and commission amount received after admin approval.",
-      level1Header: "Level 1 (Commission: 32%)",
-      level2Header: "Level 2 (Commission: 5%)",
-      level3Header: "Level 3 (Commission: 1%)",
-      noRefLevel: "No referrals at this level",
-      aboutPageTitle: "About Liberty Funds",
-      platformPresentation: "Platform Overview",
-      aboutText1: "Liberty Funds is an innovative digital asset investment and management solution designed to provide our community with regular and secure 24/7 returns.",
-      keyFeatures: "Key Features:",
-      feature1: "• <strong>VIP Deposits & Tiers:</strong> Choose your tier, transfer funds, and submit proof for quick admin approval.",
-      feature2: "• <strong>24h Investments:</strong> Upon deposit approval, your product automatically activates in your history.",
-      feature3: "• <strong>Detailed Team & Referral:</strong> Track referee numbers, approved investments, and commissions across 3 levels (32%, 5%, and 1%).",
-      feature4: "• <strong>Airtel Money Withdrawals:</strong> Safely transfer your profits to your Airtel Money account.",
-      wheelPageTitle: "True/False Wheel Game",
-      wheelFortuneTitle: "Wheel of Fortune",
-      wheelFortuneDesc: "Try to double your stake (Minimum $1) by predicting the correct outcome on our interactive wheel.",
-      betAmountLabel: "Stake Amount ($)",
-      forecastChoiceLabel: "Your Prediction Choice:",
-      trueBtn: "TRUE",
-      falseBtn: "FALSE",
-      spinsLeftText: "Spins remaining today:",
-      spinWheelBtn: "Spin the Wheel (Secure Stake)",
-      readyToPlay: "Ready to play",
-      wheelHistoryTitle: "Wheel Game History",
-      noWheelHistory: "No game history recorded."
+      level1Header: "Level 1 (32%)",
+      level2Header: "Level 2 (5%)",
+      level3Header: "Level 3 (1%)",
+      aboutPageTitle: "About & Operations",
+      platformPresentation: "How does Liberty Funds work?",
+      aboutText1: "Liberty Funds is an automated investment platform designed to generate secure daily returns."
     },
     sw: {
       startAdventure: "Anza Safari",
       tabRegister: "Fungua Akaunti",
       tabLogin: "Ingia",
       joinTitle: "Jiunge na Liberty Funds",
-      joinSub: "Jaza maelezo hapa chini kufungua mkoba wako salama.",
+      joinSub: "Jaza taarifa hapa chini kupokea bonus yako.",
       fullName: "Jina Kamili",
       phoneNum: "Namba ya Simu",
       password: "Nenosiri",
+      refCodeLabel: "Namba ya Rufaa",
       validateReg: "Thibitisha Usajili",
-      loginTitle: "Upatikanaji Salama wa Akaunti",
-      loginSub: "Tafadhali weka maelezo yako ili kufikia dashibodi yako.",
+      loginTitle: "Ingia Salama",
+      loginSub: "Weka taarifa zako.",
       forgotPass: "Umesahau nenosiri?",
       loginBtn: "Ingia",
-      displayPref: "Mapendeleo ya Onyesho",
+      displayPref: "Mapendeleo",
       languageLabel: "Lugha",
       darkMode: "Hali ya Giza",
-      mainWallet: "Mkoba Mkuu (Inapatikana)",
+      mainWallet: "Mkoba Mkuu",
       profitWallet: "Mkoba wa Faida na Kamisheni",
       depositVip: "Amana ya VIP",
       investBtn: "Wekeza",
       withdrawBtn: "Toa",
-      navSpace: "Eneo la Urambazaji",
-      wheelGame: "Mchezo wa Gurudumu",
+      navSpace: "URAMBAZAJI",
       depositNav: "Amana",
       aboutNav: "Kuhusu",
       referralNav: "Timu Yangu",
       settingsNav: "Mipangilio",
-      txHistory: "Ufuatiliaji wa Miamala & Uwekezaji",
+      txHistory: "Miamala na Uwekezaji",
       tabDeposits: "Amana",
-      tabWithdraws: "Toa Fedha",
+      tabWithdraws: "Toa",
       tabInvests: "Uwekezaji",
-      noHistory: "Hakuna historia iliyorekodiwa bado.",
-      selectVipTitle: "Chagua Kiwango chako cha VIP",
-      selectVipDesc: "Kila kiwango cha uwekezaji kinakuwezesha kuamsha mipango ya mapato ya saa 24 na kuongeza ustahiki wako wa kamisheni ya rufaa.",
-      vip1Desc: "Mapato ya kila siku: $1.80 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
-      vip2Desc: "Mapato ya kila siku: $3.80 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
-      vip3Desc: "Mapato ya kila siku: $8.00 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
-      vip4Desc: "Mapato ya kila siku: $21.00 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
-      vip5Desc: "Mapato ya kila siku: $45.00 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
-      vip6Desc: "Mapato ya kila siku: $95.00 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
-      vip7Desc: "Mapato ya kila siku: $250.00 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
-      vip8Desc: "Mapato ya kila siku: $550.00 / 24h<br>Uwezeshaji wa haraka uliothibitishwa na admin",
-      withdrawPageTitle: "Toa Fedha (Airtel Money)",
-      withdrawRulesBox: "Kiasi cha chini: $3 | Ada ya mtandao: 5% | Utoaji wa kipekee kutoka kwenye Mkoba wa Faida na Kamisheni | Saa za uchakataji: 08:00 AM - 03:00 PM",
-      withdrawAmountLabel: "Kiasi cha kutoa unachotaka (USD)",
-      receiverPhoneLabel: "Namba ya simu ya kupokelea Airtel Money",
-      paymentOperatorLabel: "Mtendaji wa malipo",
-      submitWithdrawBtn: "Thibitisha ombi la kutoa fedha",
+      noHistory: "Hakuna historia.",
+      selectVipTitle: "Chagua Kiwango cha VIP",
+      selectVipDesc: "Amsha mipango ya mapato ya saa 24.",
+      deposit5: "Weka $5", deposit10: "Weka $10", deposit20: "Weka $20", deposit50: "Weka $50",
+      deposit100: "Weka $100", deposit200: "Weka $200", deposit500: "Weka $500", deposit1000: "Weka $1,000",
+      appLang: "Lugha",
+      logoutBtn: "Ondoka",
+      paymentValidation: "Thibitisha Malipo",
+      depositDetails: "Maelezo ya Amana",
+      paymentInstructions: "Hamisha kiasi kamili kwenye namba rasmi na uwasilishe kitambulisho cha kipekee cha muamala.",
+      companyNumberLabel: "Namba rasmi:",
+      copyNumBtn: "Nakili namba",
+      senderPhone: "Namba yako ya simu",
+      txCodeLabel: "Kitambulisho cha Kipekee cha Muamala (ID)",
+      submitAdminBtn: "Wasilisha kwa idhini ya admin",
+      investPageTitle: "Uwekezaji wa VIP (Saa 24)",
+      reminderLabel: "Kikumbusho:",
+      investReminderText: "Mara admin anapoidhinisha amana, bidhaa inafanya kazi na kamisheni zinakokotoa.",
+      withdrawPageTitle: "Toa Pesa",
+      withdrawRulesBox: "Kima cha chini: $3 | Ada: 5%",
+      withdrawAmountLabel: "Kiasi (USD)",
+      receiverPhoneLabel: "Namba ya kupokelea",
+      paymentOperatorLabel: "Mtendaji",
+      submitWithdrawBtn: "Thibitisha utoaji",
       referralPageTitle: "Timu Yangu & Rufaa",
-      exclusiveRefTitle: "Kiungo chako cha kipekee cha rufaa",
-      exclusiveRefDesc: "Shiriki kiungo hiki na walio chini yako ili kujenga mtandao wako wa viwango 3 na kupokea kamisheni zilizoidhinishwa na admin.",
-      copyRefBtn: "Nakili kiungo cha rufaa",
-      uplineInfoTitle: "Taarifa za Msimamizi wako (Upline)",
+      exclusiveRefTitle: "Kiungo chako cha rufaa",
+      exclusiveRefDesc: "Hakuna kamisheni kwenye usajili. Kamisheni hutolewa tu baada ya idhini ya amana na admin.",
+      copyRefBtn: "Nakili kiungo",
+      uplineInfoTitle: "Taarifa za Parrain",
       networkDetailsTitle: "Maelezo ya Timu (Viwango 3)",
-      networkDetailsDesc: "Tazama hapa chini namba ya kila mwanachama, hali yake ya uwekezaji, na kiasi cha kamisheni kilichopokelewa baada ya idhini ya admin.",
-      level1Header: "Kiwango cha 1 (Kamisheni: 32%)",
-      level2Header: "Kiwango cha 2 (Kamisheni: 5%)",
-      level3Header: "Kiwango cha 3 (Kamisheni: 1%)",
-      noRefLevel: "Hakuna rufaa katika kiwango hiki",
-      aboutPageTitle: "Kuhusu Liberty Funds",
-      platformPresentation: "Muhtasari wa Jukwaa",
-      aboutText1: "Liberty Funds ni suluhisho bunifu la uwekezaji na usimamizi wa mali za kidijitali lililoundwa ili kuipa jamii yetu mapato ya mara kwa mara na salama 24/7.",
-      keyFeatures: "Vipengele muhimu:",
-      feature1: "• <strong>Amana na Viwango vya VIP:</strong> Chagua kiwango chako, fanya uhamisho na uwasilishe ushahidi kwa idhini ya haraka ya admin.",
-      feature2: "• <strong>Uwekezaji wa Saa 24:</strong> Mara amana inapoidhinishwa, bidhaa yako inajianzisha yenyewe kwenye historia.",
-      feature3: "• <strong>Timu na Rufaa ya Kina:</strong> Fuatilia namba za walio chini yako, uwekezaji uliopitishwa, na kamisheni katika viwango 3 (32%, 5%, na 1%).",
-      feature4: "• <strong>Utoaji wa Airtel Money:</strong> Hamisha faida yako kwenda kwenye akaunti yako ya Airtel Money kwa usalama.",
-      wheelPageTitle: "Mchezo wa Gurudumu la Kweli/Uongo",
-      wheelFortuneTitle: "Gurudumu la Bahati",
-      wheelFortuneDesc: "Jaribu kuzidisha dau lako (Kima cha chini $1) kwa kutabiri matokeo sahihi kwenye gurudumu letu shirikishi.",
-      betAmountLabel: "Kiasi cha dau ($)",
-      forecastChoiceLabel: "Uchaguzi wako wa utabiri:",
-      trueBtn: "KWELI",
-      falseBtn: "UONGO",
-      spinsLeftText: "Zamu zilizobaki leo:",
-      spinWheelBtn: "Zungusha gurudumu (Dau salama)",
-      readyToPlay: "Tayari kucheza",
-      wheelHistoryTitle: "Historia ya Mchezo wa Gurudumu",
-      noWheelHistory: "Hakuna historia ya mchezo iliyorekodiwa."
+      level1Header: "Kiwango 1 (32%)",
+      level2Header: "Kiwango 2 (5%)",
+      level3Header: "Kiwango 3 (1%)",
+      aboutPageTitle: "Kuhusu & Utendaji",
+      platformPresentation: "Liberty Funds inafanyaje kazi?",
+      aboutText1: "Liberty Funds ni jukwaa la uwekezaji la kiotomatiki lililoundwa kutoa mapato ya kila siku salama."
     }
   };
 
   function phoneToEmail(phone) {
-    const cleanPhone = phone.replace(/[^0-9]/g, '');
-    return `phone_${cleanPhone}@libertyfunds.app`;
+    return `phone_${phone.replace(/[^0-9]/g, '')}@libertyfunds.app`;
   }
 
   window.changeLanguage = function(lang) {
     currentLanguage = lang;
     localStorage.setItem('liberty_lang', lang);
-    
     const authSelect = document.getElementById('authLangSelect');
     const pageSelect = document.getElementById('pageLangSelect');
     if(authSelect) authSelect.value = lang;
     if(pageSelect) pageSelect.value = lang;
 
-    const elements = document.querySelectorAll('[data-i18n]');
-    elements.forEach(el => {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
       if (translations[lang] && translations[lang][key]) {
         el.innerHTML = translations[lang][key];
@@ -850,10 +722,8 @@ input:checked + .slider:before {transform: translateX(24px);}
   window.toggleDarkMode = function(enabled) {
     isDarkMode = enabled;
     localStorage.setItem('liberty_dark', enabled);
-    const authToggle = document.getElementById('authDarkModeToggle');
-    const pageToggle = document.getElementById('pageDarkModeToggle');
-    if(authToggle) authToggle.checked = enabled;
-    if(pageToggle) pageToggle.checked = enabled;
+    if(document.getElementById('authDarkModeToggle')) document.getElementById('authDarkModeToggle').checked = enabled;
+    if(document.getElementById('pageDarkModeToggle')) document.getElementById('pageDarkModeToggle').checked = enabled;
     document.body.classList.toggle('dark-mode', enabled);
   };
 
@@ -872,36 +742,28 @@ input:checked + .slider:before {transform: translateX(24px);}
   }
 
   window.handleForgotPassword = function() {
-    alert(currentLanguage === 'en' ? "To securely reset your password, please contact official customer support via WhatsApp or Telegram." : currentLanguage === 'sw' ? "Ili kuweka upya nenosiri lako kwa usalama, tafadhali wasiliana na msaada rasmi kupitia WhatsApp au Telegram." : "Pour réinitialiser votre mot de passe en toute sécurité, veuillez contacter le support client officiel via WhatsApp ou Telegram.");
+    alert("Veuillez contacter le support officiel via WhatsApp ou Telegram pour réinitialiser votre mot de passe.");
   }
 
   window.addEventListener('DOMContentLoaded', () => {
     window.changeLanguage(currentLanguage);
     window.toggleDarkMode(isDarkMode);
 
-    // Auto-Parrainage Intégré : Récupération automatique depuis ?ref= ou application du code maître par défaut
     const urlParams = new URLSearchParams(window.location.search);
     let refParam = urlParams.get('ref');
     if(!refParam || refParam.trim() === '') {
       refParam = DEFAULT_AUTO_REF;
     }
     document.getElementById('regRefCode').value = refParam;
-
     switchAuthMode('register');
   });
 
   onSnapshot(doc(db, "settings", "general"), (docSnap) => {
-      if (docSnap.exists()) {
-          const data = docSnap.data();
-          const waLink = document.getElementById('whatsapp-link');
-          if (waLink && data.whatsapp) {
-              waLink.href = data.whatsapp;
-          }
-          const tgLink = document.getElementById('telegram-link');
-          if (tgLink && data.telegram) {
-              tgLink.href = data.telegram;
-          }
-      }
+    if (docSnap.exists()) {
+      const data = docSnap.data();
+      if (data.whatsapp && document.getElementById('whatsapp-link')) document.getElementById('whatsapp-link').href = data.whatsapp;
+      if (data.telegram && document.getElementById('telegram-link')) document.getElementById('telegram-link').href = data.telegram;
+    }
   });
 
   onAuthStateChanged(auth, async (user) => {
@@ -916,14 +778,12 @@ input:checked + .slider:before {transform: translateX(24px);}
 
       await loadUserData();
       await loadHistoryFromFirestore();
-      loadWheelHistory();
       await loadReferralData();
       
       if (historyInterval) clearInterval(historyInterval);
       historyInterval = setInterval(() => {
         if(activeHistoryTab === 'invest') renderHistoryUI();
       }, 1000);
-
     } else {
       currentUser = null;
       if (historyInterval) clearInterval(historyInterval);
@@ -940,7 +800,7 @@ input:checked + .slider:before {transform: translateX(24px);}
     let refCode = document.getElementById('regRefCode').value.trim();
 
     if(!name || !phone || password.length < 6) {
-      alert("Veuillez remplir tous les champs avec des informations valides (mot de passe d'au moins 6 caractères).");
+      alert("Veuillez remplir tous les champs (mot de passe d'au moins 6 caractères).");
       return;
     }
 
@@ -953,6 +813,10 @@ input:checked + .slider:before {transform: translateX(24px);}
       const userCredential = await createUserWithEmailAndPassword(auth, emailCredential, password);
       const uid = userCredential.user.uid;
 
+      if(refCode === uid) {
+        refCode = DEFAULT_AUTO_REF;
+      }
+
       await setDoc(doc(db, "users", uid), {
         name: name,
         phone: phone,
@@ -960,20 +824,7 @@ input:checked + .slider:before {transform: translateX(24px);}
         referredBy: refCode,
         mainBalance: 0.50,
         profitBalance: 0,
-        referralCommissionEarned: 0,
-        bonusClaimed: true,
-        wheelPlays: 0,
-        wheelTotalPlays: 0,
-        lastWheelDate: ""
-      });
-
-      await addDoc(collection(db, "deposits"), {
-        userId: uid,
-        vip: "Bonus de Bienvenue",
-        amount: 0.50,
-        date: new Date().toLocaleString('fr-FR'),
-        status: 'Approuvé',
-        investmentCreated: true
+        referralCommissionEarned: 0
       });
 
       document.getElementById('welcomeModal').style.display = 'grid';
@@ -990,14 +841,13 @@ input:checked + .slider:before {transform: translateX(24px);}
     const phone = document.getElementById('loginPhone').value.trim();
     const password = document.getElementById('loginPassword').value.trim();
     if(!phone || !password) {
-      alert("Veuillez renseigner votre numéro de téléphone et votre mot de passe.");
+      alert("Veuillez renseigner votre numéro et votre mot de passe.");
       return;
     }
     try {
-      const emailCredential = phoneToEmail(phone);
-      await signInWithEmailAndPassword(auth, emailCredential, password);
+      await signInWithEmailAndPassword(auth, phoneToEmail(phone), password);
     } catch(e) {
-      alert("Échec de la connexion : Vérifiez votre numéro de téléphone ou votre mot de passe.");
+      alert("Échec de la connexion : Vérifiez vos identifiants.");
     }
   }
 
@@ -1005,9 +855,7 @@ input:checked + .slider:before {transform: translateX(24px);}
     try { 
       if (historyInterval) clearInterval(historyInterval); 
       await signOut(auth); 
-    } catch(e) { 
-      console.error(e); 
-    }
+    } catch(e) { console.error(e); }
   }
 
   window.openPage = function(pageId) {
@@ -1015,7 +863,6 @@ input:checked + .slider:before {transform: translateX(24px);}
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.getElementById(pageId).classList.add('active');
     if(pageId === 'referralPage') loadReferralData();
-    if(pageId === 'gamePage') loadWheelHistory();
     window.scrollTo(0,0);
   }
 
@@ -1033,7 +880,6 @@ input:checked + .slider:before {transform: translateX(24px);}
       userData = userSnap.data();
       document.getElementById('mainBalance').textContent = Number(userData.mainBalance || 0).toFixed(2);
       document.getElementById('profitBalance').textContent = Number(userData.profitBalance || 0).toFixed(2);
-      updateWheelUI();
     }
   }
 
@@ -1048,17 +894,17 @@ input:checked + .slider:before {transform: translateX(24px);}
   }
 
   window.copyCompanyNumber = function() {
-    navigator.clipboard?.writeText('0962385107').then(() => alert('Numéro de dépôt copié : 0962385107'));
+    navigator.clipboard?.writeText('0962385107').then(() => alert('Numéro copié !'));
   }
 
   window.copyRefLink = function() {
-    navigator.clipboard?.writeText(document.getElementById('refLink').value).then(() => alert('Lien de parrainage copié avec succès !'));
+    navigator.clipboard?.writeText(document.getElementById('refLink').value).then(() => alert('Lien copié avec succès !'));
   }
 
   window.submitPayment = async function() {
     const sender = document.getElementById('senderNumber').value.trim();
     const code = document.getElementById('transactionCode').value.trim();
-    if (!sender || !code) { alert('Veuillez remplir tous les champs du formulaire de paiement.'); return; }
+    if (!sender || !code) { alert('Veuillez remplir tous les champs de paiement.'); return; }
 
     await addDoc(collection(db, "deposits"), {
       userId: currentUser.uid,
@@ -1068,9 +914,10 @@ input:checked + .slider:before {transform: translateX(24px);}
       code: code,
       date: new Date().toLocaleString('fr-FR'),
       status: 'En cours',
-      investmentCreated: false 
+      investmentCreated: false,
+      commissionProcessed: false
     });
-    alert('Votre demande de dépôt a été transmise avec succès. Elle est en attente d\'approbation par l\'administrateur.');
+    alert('Dépôt soumis avec succès. Il est en attente d\'approbation par l\'administrateur.');
     window.closePage();
     loadHistoryFromFirestore();
   }
@@ -1078,167 +925,19 @@ input:checked + .slider:before {transform: translateX(24px);}
   window.submitWithdraw = async function() {
     const amount = Number(document.getElementById('withdrawAmount').value);
     const number = document.getElementById('withdrawNumber').value.trim();
-    if (!amount || amount < 3 || !number) { alert('Vérifiez que le montant est d\'au moins 3 $ et que le numéro de réception Airtel Money est valide.'); return; }
+    if (!amount || amount < 3 || !number) { alert('Montant minimum : 3 $ avec un numéro valide.'); return; }
     
-    // Retrait autorisé uniquement depuis le Portefeuille de Profits & Commissions
-    if ((userData.profitBalance || 0) < amount) { alert('Votre portefeuille de profits & commissions est insuffisant pour effectuer ce retrait.'); return; }
+    if ((userData.profitBalance || 0) < amount) { alert('Solde de profits insuffisant.'); return; }
 
-    const newProfitBalance = Number(userData.profitBalance) - amount;
-    await updateDoc(doc(db, "users", currentUser.uid), { profitBalance: newProfitBalance });
-
+    await updateDoc(doc(db, "users", currentUser.uid), { profitBalance: Number(userData.profitBalance) - amount });
     await addDoc(collection(db, "withdrawals"), {
-      userId: currentUser.uid,
-      amount: amount,
-      number: number,
-      operator: 'Airtel Money',
-      date: new Date().toLocaleString('fr-FR'),
-      status: 'En cours'
+      userId: currentUser.uid, amount: amount, number: number, operator: 'Airtel Money',
+      date: new Date().toLocaleString('fr-FR'), status: 'En cours'
     });
-    alert('Votre demande de retrait Airtel Money a été validée et enregistrée.');
+    alert('Demande de retrait enregistrée.');
     loadUserData();
     window.closePage();
     loadHistoryFromFirestore();
-  }
-
-  window.selectWheelChoice = function(choice) {
-    if (isWheelSpinning) return; 
-    currentWheelChoice = choice;
-    document.getElementById('choiceVrai').classList.toggle('selected', choice === 'Vrai');
-    document.getElementById('choiceFaux').classList.toggle('selected', choice === 'Faux');
-  }
-
-  function updateWheelUI() {
-    const today = new Date().toDateString();
-    if(userData.lastWheelDate !== today) {
-      userData.wheelPlays = 0;
-      userData.lastWheelDate = today;
-      updateDoc(doc(db, "users", currentUser.uid), { wheelPlays: 0, lastWheelDate: today });
-    }
-    const left = 5 - (userData.wheelPlays || 0);
-    document.getElementById('spinsLeft').textContent = Math.max(0, left);
-    if(left <= 0) {
-      document.getElementById('spinBtn').disabled = true;
-      document.getElementById('spinBtn').style.opacity = '0.5';
-    } else {
-      document.getElementById('spinBtn').disabled = false;
-      document.getElementById('spinBtn').style.opacity = '1';
-    }
-  }
-
-  window.spinWheel = async function() {
-    const hasApprovedDepositOrInvestment = depositsList.some(d => d.status === 'Approuvé' || d.status === 'Approuvée') || investmentsList.length > 0;
-    if(!hasApprovedDepositOrInvestment) {
-      alert(currentLanguage === 'en' ? "You must have an approved deposit or active investment to play the wheel." : currentLanguage === 'sw' ? "Lazima uwe na amana au uwekezaji ulioidhinishwa ili kucheza gurudumu." : "Vous devez avoir un dépôt ou un investissement approuvé pour pouvoir jouer au jeu de la roue.");
-      return;
-    }
-
-    const betAmount = Number(document.getElementById('wheelBetAmount').value);
-    if(!betAmount || betAmount < 1) {
-      alert("Le montant minimum de mise pour la roue est de 1 $.");
-      return;
-    }
-
-    if((userData.profitBalance || 0) < betAmount) {
-      alert("Votre portefeuille de profits est insuffisant pour placer cette mise.");
-      return;
-    }
-
-    const today = new Date().toDateString();
-    if(userData.lastWheelDate !== today) { userData.wheelPlays = 0; userData.lastWheelDate = today; }
-
-    const currentPlays = userData.wheelPlays || 0;
-    if(currentPlays >= 5) { alert('Limite de 5 tours quotidiens atteinte.'); return; }
-
-    isWheelSpinning = true;
-    const spinBtn = document.getElementById('spinBtn');
-    spinBtn.disabled = true;
-
-    const totalPlays = (userData.wheelTotalPlays || 0) + 1;
-    const isWin = (totalPlays % 15 === 0);
-    const wheelResult = isWin ? currentWheelChoice : (currentWheelChoice === 'Vrai' ? 'Faux' : 'Vrai');
-    
-    wheelRotation += 2160 + Math.floor(Math.random() * 720);
-    const wheel = document.getElementById('wheel');
-    wheel.style.transform = `rotate(${wheelRotation}deg)`;
-    document.getElementById('gameResult').textContent = 'Tour de la roue en cours...';
-
-    setTimeout(async () => {
-      const newPlays = currentPlays + 1;
-      let newProfitBalance = Number(userData.profitBalance) - betAmount;
-      let winAmount = 0;
-
-      if(isWin) {
-        winAmount = betAmount * 2;
-        newProfitBalance += winAmount;
-      }
-
-      userData.wheelPlays = newPlays;
-      userData.wheelTotalPlays = totalPlays;
-      userData.profitBalance = newProfitBalance;
-
-      await updateDoc(doc(db, "users", currentUser.uid), {
-        wheelPlays: newPlays,
-        wheelTotalPlays: totalPlays,
-        lastWheelDate: today,
-        profitBalance: newProfitBalance
-      });
-
-      await addDoc(collection(db, "wheelHistory"), {
-        userId: currentUser.uid,
-        bet: betAmount,
-        result: wheelResult,
-        status: isWin ? 'Gagné' : 'Perdu',
-        gain: isWin ? winAmount : 0,
-        date: new Date().toLocaleString('fr-FR')
-      });
-
-      loadUserData();
-      loadWheelHistory();
-      
-      isWheelSpinning = false;
-      spinBtn.disabled = false;
-      document.getElementById('gameResult').textContent = isWin ? `🎉 Gagné ! Votre portefeuille de profits a été crédité de ${winAmount} $` : `❌ Perdu ! Votre mise de ${betAmount} $ a été débitée de votre portefeuille de profits.`;
-      updateWheelUI();
-    }, 8000);
-  }
-
-  async function loadWheelHistory() {
-    if(!currentUser) return;
-    try {
-      const snap = await getDocs(collection(db, "wheelHistory"));
-      wheelHistoryList = [];
-      snap.forEach(d => {
-        const data = d.data();
-        if(data.userId === currentUser.uid) {
-          wheelHistoryList.push({ id: d.id, ...data });
-        }
-      });
-      renderWheelHistoryUI();
-    } catch(e) { console.error(e); }
-  }
-
-  function renderWheelHistoryUI() {
-    const box = document.getElementById('wheelHistoryList');
-    if(!wheelHistoryList.length) {
-      box.className = 'empty';
-      box.textContent = 'Aucun historique de jeu enregistré.';
-      return;
-    }
-    box.className = '';
-    box.innerHTML = wheelHistoryList.map(item => {
-      const isWon = item.status === 'Gagné';
-      return `
-        <div class="history-row">
-          <div>
-            <strong>Mise : ${item.bet} $</strong> (${item.status})<br>
-            <small style="color:var(--text-muted);">${item.date || ''}</small>
-          </div>
-          <span class="status ${isWon ? '' : 'pending'}" style="${isWon ? '' : 'background:rgba(220,53,69,0.15);color:#dc3545;'}">
-            ${isWon ? '+' + item.gain + ' $' : '-' + item.bet + ' $'}
-          </span>
-        </div>
-      `;
-    }).join('');
   }
 
   window.showHistoryTab = function(type) {
@@ -1259,132 +958,50 @@ input:checked + .slider:before {transform: translateX(24px);}
       const uplineBox = document.getElementById('myUplineBox');
       if (uplineId && uplineId !== DEFAULT_AUTO_REF) {
         const uplineSnap = await getDoc(doc(db, "users", uplineId));
-        if (uplineSnap.exists()) {
-          const uplineData = uplineSnap.data();
-          uplineBox.innerHTML = `Numéro de téléphone de votre parrain : <strong>${uplineData.phone || 'Non spécifié'}</strong>`;
-        } else {
-          uplineBox.innerHTML = `Parrain enregistré dans le système (ID : ${uplineId.substring(0, 6)}...)`;
-        }
+        uplineBox.innerHTML = uplineSnap.exists() ? `Parrain : <strong>${uplineSnap.data().phone || 'Masqué'}</strong>` : `Parrain ID : ${uplineId.substring(0,6)}...`;
       } else {
-        uplineBox.innerHTML = `Parrainage automatique système actif (ID : ${DEFAULT_AUTO_REF}).`;
+        uplineBox.innerHTML = `Parrainage système par défaut (${DEFAULT_AUTO_REF}).`;
       }
 
       const usersSnap = await getDocs(collection(db, "users"));
-      const depositsSnap = await getDocs(collection(db, "deposits"));
-      
-      let approvedDeposits = {};
-      depositsSnap.forEach(d => {
-        const data = d.data();
-        if(data.status === 'Approuvé' || data.status === 'Approuvée') {
-          if(!approvedDeposits[data.userId]) approvedDeposits[data.userId] = [];
-          approvedDeposits[data.userId].push(data);
-        }
-      });
-
-      let level1Users = [];
-      let level2Users = [];
-      let level3Users = [];
-      let totalCalculatedCommission = 0;
+      let level1Users = [], level2Users = [], level3Users = [];
 
       usersSnap.forEach(d => {
         const data = d.data();
         if(data.referredBy === currentUser.uid) {
-          const hasInvested = approvedDeposits[d.id] && approvedDeposits[d.id].length > 0;
-          let totalInvested = 0;
-          if(hasInvested) {
-            approvedDeposits[d.id].forEach(dep => { totalInvested += (dep.amount || 0); });
-          }
-          const commission = hasInvested ? (totalInvested * 0.32) : 0;
-          totalCalculatedCommission += commission;
-          level1Users.push({ phone: data.phone || 'Inconnu', hasInvested, commission, totalInvested });
+          level1Users.push({ id: d.id, phone: data.phone || 'Inconnu' });
         }
       });
 
-      let lvl1Ids = [];
+      let level1Ids = level1Users.map(u => u.id);
       usersSnap.forEach(d => {
         const data = d.data();
-        if(data.referredBy === currentUser.uid) lvl1Ids.push(d.id);
-      });
-
-      let lvl2Ids = [];
-      usersSnap.forEach(d => {
-        const data = d.data();
-        if(data.referredBy && lvl1Ids.includes(data.referredBy)) {
-          lvl2Ids.push(d.id);
-          const hasInvested = approvedDeposits[d.id] && approvedDeposits[d.id].length > 0;
-          let totalInvested = 0;
-          if(hasInvested) {
-            approvedDeposits[d.id].forEach(dep => { totalInvested += (dep.amount || 0); });
-          }
-          const commission = hasInvested ? (totalInvested * 0.05) : 0;
-          totalCalculatedCommission += commission;
-          level2Users.push({ phone: data.phone || 'Inconnu', hasInvested, commission, totalInvested });
+        if(data.referredBy && level1Ids.includes(data.referredBy)) {
+          level2Users.push({ id: d.id, phone: data.phone || 'Inconnu' });
         }
       });
 
+      let level2Ids = level2Users.map(u => u.id);
       usersSnap.forEach(d => {
         const data = d.data();
-        if(data.referredBy && lvl2Ids.includes(data.referredBy)) {
-          const hasInvested = approvedDeposits[d.id] && approvedDeposits[d.id].length > 0;
-          let totalInvested = 0;
-          if(hasInvested) {
-            approvedDeposits[d.id].forEach(dep => { totalInvested += (dep.amount || 0); });
-          }
-          const commission = hasInvested ? (totalInvested * 0.01) : 0;
-          totalCalculatedCommission += commission;
-          level3Users.push({ phone: data.phone || 'Inconnu', hasInvested, commission, totalInvested });
+        if(data.referredBy && level2Ids.includes(data.referredBy)) {
+          level3Users.push({ id: d.id, phone: data.phone || 'Inconnu' });
         }
       });
-
-      // Calcul sécurisé et idempotide des commissions (évite les doublons lors des rechargements)
-      const previousCommission = myData.referralCommissionEarned || 0;
-      if (totalCalculatedCommission > previousCommission) {
-        const diff = totalCalculatedCommission - previousCommission;
-        await updateDoc(doc(db, "users", currentUser.uid), {
-          referralCommissionEarned: totalCalculatedCommission,
-          profitBalance: increment(diff)
-        });
-        loadUserData();
-      }
 
       document.getElementById('countLevel1').textContent = level1Users.length + ' filleul(s)';
-      const l1Box = document.getElementById('listLevel1');
-      if(level1Users.length === 0) {
-        l1Box.innerHTML = '<div class="empty" style="padding:10px 0;">Aucun filleul au niveau 1</div>';
-      } else {
-        l1Box.innerHTML = level1Users.map(u => `
-          <div class="ref-item">
-            <div><strong>Filleul : ${u.phone}</strong><br><small style="color:var(--text-muted);">${u.hasInvested ? 'Investissement approuvé: ' + u.totalInvested + '$' : 'Non investi ou en attente d\'approbation'}</small></div>
-            <span style="font-weight:bold;color:${u.hasInvested ? '#28a745' : 'var(--text-muted)'};">${u.hasInvested ? 'Commission: +' + u.commission.toFixed(2) + ' $' : '0.00 $'}</span>
-          </div>
-        `).join('');
-      }
-
       document.getElementById('countLevel2').textContent = level2Users.length + ' filleul(s)';
-      const l2Box = document.getElementById('listLevel2');
-      if(level2Users.length === 0) {
-        l2Box.innerHTML = '<div class="empty" style="padding:10px 0;">Aucun filleul au niveau 2</div>';
-      } else {
-        l2Box.innerHTML = level2Users.map(u => `
-          <div class="ref-item">
-            <div><strong>Filleul : ${u.phone}</strong><br><small style="color:var(--text-muted);">${u.hasInvested ? 'Investissement approuvé: ' + u.totalInvested + '$' : 'Non investi ou en attente d\'approbation'}</small></div>
-            <span style="font-weight:bold;color:${u.hasInvested ? '#28a745' : 'var(--text-muted)'};">${u.hasInvested ? 'Commission: +' + u.commission.toFixed(2) + ' $' : '0.00 $'}</span>
-          </div>
-        `).join('');
-      }
-
       document.getElementById('countLevel3').textContent = level3Users.length + ' filleul(s)';
-      const l3Box = document.getElementById('listLevel3');
-      if(level3Users.length === 0) {
-        l3Box.innerHTML = '<div class="empty" style="padding:10px 0;">Aucun filleul au niveau 3</div>';
-      } else {
-        l3Box.innerHTML = level3Users.map(u => `
-          <div class="ref-item">
-            <div><strong>Filleul : ${u.phone}</strong><br><small style="color:var(--text-muted);">${u.hasInvested ? 'Investissement approuvé: ' + u.totalInvested + '$' : 'Non investi ou en attente d\'approbation'}</small></div>
-            <span style="font-weight:bold;color:${u.hasInvested ? '#28a745' : 'var(--text-muted)'};">${u.hasInvested ? 'Commission: +' + u.commission.toFixed(2) + ' $' : '0.00 $'}</span>
-          </div>
-        `).join('');
-      }
+
+      const renderList = (users, boxId) => {
+        const box = document.getElementById(boxId);
+        if(!users.length) { box.innerHTML = '<div class="empty" style="padding:10px 0;">Aucun filleul</div>'; return; }
+        box.innerHTML = users.map(u => `<div class="ref-item"><span>Filleul : ${u.phone}</span><span style="color:#28a745;font-weight:bold;">Inscrit</span></div>`).join('');
+      };
+
+      renderList(level1Users, 'listLevel1');
+      renderList(level2Users, 'listLevel2');
+      renderList(level3Users, 'listLevel3');
 
     } catch(e) { console.error(e); }
   }
@@ -1402,27 +1019,24 @@ input:checked + .slider:before {transform: translateX(24px);}
           depositsList.push({ id: d.id, ...data });
 
           const isApproved = (data.status === 'Approuvé' || data.status === 'Approuvée');
+          
+          if(isApproved && !data.commissionProcessed) {
+            await processCommissionsForDeposit(data.userId, data.amount, d.id);
+            await updateDoc(doc(db, "deposits", d.id), { commissionProcessed: true });
+          }
+
           if(isApproved && !data.investmentCreated) {
             const vipName = data.vip || "VIP 1";
             const amount = data.amount || 5;
             const profit = vipProfits[vipName] || (amount * 0.36);
-
             const startTime = Date.now();
             const endTime = startTime + (24 * 60 * 60 * 1000);
 
             await addDoc(collection(db, "investments"), {
-              userId: currentUser.uid,
-              planName: vipName,
-              amount: amount,
-              profit: profit,
-              startTime: startTime,
-              endTime: endTime,
-              date: new Date().toLocaleString('fr-FR'),
-              status: 'En cours'
+              userId: currentUser.uid, planName: vipName, amount: amount, profit: profit,
+              startTime: startTime, endTime: endTime, date: new Date().toLocaleString('fr-FR'), status: 'En cours'
             });
-
             await updateDoc(doc(db, "deposits", d.id), { investmentCreated: true });
-            data.investmentCreated = true;
           }
         }
       }
@@ -1433,31 +1047,17 @@ input:checked + .slider:before {transform: translateX(24px);}
 
       const invSnap = await getDocs(collection(db, "investments"));
       investmentsList = [];
-      
       for(const docSnap of invSnap.docs) {
         const data = docSnap.data();
         if(data.userId === currentUser.uid) {
           let startTime = data.startTime;
           let endTime = data.endTime;
-          
           if(now >= endTime) {
-            const extraTimeElapsed = now - startTime;
-            const cyclesPassed = Math.floor(extraTimeElapsed / (24 * 60 * 60 * 1000));
-            
+            const cyclesPassed = Math.floor((now - startTime) / (24 * 60 * 60 * 1000));
             if(cyclesPassed > 0) {
-              const totalProfitEarned = data.profit * cyclesPassed;
-              await updateDoc(doc(db, "users", currentUser.uid), { profitBalance: increment(totalProfitEarned) });
-              
+              await updateDoc(doc(db, "users", currentUser.uid), { profitBalance: increment(data.profit * cyclesPassed) });
               const newStartTime = startTime + (cyclesPassed * 24 * 60 * 60 * 1000);
-              const newEndTime = newStartTime + (24 * 60 * 60 * 1000);
-              
-              await updateDoc(doc(db, "investments", docSnap.id), {
-                startTime: newStartTime,
-                endTime: newEndTime
-              });
-              
-              data.startTime = newStartTime;
-              data.endTime = newEndTime;
+              await updateDoc(doc(db, "investments", docSnap.id), { startTime: newStartTime, endTime: newStartTime + (24 * 60 * 60 * 1000) });
               loadUserData();
             }
           }
@@ -1468,31 +1068,87 @@ input:checked + .slider:before {transform: translateX(24px);}
     } catch(e) { console.error(e); }
   }
 
+  async function processCommissionsForDeposit(depositUserId, depositAmount, transactionId) {
+    try {
+      const userSnap = await getDoc(doc(db, "users", depositUserId));
+      if (!userSnap.exists()) return;
+      const userInfo = userSnap.data();
+      const level1SponsorId = userInfo.referredBy;
+
+      if (!level1SponsorId || level1SponsorId === DEFAULT_AUTO_REF) return;
+
+      const l1RefDoc = doc(db, "users", level1SponsorId);
+      const l1Snap = await getDoc(l1RefDoc);
+      if (l1Snap.exists()) {
+        const comm1 = depositAmount * 0.32;
+        await updateDoc(l1RefDoc, {
+          profitBalance: increment(comm1),
+          referralCommissionEarned: increment(comm1)
+        });
+        await addDoc(collection(db, "commissionHistory"), {
+          sponsorId: level1SponsorId, referredUserId: depositUserId, level: 1,
+          amount: comm1, transactionId: transactionId, date: new Date().toLocaleString('fr-FR')
+        });
+
+        const l1Data = l1Snap.data();
+        const level2SponsorId = l1Data.referredBy;
+        if (level2SponsorId && level2SponsorId !== DEFAULT_AUTO_REF) {
+          const l2RefDoc = doc(db, "users", level2SponsorId);
+          const l2Snap = await getDoc(l2RefDoc);
+          if (l2Snap.exists()) {
+            const comm2 = depositAmount * 0.05;
+            await updateDoc(l2RefDoc, {
+              profitBalance: increment(comm2),
+              referralCommissionEarned: increment(comm2)
+            });
+            await addDoc(collection(db, "commissionHistory"), {
+              sponsorId: level2SponsorId, referredUserId: depositUserId, level: 2,
+              amount: comm2, transactionId: transactionId, date: new Date().toLocaleString('fr-FR')
+            });
+
+            const l2Data = l2Snap.data();
+            const level3SponsorId = l2Data.referredBy;
+            if (level3SponsorId && level3SponsorId !== DEFAULT_AUTO_REF) {
+              const l3RefDoc = doc(db, "users", level3SponsorId);
+              const l3Snap = await getDoc(l3RefDoc);
+              if (l3Snap.exists()) {
+                const comm3 = depositAmount * 0.01;
+                await updateDoc(l3RefDoc, {
+                  profitBalance: increment(comm3),
+                  referralCommissionEarned: increment(comm3)
+                });
+                await addDoc(collection(db, "commissionHistory"), {
+                  sponsorId: level3SponsorId, referredUserId: depositUserId, level: 3,
+                  amount: comm3, transactionId: transactionId, date: new Date().toLocaleString('fr-FR')
+                });
+              }
+            }
+          }
+        }
+      }
+    } catch(e) { console.error("Erreur calcul commission:", e); }
+  }
+
   function renderHistoryUI() {
     const box = document.getElementById('historyList');
+    const now = Date.now();
+
     if(activeHistoryTab === 'invest') {
-      const now = Date.now();
       if (!investmentsList.length) { box.className = 'empty'; box.textContent = 'Aucun investissement en cours.'; return; }
       box.className = '';
       box.innerHTML = investmentsList.map(item => {
-        const diff = item.endTime - now;
-        let timerText = "Cycle terminé / Actualisation...";
-        if(diff > 0) {
-          const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-          const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-          const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-          timerText = `⏱️ Restant : ${String(hours).padStart(2, '0')}h ${String(minutes).padStart(2, '0')}m ${String(seconds).padStart(2, '0')}s`;
-        } else {
-          loadHistoryFromFirestore();
+        const timeLeft = item.endTime - now;
+        let timeStr = "Terminé";
+        if (timeLeft > 0) {
+          const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+          timeStr = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
         }
-
         return `
           <div class="history-row">
-            <div>
-              <strong>Plan : ${item.planName} (${item.amount} $)</strong><br>
-              <small style="color:var(--accent-gold);font-weight:bold;">${timerText}</small>
-            </div>
-            <span class="status pending">En cours (24h)</span>
+            <div><strong>Plan : ${item.planName} (${item.amount} $)</strong><br><small style="color:var(--accent-gold);font-weight:bold;">⏱️ Chrono : ${timeStr}</small></div>
+            <span class="status pending">En cours</span>
           </div>
         `;
       }).join('');
@@ -1502,16 +1158,12 @@ input:checked + .slider:before {transform: translateX(24px);}
     let data = activeHistoryTab === 'deposit' ? depositsList : withdrawalsList;
     if (!data.length) { box.className = 'empty'; box.textContent = 'Aucun historique disponible.'; return; }
     box.className = '';
-    box.innerHTML = data.map(item => {
-      const statusClass = (item.status === 'En cours') ? 'pending' : '';
-      const statusText = item.status || 'En cours';
-      return `
-        <div class="history-row">
-          <div><strong>${item.vip || item.amount + ' $'}</strong><br><small style="color:var(--text-muted);">${item.date || ''}</small></div>
-          <span class="status ${statusClass}">${statusText}</span>
-        </div>
-      `;
-    }).join('');
+    box.innerHTML = data.map(item => `
+      <div class="history-row">
+        <div><strong>${item.vip || item.amount + ' $'}</strong><br><small style="color:var(--text-muted);">${item.date || ''}</small></div>
+        <span class="status ${item.status === 'En cours' ? 'pending' : ''}">${item.status || 'En cours'}</span>
+      </div>
+    `).join('');
   }
 </script>
 
